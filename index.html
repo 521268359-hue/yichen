@@ -475,6 +475,25 @@
   .advrow em{font-style:normal;font-size:11px;border-radius:4px;padding:0 6px;flex:none}
   .advrow em.bad{color:#ffb9a6;background:rgba(199,48,31,.28);border:1px solid rgba(220,90,66,.5)}
   .advrow em.ok{color:#a9d8b2;background:rgba(48,120,70,.22);border:1px solid rgba(80,150,100,.4)}
+  /* ===== 留言回复 / 匿名留言墙 ===== */
+  .gm-box{max-height:90vh;overflow-y:auto;-webkit-overflow-scrolling:touch}
+  .myblock{margin-top:14px;text-align:left;border-top:1px dashed rgba(208,166,96,.25);padding-top:8px}
+  .myh2{font-size:13px;color:#ffe4b8;letter-spacing:1px;margin:10px 0 6px;font-family:"Songti SC","STSong",serif}
+  .mylist{display:flex;flex-direction:column;gap:7px}
+  .myempty{font-size:12px;color:var(--muted);line-height:1.7;padding:2px 0}
+  .myitem{background:#191312;border:1px solid var(--line);border-radius:9px;padding:8px 10px}
+  .myitem .myh{display:flex;align-items:center;gap:6px;font-size:10.5px;color:var(--muted);margin-bottom:3px}
+  .myitem .myh .tag{font-size:10px}
+  .myitem .myh i{font-style:normal;margin-left:auto}
+  .myitem .myq{font-size:12.5px;color:#e6d8c2;line-height:1.65;word-break:break-all}
+  .myitem .myr{font-size:12.5px;color:#ffdca6;line-height:1.65;margin-top:4px;padding-left:8px;border-left:2px solid rgba(212,168,94,.55);word-break:break-all}
+  .myitem .myr.pending{color:var(--muted);border-left-color:rgba(120,105,90,.5)}
+  .myitem .myr b{color:#ffe9c4}
+  .logrep{cursor:pointer;color:var(--gold-soft);border:1px solid rgba(212,168,94,.5);border-radius:6px;padding:0 6px;font-size:10px;line-height:18px;margin-left:auto}
+  .logrep.done{color:#9bd0a8;border-color:rgba(90,160,110,.55)}
+  .logrep + .logdel{margin-left:0}
+  .lreply{margin-top:6px;font-size:12px;color:#ffdca6;line-height:1.65;padding:5px 8px;background:rgba(185,68,56,.16);border-left:2px solid var(--red-soft);border-radius:4px;word-break:break-all}
+  .lreply i{font-style:normal;color:var(--muted);font-size:10.5px;margin-left:4px}
 </style>
 </head>
 <body class="client-mode">
@@ -732,6 +751,13 @@
         <button class="btn ghost" id="dmCancel" type="button">清空</button>
         <button class="btn" id="dmSend" type="button">提交留言</button>
       </div>
+    </div>
+    <div class="card">
+      <h2>我的留言 · 师傅回复</h2>
+      <div class="mylist" id="dmMine"></div>
+      <h2 style="margin-top:14px">匿名留言墙</h2>
+      <p class="tip" style="margin-top:0">匿名留言只公开打码内容（露前二字、后三字，中间打码）；留了联系方式的不上墙。</p>
+      <div class="mylist" id="dmWall"></div>
     </div>
     <div class="foot">《周公解梦》条文为传统说法，仅供参看，不作吉凶定夺；请勿以梦自扰。</div>
   </section>
@@ -3852,6 +3878,79 @@ function sendGuestMsg(kind, text, contact){
   if(!list.length) return Promise.reject(new Error("offline"));
   return list.reduce((chain, url) => chain.catch(() => postMsg(url, kind, text, contact)), Promise.reject(new Error("init")));
 }
+/* ===== 留言回复：本机留言记录 / 匿名留言墙 ===== */
+const MSG_MINE_KEY = "yc_msg_mine_v1";
+function msgMineLoad(){
+  try{ const a = JSON.parse(localStorage.getItem(MSG_MINE_KEY) || "[]"); return Array.isArray(a) ? a : []; }catch(e){ return []; }
+}
+function msgMineSave(a){
+  try{ localStorage.setItem(MSG_MINE_KEY, JSON.stringify(a.slice(0, 12))); }catch(e){}
+}
+function msgMineAdd(rec){
+  const a = msgMineLoad().filter(x => x.id !== rec.id);
+  a.unshift(rec);
+  msgMineSave(a);
+}
+function msgGetUrls(pq){
+  if(!/^https?:$/.test(location.protocol)) return [];
+  const local = /(^|\.)workbuddy\.host$/.test(location.hostname) || location.hostname === "127.0.0.1" || location.hostname === "localhost";
+  const own = location.origin + pq;
+  const remote = MSG_API + pq + (pq.indexOf("?") >= 0 ? "&" : "?") + "sharecode=" + MSG_SHARE;
+  return local ? [own, remote] : [remote, own];
+}
+function msgGet(pq){
+  const urls = msgGetUrls(pq);
+  if(!urls.length) return Promise.reject(new Error("offline"));
+  const one = u => fetch(u, { method: "GET" }).then(r => {
+    if(!r.ok) throw new Error("http " + r.status);
+    return r.json();
+  }).then(d => { if(!d || !d.ok) throw new Error("bad"); return d; });
+  return urls.reduce((chain, u) => chain.catch(() => one(u)), Promise.reject(new Error("init")));
+}
+function renderMsgMine(boxId){
+  const box = document.getElementById(boxId); if(!box) return;
+  const mine = msgMineLoad();
+  if(!mine.length){ box.innerHTML = '<div class="myempty">本机暂无留言；提交后，师傅的回复会显示在这里。</div>'; return; }
+  const show = mine.slice(0, 6);
+  box.innerHTML = '<div class="myempty">读取中…</div>';
+  msgGet("/api/guestbook/my?ids=" + encodeURIComponent(show.map(x => x.id).join(","))).then(d => {
+    const map = {}; (d.items || []).forEach(x => { map[x.id] = x; });
+    box.innerHTML = show.map(m => {
+      const s = map[m.id] || {};
+      const txt = s.detail || m.text || "";
+      const rep = s.reply || "";
+      const t = String(s.ts || m.ts || "").replace("T", " ").slice(0, 16);
+      return '<div class="myitem"><div class="myh"><span class="tag ' + (rep ? "good" : "warn") + '">' + esc(m.kind || s.page || "留言") + '</span>'
+        + '<span>' + (rep ? "已回复" : "待回复") + '</span><i>' + esc(t) + '</i></div>'
+        + '<div class="myq">' + esc(txt) + '</div>'
+        + (rep ? '<div class="myr"><b>师傅回复：</b>' + esc(rep) + '</div>'
+               : '<div class="myr pending">师傅尚未回复，得空会看。</div>')
+        + '</div>';
+    }).join("");
+  }).catch(() => {
+    box.innerHTML = show.map(m => '<div class="myitem"><div class="myh"><span class="tag warn">' + esc(m.kind || "留言") + '</span><span>待回复</span></div>'
+      + '<div class="myq">' + esc(m.text || "") + '</div><div class="myr pending">网络不稳，暂时读不到回复。</div></div>').join("");
+  });
+}
+function renderMsgWall(boxId){
+  const box = document.getElementById(boxId); if(!box) return;
+  if(!/^https?:$/.test(location.protocol)){ box.innerHTML = '<div class="myempty">离线文件暂不支持留言墙。</div>'; return; }
+  box.innerHTML = '<div class="myempty">读取中…</div>';
+  msgGet("/api/guestbook/wall?limit=20").then(d => {
+    const items = d.items || [];
+    if(!items.length){ box.innerHTML = '<div class="myempty">还没有匿名留言。</div>'; return; }
+    box.innerHTML = items.map(x =>
+      '<div class="myitem"><div class="myh"><span class="tag warn">匿名·打码</span><span>' + esc(x.page || "") + '</span><i>' + esc(String(x.ts || "").slice(5, 16)) + '</i></div>'
+      + '<div class="myq">' + esc(x.masked || "") + '</div>'
+      + (x.reply ? '<div class="myr"><b>师傅回复：</b>' + esc(x.reply) + '</div>' : '<div class="myr pending">待师傅回复</div>')
+      + '</div>').join("");
+  }).catch(() => { box.innerHTML = '<div class="myempty">网络不稳，留言墙暂时读不到。</div>'; });
+}
+function refreshMsgPanels(){
+  ["gmMine", "dmMine"].forEach(id => renderMsgMine(id));
+  ["gmWall", "dmWall"].forEach(id => renderMsgWall(id));
+}
+
 function renderDream(list, q){
   const box = $id("dreamRes");
   if(!list.length){
@@ -3889,6 +3988,7 @@ function initDreamPage(){
   $id("dreamBack").onclick = () => { document.body.classList.remove("dream-on"); switchPage("p-number"); };
   $id("dmCancel").onclick = () => { $id("dmText").value = ""; $id("dmContact").value = ""; $id("dmHint").className = "gm-hint"; $id("dmHint").textContent = "可匿名；留下联系方式，师傅方便时回复。"; };
   $id("dmSend").onclick = () => submitGuestForm("解梦留言", "dmText", "dmContact", "dmHint", "dmSend");
+  renderMsgMine("dmMine"); renderMsgWall("dmWall");
 }
 function submitGuestForm(kind, textId, contactId, hintId, btnId){
   const t = ($id(textId).value || "").trim();
@@ -3897,11 +3997,13 @@ function submitGuestForm(kind, textId, contactId, hintId, btnId){
   if(t.length < 2){ hint.className = "gm-hint err"; hint.textContent = "请先写几句再提交。"; return; }
   btn.disabled = true; btn.textContent = "发送中…";
   hint.className = "gm-hint"; hint.textContent = "正在发送…";
-  sendGuestMsg(kind, t.slice(0, 500), c.slice(0, 60)).then(() => {
+  sendGuestMsg(kind, t.slice(0, 500), c.slice(0, 60)).then((d) => {
+    if(d && d.id) msgMineAdd({ id: d.id, kind: kind, text: t.slice(0, 500), ts: new Date().toISOString() });
     hint.className = "gm-hint ok";
-    hint.textContent = "已收到 · " + (c ? "师傅会按你留的联系方式回复。" : "匿名留言已收到，师傅得空会看到。");
+    hint.textContent = c ? "已收到 · 师傅会按你留的联系方式回复。" : "已收到 · 匿名留言以打码形式公开（露前二字、后三字），师傅回复后可在此查看。";
     $id(textId).value = ""; $id(contactId).value = "";
     btn.disabled = false; btn.textContent = "已送达";
+    refreshMsgPanels();
   }).catch(() => {
     hint.className = "gm-hint err";
     hint.textContent = "网络不稳，留言未送达；可复制后发微信给师傅，或稍后再试。";
@@ -3925,13 +4027,16 @@ function openGuestMsg(){
     + '<input id="gmContact" class="gm-in" maxlength="60" placeholder="联系方式（微信 / 电话，可留空 = 匿名）" />'
     + '<div class="gm-hint" id="gmHint">留空即匿名；留下微信或电话，师傅方便时回复。</div>'
     + '<div class="pwbtns"><button class="btn ghost" id="gmCancel" type="button">关闭</button>'
-    + '<button class="btn" id="gmSend" type="button">发送留言</button></div></div>';
+    + '<button class="btn" id="gmSend" type="button">发送留言</button></div>'
+    + '<div class="myblock"><div class="myh2">我的留言 · 师傅回复</div><div class="mylist" id="gmMine"></div>'
+    + '<div class="myh2">匿名留言墙</div><div class="mylist" id="gmWall"></div></div></div>';
   document.body.appendChild(d);
   gmMask = d;
   $id("gmClose").onclick = closeGuestMsg;
   $id("gmCancel").onclick = closeGuestMsg;
   d.addEventListener("click", e => { if(e.target === d) closeGuestMsg(); });
   $id("gmSend").onclick = () => submitGuestForm("访客留言", "gmText", "gmContact", "gmHint", "gmSend");
+  renderMsgMine("gmMine"); renderMsgWall("gmWall");
   setTimeout(() => { const el = $id("gmText"); if(el) el.focus(); }, 60);
 }
 function initDreamMsg(){
@@ -3940,7 +4045,7 @@ function initDreamMsg(){
   const b1 = document.createElement("button");
   b1.type = "button"; b1.className = "corner-fab dream-fab"; b1.setAttribute("aria-label", "解梦");
   b1.innerHTML = '<b>解梦</b><small>懿投稿</small>';
-  b1.onclick = () => { document.body.classList.add("dream-on"); switchPage("p-dream"); };
+  b1.onclick = () => { document.body.classList.add("dream-on"); switchPage("p-dream"); renderMsgMine("dmMine"); renderMsgWall("dmWall"); };
   document.querySelectorAll("nav button").forEach(x => x.addEventListener("click", () => document.body.classList.remove("dream-on")));
   document.body.appendChild(b1);
   const b2 = document.createElement("button");
