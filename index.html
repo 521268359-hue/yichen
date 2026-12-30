@@ -3735,12 +3735,12 @@ const MSG_SHARE = "4ABFZJZJOC";
 function msgCandidates(){
   if(!/^https?:$/.test(location.protocol)) return [];
   const local = /(^|\.)workbuddy\.host$/.test(location.hostname) || location.hostname === "127.0.0.1" || location.hostname === "localhost";
-  const own = location.origin;
-  const remote = MSG_API + "?sharecode=" + MSG_SHARE;
+  const own = location.origin + "/api/guestbook";
+  const remote = MSG_API + "/api/guestbook?sharecode=" + MSG_SHARE;
   return local ? [own, remote] : [remote, own];
 }
 function postMsg(url, kind, text, contact){
-  return fetch(url + "/api/guestbook", {
+  return fetch(url, {
     method: "POST",
     headers: { "Content-Type": "text/plain;charset=UTF-8" },
     body: JSON.stringify({ kind: kind, text: text, contact: contact })
