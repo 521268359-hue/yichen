@@ -429,6 +429,40 @@
   .adbtns .btn{flex:1;margin-top:0}
   
   
+  /* ===== 解梦 / 访客留言 ===== */
+  .corner-fab{position:fixed;top:calc(9px + env(safe-area-inset-top));z-index:46;display:flex;flex-direction:column;
+    align-items:center;line-height:1.15;font-family:inherit;cursor:pointer;letter-spacing:1.5px;
+    border-radius:13px;padding:6px 10px 5px;min-width:50px}
+  .corner-fab b{font-size:13px;font-weight:800;font-family:"Songti SC","STSong",serif}
+  .corner-fab small{font-size:9px;letter-spacing:1px;opacity:.88}
+  .dream-fab{left:10px;border:1.5px solid #e6cb95;background:linear-gradient(150deg,#27405f,#13212f);color:#f7e7c6;
+    box-shadow:0 6px 16px rgba(0,0,0,.5),0 0 0 2px rgba(39,64,95,.22)}
+  .msg-fab{right:10px;border:1.5px solid #e6cb95;background:linear-gradient(150deg,#c7301f,#8b1911);color:#ffeccd;
+    box-shadow:0 6px 16px rgba(0,0,0,.5),0 0 0 2px rgba(199,48,31,.22)}
+  .dchips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 2px}
+  .dchip{border:1px solid var(--line);background:var(--card2);color:#e6d5b8;border-radius:16px;
+    padding:5px 12px;font-size:12.5px;cursor:pointer;font-family:inherit;letter-spacing:1px}
+  .dchip.on{border-color:var(--gold);background:rgba(212,168,94,.16);color:#fff0cf}
+  .ditem{padding:11px 0;border-bottom:1px dashed rgba(208,166,96,.18)}
+  .ditem:last-child{border-bottom:0}
+  .ditem .dh{display:flex;align-items:center;gap:8px}
+  .ditem .dh b{font-family:"Songti SC","STSong",serif;font-size:16px;color:#ffe4b8;letter-spacing:1.5px}
+  .ditem .dh i{font-style:normal;font-size:11px;color:var(--muted);margin-left:auto}
+  .ditem p{margin:5px 0 0;font-size:13.5px;line-height:1.75;color:#e4d6c0}
+  .dempty{font-size:13px;color:var(--muted);line-height:1.8;padding:8px 0}
+  .dm-box{text-align:left}
+  .dm-ta{min-height:96px;font-family:inherit;font-size:14px;line-height:1.6;text-align:left}
+  .dm-in{margin-top:8px}
+  .gm-box{text-align:left}
+  .gm-box .cst,.gm-box .css,.gm-box .csseal{text-align:center}
+  .gm-ta{min-height:104px;font-family:inherit;font-size:14px;line-height:1.6;text-align:left;margin-top:12px}
+  .gm-in{margin-top:8px}
+  .gm-hint{font-size:12px;color:var(--muted);line-height:1.7;margin-top:9px;min-height:18px}
+  .gm-hint.err{color:var(--bad)}
+  .gm-hint.ok{color:var(--gold-soft)}
+  .gm-box .pwbtns{margin-top:12px}
+  body.dream-on .cta-fab, body.dream-on .spec-fab{display:none}
+
 </style>
 </head>
 <body class="client-mode">
@@ -436,7 +470,7 @@
   <header>
     <div class="orn"><span class="ln"></span><span class="st"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1l2.4 8.6L23 12l-8.6 2.4L12 23l-2.4-8.6L1 12l8.6-2.4z"/></svg></span><span class="ln r"></span></div>
     <div class="brand" id="brandTitle">烨辰启明星系统<span class="seal">启明</span></div>
-    <div class="sub">号码 · 时间 · 驿马 · 吉日 · 姓名 · 八字</div>
+    <div class="sub">号码 · 时间 · 驿马 · 吉日 · 姓名 · 八字 · 解梦</div>
   </header>
 
   
@@ -663,6 +697,32 @@
     </div>
     <div class="foot">按节气交接排四柱，默认北京时间、未校正真太阳时；排盘与断语仅供参考。</div>
   </section>
+
+  <!-- 解梦（周公解梦） -->
+  <section class="page" id="p-dream">
+    <div class="card">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px">
+        <h2 style="margin:0">解梦 · 周公解梦</h2>
+        <button class="btn ghost sm" id="dreamBack" type="button" style="flex:none">← 返回</button>
+      </div>
+      <div class="note">梦有万端，先取梦中所见的人、物、事查一查。输入关键词，如「蛇」「掉牙」「水」「死人」「被追」；查不到的可往下留言。</div>
+      <input id="dreamQ" placeholder="输入梦里的关键词，如 蛇 / 掉牙 / 水" autocomplete="off" />
+      <div class="dchips" id="dreamChips"></div>
+      <div id="dreamRes"></div>
+    </div>
+    <div class="card">
+      <h2>解梦留言 · 说说你的梦</h2>
+      <p class="tip" style="margin-top:0">夜里乱梦说不清、查不到？把梦境写下来，师傅得空时为你解。</p>
+      <textarea id="dmText" class="dm-ta" maxlength="500" placeholder="例：昨夜梦见老人给我一碗茶，喝完便走上一条泥路……"></textarea>
+      <input id="dmContact" class="dm-in" maxlength="60" placeholder="联系方式（微信/电话，可留空 = 匿名）" />
+      <div class="gm-hint" id="dmHint">可匿名；留下联系方式，师傅方便时回复。</div>
+      <div class="pwbtns" id="dmBtns">
+        <button class="btn ghost" id="dmCancel" type="button">清空</button>
+        <button class="btn" id="dmSend" type="button">提交留言</button>
+      </div>
+    </div>
+    <div class="foot">《周公解梦》条文为传统说法，仅供参看，不作吉凶定夺；请勿以梦自扰。</div>
+  </section>
   <div class="brandfoot" id="brandFoot"></div>
 </div>
 
@@ -684,7 +744,7 @@ if(CLIENT_VIEW){
   const nr = document.querySelector('[data-page="p-rule"]'); if(nr) nr.remove();
   const pr = document.getElementById("p-rule"); if(pr) pr.remove();
   const sub = document.querySelector("header .sub");
-  if(sub) sub.textContent = "号码 · 时间 · 驿马 · 吉日 · 姓名 · 八字";
+  if(sub) sub.textContent = "号码 · 时间 · 驿马 · 吉日 · 姓名 · 八字 · 解梦";
 }
 const HAND_ONLY = false, HAND_PAGE_ID = "";
 /* ================= 六十四卦数据（由 tools/inject_data.mjs 注入） ================= */
@@ -3507,7 +3567,295 @@ $id("ylYear").onchange = () => { refreshLunarMonths(); renderYima(); };
 $id("ylMonth").onchange = () => { refreshLunarDays(); renderYima(); };
 $id("ylDay").onchange = renderYima;
 /* 师傅端专用逻辑不随客户版下发 */
-initMatter(); initTime(); initYima(); initDates(); applyClientMode(); renderBrandFoot(); initAdminEntry(); initClientContact(); initSpecialEntry(); initName(); initBazi();
+
+/* ================= 解梦（周公解梦）与访客留言 ================= */
+const DREAM_CATS = ["全部","人物","动物","植物","自然","身体","器物","建筑","活动","鬼神","食物"];
+const DREAM = [
+["自己","人物","平","梦见自己笑，主喜事近身；自己哭，反主转忧为喜；自己病，防劳碌伤神。","自己 我"],
+["父母","人物","吉","梦见父母康健，家门平安；父母责骂，主有贵人提点。","爸爸 妈妈 父母 爸妈"],
+["已故亲人","人物","平","梦见已故亲人，多因思念未了；若其面色安详，家宅平安；索要财物，宜祭奠。","去世 亡人 过世 爷爷 奶奶 外公 外婆"],
+["婴儿","人物","吉","梦见婴儿，主添丁或有新事起头；婴儿啼哭，防口舌琐事。","小孩 宝宝 婴儿 婴儿哭"],
+["陌生人","人物","平","梦见陌生人来访，主有意外消息或新交；陌生人追赶，防小人。","生人 陌生人"],
+["小人","人物","凶","梦见小人相缠，防是非暗算；宜守不宜争。","小人 坏人 害人"],
+["老师","人物","吉","梦见老师，主学业进益、有人指点迷津。","老师 先生 教授 老师傅"],
+["医生","人物","平","梦见医生看病，主身体有警，早察早调；梦见病愈，转危为安。","医生 大夫 医院 看病"],
+["和尚道士","人物","吉","梦见僧道，主心清事顺，或有指引之人。","和尚 道士 尼姑 僧人"],
+["官差军人","人物","平","梦见官差军人，主有拘束之事；守规矩则安，冲撞则防口舌。","警察 军人 官府 官员"],
+["蛇","动物","吉","梦见蛇入怀，主得贵子；蛇缠身，防口舌是非；蛇咬身，主财至亦防小人。","蛇 蟒蛇 小蛇 蛇咬 蛇追"],
+["龙","动物","吉","梦见龙升天，主大贵得势；龙入宅，主家运昌隆。","龙 青龙 腾龙"],
+["鱼","动物","吉","梦见大鱼，主财丰；鲤鱼跃水，主功名进；鱼死，主小失。","鱼 鲤鱼 钓鱼 抓鱼"],
+["猫","动物","平","梦见猫，主小人是非；猫捉鼠，主守财得力。","猫 小猫"],
+["狗","动物","吉","梦见狗吠，防口舌；狗亲近，主得忠良相助。","狗 犬 狼狗"],
+["牛","动物","吉","梦见牛耕田，主勤中有得；牛入宅，主进财。","牛 黄牛 水牛"],
+["马","动物","吉","梦见骑马奔驰，主事业进展、出行顺利。","马 骑马"],
+["猪","动物","吉","梦见肥猪，主有财；圈中有猪，主积蓄。","猪 猪圈"],
+["羊","动物","吉","梦见羊成群，主和顺得财；羊入宅，主吉祥。","羊 山羊 绵羊"],
+["鸡","动物","平","梦见鸡鸣，主天明事成；鸡入宅，主有喜事。","鸡 公鸡 母鸡"],
+["老鼠","动物","凶","梦见老鼠，主小耗；老鼠咬衣，防小人损财。","鼠 老鼠 耗子"],
+["老虎","动物","凶","梦见虎，主威权亦主险；虎不伤人则吉，虎追人防官非。","虎 老虎"],
+["狮子","动物","平","梦见狮子，主威望；狮吼惊心，防强敌。","狮子"],
+["鸟","动物","吉","梦见群鸟飞翔，主消息将至；鸟鸣窗下，主喜讯。","鸟 小鸟 飞鸟 喜鹊"],
+["凤凰","动物","吉","梦见凤凰，主贵显、婚嫁吉；凤鸣庭前，有喜。","凤凰 凤"],
+["乌龟","动物","平","梦见乌龟，主长寿稳健；龟入水，主财源绵长。","乌龟 龟"],
+["螃蟹","动物","平","梦见螃蟹，主横行有阻；螃蟹上桌，主小财。","螃蟹 蟹"],
+["蝴蝶","动物","吉","梦见蝴蝶，主情缘美事；蝶飞去，防情缘空。","蝴蝶 蝶"],
+["蜘蛛","动物","平","梦见蜘蛛结网，主有谋略、能聚财；蜘蛛垂丝，主有客至。","蜘蛛 蛛网"],
+["蜜蜂","动物","吉","梦见蜜蜂采花，主勤而有获；蜂蜇人，防口舌。","蜜蜂 蜂"],
+["蚊子","动物","凶","梦见蚊子叮咬，主小烦恼、小破财。","蚊子"],
+["青蛙","动物","平","梦见青蛙，主有变动之机；蛙鸣，主消息至。","青蛙 蛙"],
+["兔子","动物","吉","梦见兔子，主机敏得助；兔走，防机会流失。","兔子 兔"],
+["猴子","动物","平","梦见猴子嬉闹，主顽事扰心；猴攀高，主上进。","猴子 猴"],
+["大象","动物","吉","梦见大象，主稳重得助、有贵人。","大象 象"],
+["蚂蚁","动物","平","梦见蚂蚁成群，主积少成多；蚁入灶，防家务琐事。","蚂蚁"],
+["蜈蚣","动物","凶","梦见蜈蚣、蝎子，防小人暗算；伤身则主病。","蜈蚣 蝎子"],
+["乌鸦","动物","凶","梦见乌鸦，主口舌是非；鸦鸣，防人背后议论。","乌鸦 鸦"],
+["白鹤","动物","吉","梦见白鹤，主长寿、得清名。","鹤 白鹤"],
+["大树","植物","吉","梦见大树参天，主有靠山；树倒，防根基动摇。","树 大树 树木"],
+["竹子","植物","吉","梦见竹林，主节节高升、学业进。","竹 竹子 竹林"],
+["花","植物","吉","梦见花开，主喜事临门；花落，防好事多磨。","花 鲜花 开花"],
+["莲花","植物","吉","梦见莲花，主清净得名；莲开并蒂，主姻缘和合。","莲花 荷花 莲"],
+["桃子","植物","吉","梦见桃子，主寿、主情缘；摘桃，主有所得。","桃 桃子"],
+["苹果","植物","平","梦见苹果，主平安；青苹果，防把握不稳。","苹果"],
+["桔子","植物","吉","梦见柑桔，主大吉大利；剥桔，主得小利。","桔子 橘子 柑"],
+["庄稼","植物","吉","梦见庄稼茂盛，主收成丰厚；稻谷满仓，主财运。","庄稼 稻谷 稻田 麦子 谷"],
+["枯树","植物","凶","梦见枯树，防时运阻滞；枯树发芽，主转机。","枯树 枯木"],
+["落叶","植物","平","梦见落叶飘零，主有更替、别离；秋叶满地，主收成。","落叶 叶落"],
+["青草","植物","平","梦见青草茂盛，主生发有财；草荒芜，防事乱。","草 青草"],
+["松柏","植物","吉","梦见松柏，主坚贞长寿、基业牢固。","松 柏 松树 柏树"],
+["太阳","自然","吉","梦见红日初升，主运势大振；日出东方，主名利双得。","太阳 日出 晒太阳"],
+["月亮","自然","吉","梦见明月，主团圆、得清名；月缺，主小离别。","月亮 明月 月光"],
+["星星","自然","吉","梦见繁星满天，主有贵助、心愿成；星落，防事散。","星星 流星"],
+["下雨","自然","吉","梦见细雨，主润泽生财；大雨滂沱，主情绪宣泄，家事宜和。","下雨 雨 大雨 细雨"],
+["下雪","自然","吉","梦见大雪纷飞，主有喜、有财；雪融，主事将散。","下雪 雪 大雪"],
+["打雷","自然","平","梦见雷声，主有震动之机、消息将至；雷击，防突发之事。","雷 打雷 雷声"],
+["闪电","自然","平","梦见闪电划空，主一时之惊，防误会。","闪电 电光"],
+["彩虹","自然","吉","梦见彩虹，主转机、主和好；虹横天际，主心愿达成。","彩虹 虹"],
+["大雾","自然","平","梦见大雾迷途，主眼前不明，宜等雾散再行。","雾 大雾"],
+["洪水","自然","平","梦见洪水泛滥，主有变动与情绪；水势大而退，反主转运。","洪水 大水 涨水"],
+["流水","自然","吉","梦见清澈流水，主财源顺；河水浑浊，防是非。","河 流水 江 水"],
+["井水","自然","吉","梦见井水清甜，主得财源；井枯，防耗财。","井 井水"],
+["火","自然","吉","梦见火光熊熊，主事业旺、有财；被火焚身，反主得利。","火 火焰 火烧"],
+["山","自然","吉","梦见登山，主步步高升；山高难攀，防力不从心。","山 大山 山顶"],
+["地震","自然","平","梦见地震，主有大变动，先安人心再行事。","地震"],
+["刮风","自然","平","梦见大风，主变动、消息；风起云涌，主局势将变。","风 大风 刮风"],
+["海水","自然","平","梦见汪洋大海，主胸怀广、机会多；海啸，防变。","海 大海 海水"],
+["掉牙","身体","凶","梦见牙齿掉落，防家人有事、防口舌；出血则主另有转机。","掉牙 牙齿 拔牙 牙"],
+["头发","身体","平","梦见掉发，主操心耗神；长发新生，主有财有气。","头发 掉头发 长发"],
+["剪发","身体","平","梦见剪发，主去旧结、斩烦恼；剪人头发，防口舌。","剪发 理发 剪头"],
+["流血","身体","平","梦见流血，主耗神破财；流脓血，反主去病。","血 流血 出血"],
+["生病","身体","凶","梦见自己生病，主劳累、防身；梦见亲人病，防照顾不周。","病 生病 病了 住院"],
+["洗澡","身体","吉","梦见沐浴，主洗去晦气、得人相助；水浊，防是非。","洗澡 沐浴 冲凉"],
+["照镜","身体","平","梦见照镜，主自省、防自欺；镜破，防情分有裂痕。","镜 镜子 照镜"],
+["眼睛","身体","平","梦见眼睛明亮，主识人清楚；眼痛，防看人不清。","眼睛 眼"],
+["手","身体","平","梦见手受伤，防合作有失；手得新饰，主有助。","手 手指 手受伤"],
+["脚","身体","平","梦见赤脚行走，主劳碌；脚上沾泥，防被人非议。","脚 赤脚 足"],
+["怀孕","身体","吉","梦见自己怀孕，主有新计划或添丁；孕妇梦之，主平安。","怀孕 有孕 孕"],
+["生孩子","身体","吉","梦见添丁，主新事起头、家运有增。","生孩子 分娩 生娃 生产"],
+["裸体","身体","平","梦见裸身行走，主心事被窥，宜收心自守；裸身不觉羞，主无挂碍。","裸体 裸身 没穿衣服"],
+["死亡","身体","平","梦见自己死，主旧我结束、新机将至；梦见他人死，主其人安康。","死 去世 死亡 死掉"],
+["大小便","身体","吉","梦见大小便，主有财运；污身，反主得财。","大小便 拉屎 小便 尿尿"],
+["长胖","身体","平","梦见长胖，主有福、有积蓄；过胖，防消耗。","胖 长胖"],
+["出汗","身体","吉","梦见大汗淋漓，主去病去晦；冷汗涔涔，防虚惊。","汗 出汗"],
+["掉头发","身体","平","梦见掉头发，主操心过甚、气血有耗，宜早歇息。","掉发 头发掉"],
+["新衣","器物","吉","梦见穿新衣，主有喜、有体面；新衣破损，防好事多磨。","新衣 新衣服 衣服"],
+["破衣","器物","平","梦见破衣，防手边紧；补衣，反主守成有得。","旧衣 破衣服 破衣"],
+["鞋子","器物","平","梦见鞋合脚，主出行顺；鞋丢，防人散、事失。","鞋 鞋子 丢鞋"],
+["帽子","器物","平","梦见戴帽，主有身份、有所依；帽落，防名位不稳。","帽 帽子"],
+["戒指","器物","平","梦见戴戒，主承诺、有约；戒指断裂，防情义中断。","戒 戒指"],
+["项链","器物","平","梦见项链，主情谊缠绕；项链断，防情断。","项链"],
+["伞","器物","平","梦见撑伞，主有庇护、得人相护；伞破，防所倚落空。","伞 雨伞 打伞"],
+["刀","器物","平","梦见执刀，主决断；刀伤身，防争斗口舌。","刀 菜刀 刀剑"],
+["枪","器物","平","梦见枪，主有迫近之事；持枪者，防冲突。","枪 手枪"],
+["钱","器物","吉","梦见钱，主有得亦主费心；钱财散落，主舍财消灾。","钱 钱币 现金 钞票"],
+["金银","器物","吉","梦见金银财宝，主有财源；金银化水，防守不住。","金 银子 金银 财宝 金子"],
+["钥匙","器物","平","梦见钥匙，主解困、有转机；丢钥匙，防门户不严。","钥匙"],
+["手机","器物","平","梦见手机响，主有消息；手机摔坏，防联系中断、防口舌。","手机 电话"],
+["钟表","器物","平","梦见钟表，主有时间之限；钟停，防事有迟延。","钟 表 钟表 手表"],
+["灯","器物","吉","梦见灯明，主前程有光、得人指路；灯灭，防心灰意冷。","灯 灯火 点灯"],
+["书","器物","吉","梦见读书，主学业进、有人点化；书破，防学业中断。","书 读书 书本"],
+["笔","器物","吉","梦见执笔写字，主文运、有文书之喜。","笔 写字 毛笔"],
+["碗","器物","平","梦见碗，主饭碗、生计；碗破，防饭碗不稳。","碗 破碗 饭碗"],
+["棺材","器物","吉","梦见棺材，主升官发财；棺材入宅，主添丁。","棺材 棺"],
+["坟墓","器物","平","梦见坟墓，主有旧事牵心；坟头草青，主先人安宁。","坟 墓 墓碑 上坟"],
+["绳子","器物","平","梦见绳索，主有牵绊、有约束；解绳，主解困。","绳 绳子 捆绑"],
+["房子","建筑","平","梦见房屋完好，主家宅安；房屋破漏，防家中有失。","房 房子 屋 家"],
+["新房","建筑","吉","梦见搬入新房，主境遇更新、门庭气象新。","新房 新房子 装修 盖房"],
+["桥","建筑","吉","梦见过桥，主有过渡、有贵人搭桥；桥断，防中途生阻。","桥 过桥"],
+["楼梯","建筑","平","梦见拾级而上，主步步高；楼梯断，防中途受阻。","楼梯 台阶"],
+["门","建筑","平","梦见开门，主事有转机；门破，防家宅不宁、防外扰。","门 开门 关门"],
+["窗户","建筑","平","梦见窗开，主眼界开阔；窗破，防家中口舌。","窗 窗户"],
+["船","建筑","吉","梦见乘船顺流，主事顺；船翻，防中途翻覆。","船 坐船 乘船"],
+["汽车","建筑","平","梦见开车，主掌控运势；车坏，防行事宜缓。","车 汽车 开车"],
+["飞机","建筑","吉","梦见飞机，主远行、腾达；误机，防错过时机。","飞机 坐飞机 机场"],
+["火车","建筑","平","梦见坐火车，主按部就班、循序渐行；火车误点，防计划延后。","火车 高铁 地铁"],
+["寺庙","建筑","平","梦见寺庙，主有愧于心、求安；入庙敬香，主得庇佑。","庙 寺庙 道观 教堂"],
+["迷路","活动","平","梦见迷路，主方向未定、心中徬徨；寻得归路，主转吉。","迷路 找不到路"],
+["结婚","活动","吉","梦见结婚，主有喜、有合缘；与故人成婚，防挂念旧事。","结婚 婚礼 嫁人 娶妻"],
+["考试","活动","平","梦见考试，主有考核之事；答题顺，主事成；忘带笔，防准备不足。","考试 答题 考卷"],
+["上学","活动","吉","梦见上学读书，主学业进、得人指点。","上学 读书 学校 上课"],
+["唱歌","活动","吉","梦见高歌，主心境舒畅、有喜事；唱不出声，防心有郁结。","唱歌 唱"],
+["跳舞","活动","吉","梦见起舞，主喜庆、有欢聚。","跳舞 舞蹈"],
+["游泳","活动","平","梦见游泳，主见机行事；溺水，防一时被围。","游泳 游水"],
+["飞","活动","吉","梦见自己飞翔，主身份提升、心事得舒；飞不起，防心愿受阻。","飞 飞翔 飞天"],
+["爬山","活动","平","梦见登山，主步步高升；登顶，主事成；半途而废，防力不逮。","爬山 登山"],
+["被追","活动","平","梦见被人追赶，主有压力牵挂、事未了；跑脱主得脱，被抓防受制。","追 被追 追赶 逃"],
+["打架","活动","平","梦见与人打架，主有争执；打赢主得势；与亲人相争，反主和好。","打架 吵架 争执"],
+["被杀","活动","平","梦见被人杀，主旧事了结、有新机；见血，主得财。","被杀 杀人 杀"],
+["哭","活动","吉","梦见大哭，主宣泄郁结，哭醒后多得喜事。","哭 大哭 流泪"],
+["笑","活动","吉","梦见大笑，主有喜；笑醒，主心事得解。","笑 大笑"],
+["迟到","活动","平","梦见迟到，防计划延误、防错过时机；宜早不宜迟。","迟到 赶不上"],
+["赶车","活动","平","梦见赶车、误车，主机会有时限，宜早作准备。","赶车 误车 赶飞机"],
+["丢东西","活动","平","梦见丢东西，主有舍有得；丢而复得，主旧事重来。","丢东西 丢了 丢钱"],
+["捡钱","活动","吉","梦见捡钱，主有意外之财；捡钱还人，主守德得福。","捡钱 拾钱"],
+["吃饭","活动","吉","梦见吃饭，主有口福、有进项；吃不饱，防所得不足。","吃饭 吃 饱"],
+["喝酒","活动","平","梦见饮酒，主有应酬、有欢聚；醉倒，防失态误事。","酒 喝酒 喝醉 醉酒"],
+["搬家","活动","平","梦见搬家，主有变动、新气象；搬不走，防事有阻。","搬家 搬迁"],
+["洗头","活动","吉","梦见洗头，主去晦气、有转机；水浊，防是非。","洗头 洗发"],
+["写信","活动","平","梦见写信或收信，主有消息至、有文书之约。","信 写信 收信"],
+["下棋","活动","平","梦见下棋，主有谋划、有对局；取胜，主得势。","下棋 象棋 围棋"],
+["神仙","鬼神","吉","梦见神仙，主有贵人、得庇佑；承其指点，主见机得助。","神仙 仙人 老天爷 神明"],
+["佛菩萨","鬼神","吉","梦见佛菩萨，主心清净、得护佑；佛光普照，主心愿得成。","佛 菩萨 观音 佛祖"],
+["鬼","鬼神","平","梦见鬼，主有忧惧、有旧事牵心；鬼散则吉，鬼追防病。","鬼 鬼怪 恶鬼"],
+["死人","鬼神","平","梦见死人，主旧事了结、有新机；死人说话，主有交代。","死人 尸体"],
+["烧纸","鬼神","平","梦见烧纸、上香，主心思寄托，宜敬祭先人。","烧纸 上香 香火 纸钱"],
+["亡人说话","鬼神","平","梦见亡人说话，主未了之愿、或有嘱托；照做则安。","亡人 去世的人 托梦"],
+["米饭","食物","吉","梦见吃白饭，主生计稳、有积蓄；饭撒于地，防浪费。","米饭 白饭"],
+["肉","食物","吉","梦见吃肉，主有得、有补；肉腐，防病从口入。","肉 吃肉 猪肉"],
+["鸡蛋","食物","吉","梦见鸡蛋，主添丁、有喜；蛋破，防事有失。","蛋 鸡蛋"],
+["面条","食物","吉","梦见吃面，主福寿绵长、有客来。","面 面条 吃面"],
+["水果","食物","吉","梦见水果满盘，主有收成、有果报。","水果 果子"],
+["茶","食物","吉","梦见品茶，主清心，有闲谈之助。","茶 喝茶 品茶"],
+["糖","食物","吉","梦见吃糖，主有甜头、有喜事；糖化，防甜言蜜语。","糖 吃糖"],
+["挨饿","食物","凶","梦见饥饿，防所得不足、防口粮紧；吃饱，转吉。","饿 挨饿 没饭吃"]
+];
+let dreamCat = "全部";
+const MSG_API = "https://a9bd64f8d3fb2761e.app.workbuddy.host";
+const MSG_SHARE = "4ABFZJZJOC";
+/* 留言回传：同源（线上师傅/客户版）走相对路径；静态托管（GitHub Pages）走带分享码的后端地址 */
+function msgCandidates(){
+  if(!/^https?:$/.test(location.protocol)) return [];
+  const local = /(^|\.)workbuddy\.host$/.test(location.hostname) || location.hostname === "127.0.0.1" || location.hostname === "localhost";
+  const own = location.origin;
+  const remote = MSG_API + "?sharecode=" + MSG_SHARE;
+  return local ? [own, remote] : [remote, own];
+}
+function postMsg(url, kind, text, contact){
+  return fetch(url + "/api/guestbook", {
+    method: "POST",
+    headers: { "Content-Type": "text/plain;charset=UTF-8" },
+    body: JSON.stringify({ kind: kind, text: text, contact: contact })
+  }).then(r => {
+    if(!r.ok) throw new Error("http " + r.status);
+    return r.json();
+  }).then(d => {
+    if(!d || !d.ok) throw new Error((d && d.error) || "fail");
+    return d;
+  });
+}
+function sendGuestMsg(kind, text, contact){
+  const list = msgCandidates();
+  if(!list.length) return Promise.reject(new Error("offline"));
+  return list.reduce((chain, url) => chain.catch(() => postMsg(url, kind, text, contact)), Promise.reject(new Error("init")));
+}
+function renderDream(list, q){
+  const box = $id("dreamRes");
+  if(!list.length){
+    box.innerHTML = '<div class="dempty">没有查到「' + esc(q || "") + '」的条文。<br/>换个说法再试，或把梦境写在下方留言里，师傅得空时为你解。</div>';
+    return;
+  }
+  box.innerHTML = list.slice(0, 16).map(d => {
+    const cls = d[2] === "吉" ? "good" : (d[2] === "凶" ? "bad" : "warn");
+    return '<div class="ditem"><div class="dh"><b>' + esc(d[0]) + '</b><span class="tag ' + cls + '">' + esc(d[2]) + '</span><i>' + esc(d[1]) + '</i></div><p>' + esc(d[3]) + '</p></div>';
+  }).join("");
+}
+function dreamQuery(){
+  const box = $id("dreamRes");
+  if(!box) return;
+  const q = ($id("dreamQ").value || "").trim();
+  const kws = q.split(/[\s,，、]+/).filter(Boolean);
+  let list = DREAM.filter(d => dreamCat === "全部" || d[1] === dreamCat);
+  if(kws.length) list = list.filter(d => {
+    const hay = d[0] + " " + d[4] + " " + d[3];
+    return kws.every(k => hay.indexOf(k) >= 0);
+  });
+  if(!q && dreamCat === "全部"){ $id("dreamRes").innerHTML = ""; return; }
+  renderDream(list, q);
+}
+function initDreamPage(){
+  const cbox = $id("dreamChips");
+  if(!cbox) return;
+  cbox.innerHTML = DREAM_CATS.map(c => '<button type="button" class="dchip' + (c === dreamCat ? " on" : "") + '" data-cat="' + c + '">' + c + '</button>').join("");
+  cbox.querySelectorAll(".dchip").forEach(b => b.onclick = () => {
+    dreamCat = b.dataset.cat;
+    cbox.querySelectorAll(".dchip").forEach(x => x.classList.toggle("on", x === b));
+    dreamQuery();
+  });
+  $id("dreamQ").oninput = () => dreamQuery();
+  $id("dreamBack").onclick = () => { document.body.classList.remove("dream-on"); switchPage("p-number"); };
+  $id("dmCancel").onclick = () => { $id("dmText").value = ""; $id("dmContact").value = ""; $id("dmHint").className = "gm-hint"; $id("dmHint").textContent = "可匿名；留下联系方式，师傅方便时回复。"; };
+  $id("dmSend").onclick = () => submitGuestForm("解梦留言", "dmText", "dmContact", "dmHint", "dmSend");
+}
+function submitGuestForm(kind, textId, contactId, hintId, btnId){
+  const t = ($id(textId).value || "").trim();
+  const c = ($id(contactId).value || "").trim();
+  const hint = $id(hintId), btn = $id(btnId);
+  if(t.length < 2){ hint.className = "gm-hint err"; hint.textContent = "请先写几句再提交。"; return; }
+  btn.disabled = true; btn.textContent = "发送中…";
+  hint.className = "gm-hint"; hint.textContent = "正在发送…";
+  sendGuestMsg(kind, t.slice(0, 500), c.slice(0, 60)).then(() => {
+    hint.className = "gm-hint ok";
+    hint.textContent = "已收到 · " + (c ? "师傅会按你留的联系方式回复。" : "匿名留言已收到，师傅得空会看到。");
+    $id(textId).value = ""; $id(contactId).value = "";
+    btn.disabled = false; btn.textContent = "已送达";
+  }).catch(() => {
+    hint.className = "gm-hint err";
+    hint.textContent = "网络不稳，留言未送达；可复制后发微信给师傅，或稍后再试。";
+    btn.disabled = false; btn.textContent = "重新发送";
+  });
+}
+let gmMask = null;
+function closeGuestMsg(){ if(gmMask){ gmMask.remove(); gmMask = null; } }
+function openGuestMsg(){
+  closeContactSheet();
+  if(typeof closeSpecSheet === "function") closeSpecSheet();
+  closeGuestMsg();
+  const d = document.createElement("div");
+  d.className = "csmask"; d.id = "gmMask";
+  d.innerHTML = '<div class="csbox gm-box" role="dialog" aria-modal="true" aria-label="访客留言">'
+    + '<button class="csx" id="gmClose" type="button" aria-label="关闭">×</button>'
+    + '<div class="csseal">启明</div>'
+    + '<div class="cst">访客留言</div>'
+    + '<div class="css">可匿名 · 可留联系方式</div>'
+    + '<textarea id="gmText" class="gm-ta" maxlength="500" placeholder="想问的事、想说的话，写在这里…"></textarea>'
+    + '<input id="gmContact" class="gm-in" maxlength="60" placeholder="联系方式（微信 / 电话，可留空 = 匿名）" />'
+    + '<div class="gm-hint" id="gmHint">留空即匿名；留下微信或电话，师傅方便时回复。</div>'
+    + '<div class="pwbtns"><button class="btn ghost" id="gmCancel" type="button">关闭</button>'
+    + '<button class="btn" id="gmSend" type="button">发送留言</button></div></div>';
+  document.body.appendChild(d);
+  gmMask = d;
+  $id("gmClose").onclick = closeGuestMsg;
+  $id("gmCancel").onclick = closeGuestMsg;
+  d.addEventListener("click", e => { if(e.target === d) closeGuestMsg(); });
+  $id("gmSend").onclick = () => submitGuestForm("访客留言", "gmText", "gmContact", "gmHint", "gmSend");
+  setTimeout(() => { const el = $id("gmText"); if(el) el.focus(); }, 60);
+}
+function initDreamMsg(){
+  if(document.querySelector(".dream-fab")) return;
+  const b1 = document.createElement("button");
+  b1.type = "button"; b1.className = "corner-fab dream-fab"; b1.setAttribute("aria-label", "解梦");
+  b1.innerHTML = '<b>解梦</b><small>周公</small>';
+  b1.onclick = () => { document.body.classList.add("dream-on"); switchPage("p-dream"); };
+  document.querySelectorAll("nav button").forEach(x => x.addEventListener("click", () => document.body.classList.remove("dream-on")));
+  document.body.appendChild(b1);
+  const b2 = document.createElement("button");
+  b2.type = "button"; b2.className = "corner-fab msg-fab"; b2.setAttribute("aria-label", "访客留言");
+  b2.innerHTML = '<b>留言</b><small>可匿名</small>';
+  b2.onclick = openGuestMsg;
+  document.body.appendChild(b2);
+  initDreamPage();
+}
+
+initMatter(); initTime(); initYima(); initDates(); applyClientMode(); renderBrandFoot(); initAdminEntry(); initClientContact(); initSpecialEntry(); initName(); initBazi(); initDreamMsg();
 
 /* 支持通过链接直接查询：index.html?q=13800138000 或 ?t=plate&q=粤B12345 或 ?t=yima&s=1983-05-20&d=2026-12-30 */
 try{
