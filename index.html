@@ -3840,6 +3840,7 @@ function openGuestMsg(){
   setTimeout(() => { const el = $id("gmText"); if(el) el.focus(); }, 60);
 }
 function initDreamMsg(){
+  if(typeof HAND_ONLY !== "undefined" && HAND_ONLY) return;
   if(document.querySelector(".dream-fab")) return;
   const b1 = document.createElement("button");
   b1.type = "button"; b1.className = "corner-fab dream-fab"; b1.setAttribute("aria-label", "解梦");
