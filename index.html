@@ -1154,7 +1154,7 @@ function advBoxHtml(title, rowsHtml, bodyHtml, btnText, topic){
     + '<button class="btn sm advbtn" type="button" data-topic="' + esc(topic) + '">' + esc(btnText) + '</button></div>';
 }
 function numberAdviceHtml(r, lr, adv, isPlate){
-  if(r && r.ben && NUM_GOOD_HEX.indexOf(r.ben.n) >= 0) return "";
+  if(r && ((r.ben && NUM_GOOD_HEX.indexOf(r.ben.n) >= 0) || (r.bian && NUM_GOOD_HEX.indexOf(r.bian.n) >= 0))) return "";
   const lv = r.jd.level, sl = lr.st ? lr.st.level.name : "平";
   const weakLv = (lv === "凶" || lv === "小耗");
   const weakSt = ["弱", "衰", "不现"].indexOf(sl) >= 0;
