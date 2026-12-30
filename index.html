@@ -903,6 +903,7 @@ function loadRules(){
       if(!obj.brand) obj.brand = JSON.parse(JSON.stringify(DEFAULT_RULES.brand));
       if(!obj.strength) obj.strength = JSON.parse(JSON.stringify(DEFAULT_RULES.strength));
       if(!obj.name) obj.name = {};
+      if(obj.name){ delete obj.name.fullNames; delete obj.name.fullNote; delete obj.name.bonusRules; }
       if(!obj.time || !Array.isArray(obj.time.categories)) obj.time.categories = JSON.parse(JSON.stringify(DEFAULT_RULES.time.categories));
       else {
         if(!obj.time.categories.includes("外债追回")) obj.time.categories.push("外债追回");
