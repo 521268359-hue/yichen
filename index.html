@@ -523,8 +523,14 @@
           <button data-nsex="female">女 · 看官鬼</button>
         </div>
       </div>
-      <label>月建日辰参照日期（用于用神衰旺，默认今日）</label>
-      <input type="date" id="ndate" />
+      <div id="ndateBox">
+        <label>选号日期（月建日辰参照，用于用神衰旺，默认今日）</label>
+        <input type="date" id="ndate" />
+      </div>
+      <div id="pdateBox" style="display:none">
+        <label>挂牌日期（月建日辰参照，用于用神衰旺，默认今日）</label>
+        <input type="date" id="pdate" />
+      </div>
       <button class="btn" id="ncalc">起卦</button>
       <div class="result" id="nresult"></div>
     </div>
@@ -1224,7 +1230,7 @@ function renderNumber(){
 
   const adv = wuxingAdvice(ben);
   const nt = NOTES[ben.n];
-  const dv = $id("ndate").value;
+  const dv = (ntype === "plate" ? $id("pdate") : $id("ndate")).value;
   const ndate = /^(\d{4})-(\d{2})-(\d{2})$/.test(dv) ? dv.split("-").map(Number) : null;
   const lr = loveReading(r, nSex, ndate);
   if(nt){
@@ -1264,7 +1270,7 @@ function renderNumber(){
     module: "号码起卦",
     detail: (ntype === "plate" ? "车牌 " : "号码 ") + r.digits
       + " · " + (nSex === "female" ? "女·看官鬼" : "男·看妻财")
-      + " · 参照日 " + (dv || "今日"),
+      + " · " + (ntype === "plate" ? "挂牌日 " : "选号日 ") + (dv || "今日"),
     gua: ben.n + "（" + ben.p + "宫）· 动" + POSFULL[r.mv - 1],
     rel: r.rel + "（" + r.jd.level + "）",
     ys: lr.ys.name + "·" + lr.st.level.name
@@ -3634,6 +3640,7 @@ function initDates(){
   const ymd = t.getFullYear() + "-" + String(t.getMonth() + 1).padStart(2, "0") + "-" + String(t.getDate()).padStart(2, "0");
   $id("dstart").value = ymd;
   $id("ndate").value = ymd;
+  $id("pdate").value = ymd;
 }
 function applyClientMode(){
   if(CLIENT_VIEW) return;
@@ -3655,6 +3662,8 @@ function setType(t){
   document.querySelectorAll("[data-ntype]").forEach(x => x.classList.toggle("on", x.dataset.ntype === t));
   $id("nlabel").textContent = ntype === "mobile" ? "请输入 11 位手机号" : "请输入车牌号（3～5 位数字，字母不参与）";
   $id("ninput").value = ""; $id("ninput").placeholder = ntype === "mobile" ? "例如 13800138000" : "例如 粤B12345 或 12345";
+  $id("ndateBox").style.display = ntype === "mobile" ? "" : "none";
+  $id("pdateBox").style.display = ntype === "plate" ? "" : "none";
   $id("nresult").innerHTML = "";
 }
 document.querySelectorAll("[data-ntype]").forEach(b => b.onclick = () => setType(b.dataset.ntype));
@@ -3667,6 +3676,7 @@ document.querySelectorAll("[data-nsex]").forEach(b => {
   };
 });
 $id("ndate").onchange = () => { if($id("nresult").innerHTML) renderNumber(); };
+$id("pdate").onchange = () => { if($id("nresult").innerHTML) renderNumber(); };
 $id("ncalc").onclick = renderNumber;
 $id("ninput").addEventListener("keydown", e => { if(e.key === "Enter") renderNumber(); });
 $id("tcalc").onclick = () => openCalmBeat(renderTime);
@@ -4126,7 +4136,7 @@ try{
       document.querySelectorAll("[data-nsex]").forEach(x => x.classList.toggle("on", x.dataset.nsex === ns));
     }
     const nd = sp.get("nd");
-    if(nd && /^\d{4}-\d{2}-\d{2}$/.test(nd)) $id("ndate").value = nd;
+    if(nd && /^\d{4}-\d{2}-\d{2}$/.test(nd)){ $id("ndate").value = nd; $id("pdate").value = nd; }
     const q = sp.get("q");
     if(q){ $id("ninput").value = q; renderNumber(); }
   }
