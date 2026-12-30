@@ -2333,7 +2333,37 @@ function renderDays(){
 }
 
 /* ================= 通用 ================= */
-function copyText(t, okMsg){
+/* 复制内容给客户 · 需密码（003，刷新后重锁） */
+const COPY_PWD = "003";
+let copyUnlocked = false;
+function openCopyPwd(cb){
+  closeCatPwd();
+  const d = document.createElement("div");
+  d.className = "csmask"; d.id = "catPwdMask";
+  d.innerHTML = '<div class="csbox" role="dialog" aria-modal="true" aria-label="输入密码">'
+    + '<button class="csx" id="catPwdX" type="button" aria-label="关闭">×</button>'
+    + '<div class="csseal">启明</div>'
+    + '<div class="cst">复制内容 · 请输入密码</div>'
+    + '<div class="css">此项需凭密码开启</div>'
+    + '<input class="pwdin" id="catPwdIn" type="password" inputmode="numeric" maxlength="8" placeholder="请输入密码" autocomplete="off" />'
+    + '<div class="pwderr" id="catPwdErr"></div>'
+    + '<div class="pwbtns"><button class="btn ghost sm" id="catPwdCancel" type="button">取消</button>'
+    + '<button class="btn sm" id="catPwdOk" type="button">确认</button></div></div>';
+  document.body.appendChild(d);
+  const inp = $id("catPwdIn");
+  setTimeout(() => inp.focus(), 60);
+  const ok = () => {
+    if(inp.value.trim() === COPY_PWD){ copyUnlocked = true; closeCatPwd(); cb(); }
+    else { $id("catPwdErr").textContent = "密码不正确"; inp.value = ""; inp.focus(); }
+  };
+  $id("catPwdOk").onclick = ok;
+  $id("catPwdCancel").onclick = closeCatPwd;
+  $id("catPwdX").onclick = closeCatPwd;
+  d.addEventListener("click", e => { if(e.target === d) closeCatPwd(); });
+  inp.addEventListener("keydown", e => { if(e.key === "Enter"){ e.preventDefault(); ok(); } });
+}
+function copyText(t, okMsg, raw){
+  if(!raw && !copyUnlocked){ openCopyPwd(() => copyText(t, okMsg, true)); return; }
   const msg = okMsg || "已复制，可直接粘贴发给客户";
   if(navigator.clipboard && navigator.clipboard.writeText){
     navigator.clipboard.writeText(t).then(() => alert(msg)).catch(() => fallbackCopy(t, msg));
@@ -2363,7 +2393,7 @@ function brandCard(){
 }
 function bindBrandCard(){
   document.querySelectorAll(".brandbox .copyWx").forEach(b => {
-    b.onclick = () => copyText((RULES.brand && RULES.brand.wechat) || "", "微信号已复制，请打开微信添加师傅");
+    b.onclick = () => copyText((RULES.brand && RULES.brand.wechat) || "", "微信号已复制，请打开微信添加师傅", true);
   });
   document.querySelectorAll(".brandbox .bq").forEach(img => { img.onclick = openContactSheet; });
 }
@@ -2398,7 +2428,7 @@ function openContactSheet(topic){
   $id("csClose").onclick = closeContactSheet;
   d.addEventListener("click", e => { if(e.target === d) closeContactSheet(); });
   const cb = d.querySelector(".csCopy");
-  if(cb) cb.onclick = () => copyText(br.wechat || "", "微信号已复制，请打开微信添加师傅");
+  if(cb) cb.onclick = () => copyText(br.wechat || "", "微信号已复制，请打开微信添加师傅", true);
 }
 function initClientContact(){
   if(!CLIENT_VIEW || document.querySelector(".cta-fab")) return;
