@@ -459,6 +459,22 @@
   .gm-box .pwbtns{margin-top:12px}
   body.dream-on .cta-fab, body.dream-on .spec-fab{display:none}
 
+  /* ===== 换号 / 改名建议 ===== */
+  .advbox{background:linear-gradient(160deg,rgba(185,68,56,.26),rgba(28,20,18,.55));
+    border:1px solid rgba(212,168,94,.5);border-radius:12px;padding:12px 13px 13px;margin:12px 0;
+    box-shadow:0 0 0 3px rgba(185,68,56,.08)}
+  .advbox .ah{font-family:"Songti SC","STSong",serif;font-size:17px;color:#ffe4b8;letter-spacing:2px;
+    text-align:center;margin-bottom:6px;text-shadow:0 0 14px rgba(212,168,94,.3)}
+  .advbox .ab{font-size:12.5px;color:#eddcc2;line-height:1.85;margin:6px 0;text-align:left}
+  .advbox .ab b{color:#ffd9a0;font-weight:700}
+  .advbox .advbtn{display:block;margin:10px auto 0;min-width:180px}
+  .advrows{margin:6px 0 8px;border-top:1px dashed rgba(208,166,96,.22);border-bottom:1px dashed rgba(208,166,96,.22);padding:4px 0}
+  .advrow{display:flex;align-items:center;gap:8px;font-size:12px;line-height:1.9;color:#e9d8bf}
+  .advrow b{font-weight:700;color:#ffd9a0;width:30px;flex:none}
+  .advrow span{flex:1;min-width:0;word-break:break-all}
+  .advrow em{font-style:normal;font-size:11px;border-radius:4px;padding:0 6px;flex:none}
+  .advrow em.bad{color:#ffb9a6;background:rgba(199,48,31,.28);border:1px solid rgba(220,90,66,.5)}
+  .advrow em.ok{color:#a9d8b2;background:rgba(48,120,70,.22);border:1px solid rgba(80,150,100,.4)}
 </style>
 </head>
 <body class="client-mode">
@@ -1102,6 +1118,65 @@ function dualGuaHtml(ben, bian, mv){
   return '<div class="dual-gua">' + dualColumn(ben, mv, mark, '主卦') + dualColumn(bian, mv, mark, '变卦', ben.e) + '</div>';
 }
 
+/* ===== 换号 / 改名建议（号码、车牌欠佳时给出；引导联系师傅） ===== */
+const NUM_WX = { "水":"1、6", "火":"2、7", "木":"3、8", "金":"4、9", "土":"5、0" };
+function advBoxHtml(title, rowsHtml, bodyHtml, btnText, topic){
+  return '<div class="advbox"><div class="ah">' + esc(title) + '</div>'
+    + (rowsHtml || '') + '<div class="ab">' + bodyHtml + '</div>'
+    + '<button class="btn sm advbtn" type="button" data-topic="' + esc(topic) + '">' + esc(btnText) + '</button></div>';
+}
+function numberAdviceHtml(r, lr, adv, isPlate){
+  const lv = r.jd.level, sl = lr.st ? lr.st.level.name : "平";
+  const weakLv = (lv === "凶" || lv === "小耗");
+  const weakSt = ["弱", "衰", "不现"].indexOf(sl) >= 0;
+  if(!weakLv && !weakSt) return "";
+  const el = (lr.ys && lr.ys.line && lr.ys.line[1]) || (adv && adv.me) || "木";
+  const nums = NUM_WX[el] || "";
+  const reasons = [];
+  if(lv === "凶") reasons.push("体用相克，卦气逆而不顺");
+  else if(lv === "小耗") reasons.push("体生用，气有所泄，用力多而得益少");
+  if(sl === "不现") reasons.push("卦中用神不现，事少凭依");
+  else if(sl === "弱" || sl === "衰") reasons.push("用神" + sl + "而少气，主事力薄");
+  const why = reasons.join("；");
+  const rowEl = '<div class="ab">此' + (isPlate ? "牌" : "号") + esc(why) + '。</div>';
+  if(!isPlate){
+    return advBoxHtml("换号建议", rowEl,
+      '<div class="ab">号码随身，朝夕听用，久则气随数移，恐在财运与行事上多遇迟滞、耗散。</div>'
+      + '<div class="ab">若条件允许，可考虑另择新号：新号宜多用属<b>' + esc(el) + '</b>之数（' + esc(nums) + '），卦气得生扶为佳。换号之前，建议先请师傅按八字喜用核对，再定号段与尾数。</div>',
+      "联系师傅 · 换号详批", "手机号码换号");
+  }
+  return advBoxHtml("换牌建议", rowEl,
+    '<div class="ab">车牌随车而行，系出入平安与行事顺逆，久用欠和之牌，恐多劳心、多费周折。</div>'
+    + '<div class="ab">可考虑更换车牌或重新选号：新牌宜多用属<b>' + esc(el) + '</b>之数（' + esc(nums) + '），卦气得扶为佳；选号、上牌亦可另择吉日。详情可请师傅一并核对。</div>',
+    "联系师傅 · 选牌详批", "车牌选号");
+}
+function nameAdviceHtml(r){
+  if(r.isFull || r.bonus || r.total >= 65) return "";
+  const g = {}; r.gridDefs.forEach(x => g[x.k] = x);
+  const lvOf = k => (g[k] ? g[k].level : "");
+  const weak = x => NM_SHULI_PTS[x] < 60;
+  const scWeak = NM_SANCAI_PTS[r.sc.level] < 60;
+  const dims = [
+    { n:"财运", weak: weak(lvOf("总格")), t:"总格 " + r.zong + " · " + lvOf("总格") },
+    { n:"官运", weak: weak(lvOf("人格")), t:"人格 " + r.ren + " · " + lvOf("人格") },
+    { n:"感情", weak: weak(lvOf("地格")) || weak(lvOf("外格")), t:"地格 " + r.di + " · " + lvOf("地格") + "／外格 " + r.wai + " · " + lvOf("外格") },
+    { n:"健康", weak: scWeak, t:"三才 " + r.scKey + " · " + r.sc.level }
+  ];
+  let rows = '<div class="advrows">';
+  dims.forEach(d => {
+    rows += '<div class="advrow"><b>' + d.n + '</b><span>' + esc(d.t) + '</span>'
+      + '<em class="' + (d.weak ? "bad" : "ok") + '">' + (d.weak ? "偏弱" : "尚可") + '</em></div>';
+  });
+  rows += '</div>';
+  const bads = dims.filter(d => d.weak).map(d => d.n);
+  const lead = bads.length
+    ? "此名综合 " + r.total + " 分，列「" + r.level + "」。就财运、官运、感情、健康四途看，" + bads.join("、") + "一路数理偏弱。"
+    : "此名综合 " + r.total + " 分，列「" + r.level + "」。四途单看尚可，然总分、音律与五行搭配偏弱。";
+  const body = '<div class="ab">' + esc(lead) + '名字朝夕呼唤，久用成习，传统主张数理欠扶之名宜早更易，以免久耗气运。</div>'
+    + '<div class="ab">建议改名：新名宜合八字喜用，五格相生、三才顺遂，兼顾音律与字义。改名须按生辰细推，可先请师傅详批命局，再定佳名。</div>';
+  return advBoxHtml("改名建议", rows, body, "联系师傅 · 改名详批", "姓名改名");
+}
+
 function renderNumber(){
   const box = $id("nresult");
   const raw = $id("ninput").value.trim();
@@ -1138,7 +1213,9 @@ function renderNumber(){
   h += '<div class="duan"><div class="drow"><span>' + esc(lr.focus) + '</span></div>'
      + '<div class="dtxt">' + esc(lr.text) + '</div></div>';
   h += strengthCardHtml(lr.st);
-  h += '<div class="lead cta"><b>具体详批请联系师傅</b><span>恋爱感情涉及双方具体情形与时机，需结合卦象细辨，请长按识别下方二维码加师傅微信。</span></div>';
+  const advBox = numberAdviceHtml(r, lr, adv, ntype === "plate");
+  h += advBox;
+  if(!advBox) h += '<div class="lead cta"><b>具体详批请联系师傅</b><span>恋爱感情涉及双方具体情形与时机，需结合卦象细辨，请长按识别下方二维码加师傅微信。</span></div>';
   h += wuxingCardHtml(adv);
   h += '<div class="kv"><span>体 / 用</span><span>体：' + r.tiName + TRI_ELEMENT[r.tiName] + '　用：' + r.yongName + TRI_ELEMENT[r.yongName] + '</span></div>';
   h += '<div class="kv"><span>体用关系</span><span>' + r.rel + '　<span class="tag ' + jcls + '">' + r.jd.level + '</span></span></div>';
@@ -2759,6 +2836,7 @@ function renderName(){
       + ' 分 · 音律 ' + Math.round(r.toneScore) + ' 分。姓名评分以五格剖象与字形五行为主，仅供取名参考；若需结合八字细断，请由师傅人工详批。'
       + '</div></div>';
   }
+  h += nameAdviceHtml(r);
   h += '<div class="actions"><button class="btn ghost sm" id="copyNm">复制姓名评分</button></div>';
   h += brandCard();
   box.innerHTML = h;
@@ -3861,7 +3939,7 @@ function initDreamMsg(){
   if(document.querySelector(".dream-fab")) return;
   const b1 = document.createElement("button");
   b1.type = "button"; b1.className = "corner-fab dream-fab"; b1.setAttribute("aria-label", "解梦");
-  b1.innerHTML = '<b>解梦</b><small>周公</small>';
+  b1.innerHTML = '<b>解梦</b><small>懿投稿</small>';
   b1.onclick = () => { document.body.classList.add("dream-on"); switchPage("p-dream"); };
   document.querySelectorAll("nav button").forEach(x => x.addEventListener("click", () => document.body.classList.remove("dream-on")));
   document.body.appendChild(b1);
@@ -3873,7 +3951,12 @@ function initDreamMsg(){
   initDreamPage();
 }
 
-initMatter(); initTime(); initYima(); initDates(); applyClientMode(); renderBrandFoot(); initAdminEntry(); initClientContact(); initSpecialEntry(); initName(); initBazi(); initDreamMsg();
+  document.addEventListener("click", e => {
+    const t = e.target;
+    const b = t && t.closest ? t.closest(".advbtn") : null;
+    if(b){ openContactSheet(b.getAttribute("data-topic") || ""); }
+  }, {passive:true});
+  initMatter(); initTime(); initYima(); initDates(); applyClientMode(); renderBrandFoot(); initAdminEntry(); initClientContact(); initSpecialEntry(); initName(); initBazi(); initDreamMsg();
 
 /* 支持通过链接直接查询：index.html?q=13800138000 或 ?t=plate&q=粤B12345 或 ?t=yima&s=1983-05-20&d=2026-12-30 */
 try{
