@@ -1146,12 +1146,15 @@ function dualGuaHtml(ben, bian, mv){
 
 /* ===== 换号 / 改名建议（号码、车牌欠佳时给出；引导联系师傅） ===== */
 const NUM_WX = { "水":"1、6", "火":"2、7", "木":"3、8", "金":"4、9", "土":"5、0" };
+/* 吉卦：号码/车牌占得这些卦，不出换号、换牌建议 */
+const NUM_GOOD_HEX = ["地风升","乾为天","坤为地","火地晋","天地否","地天泰","山天大畜","火天大有","雷天大壮"];
 function advBoxHtml(title, rowsHtml, bodyHtml, btnText, topic){
   return '<div class="advbox"><div class="ah">' + esc(title) + '</div>'
     + (rowsHtml || '') + '<div class="ab">' + bodyHtml + '</div>'
     + '<button class="btn sm advbtn" type="button" data-topic="' + esc(topic) + '">' + esc(btnText) + '</button></div>';
 }
 function numberAdviceHtml(r, lr, adv, isPlate){
+  if(r && r.ben && NUM_GOOD_HEX.indexOf(r.ben.n) >= 0) return "";
   const lv = r.jd.level, sl = lr.st ? lr.st.level.name : "平";
   const weakLv = (lv === "凶" || lv === "小耗");
   const weakSt = ["弱", "衰", "不现"].indexOf(sl) >= 0;
