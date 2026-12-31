@@ -419,6 +419,9 @@
   .ftags span{font-size:10px;padding:2px 6px;border-radius:8px;background:rgba(208,166,96,.08);border:1px solid rgba(208,166,96,.22);color:#e4cfa4}
   .ftags span.hi{color:#f0c8a0;border-color:rgba(226,186,118,.5);background:rgba(163,44,32,.18)}
   .fnote{font-size:9.8px;color:var(--muted);line-height:1.6;margin-top:6px}
+  .fkou{font-size:10px;line-height:1.65;color:#e4cfa4;background:rgba(208,166,96,.08);
+    border:1px solid rgba(208,166,96,.24);border-radius:8px;padding:7px 9px;margin-bottom:10px}
+  .fkou b{color:var(--gold-soft);font-weight:600}
   /* 大运 · 流年 · 流月神煞细表 */
   .fyunbar{display:flex;gap:5px;overflow-x:auto;padding:2px 1px 6px;scrollbar-width:thin}
   .fyunbar button{flex:none;font-family:inherit;cursor:pointer;padding:4px 8px;border-radius:7px;font-size:10.5px;
@@ -1283,7 +1286,7 @@ header.ny-on .orn .st{filter:drop-shadow(0 0 9px rgba(238,196,126,.65))}
       <button class="btn" id="bzCalc">排 盘</button>
       <div class="result" id="bzResult"></div>
     </div>
-    <div class="foot">按节气交接排四柱，默认北京时间、未校正真太阳时；排盘与断语仅供参考。</div>
+    <div class="foot">四柱与流年流月统一按节气交节换月（非农历初一），默认北京时间、未校正真太阳时；排盘与断语仅供参考。</div>
   </section>
 
   <!-- 解梦（周公解梦） -->
@@ -3928,7 +3931,7 @@ function flowMonthsOf(yr){
 }
 function flowMonthsHtml(bx, yun, yr){
   const gz = gzOfYear(yr), dayRef = [{ k:"日", gz:bx.dg }];
-  let h = '<div class="fmmap"><div class="fmhd">流月神煞 · 五虎遁起月，按节气交接（寅月起立春）</div>';
+  let h = '<div class="fmmap"><div class="fmhd">流月神煞 · 统一按十二节交节换月＋五虎遁起月（寅月起立春，非农历初一）</div>';
   flowMonthsOf(yr).forEach(m => {
     const mss = shenshaOfGz(bx, m.gz);
     const mrel = gzRelShort(m.gz, [{ k:"岁", gz }, { k:"运", gz:yun.gz }].concat(dayRef));
@@ -3954,7 +3957,7 @@ function flowTableHtml(bx, yi, openYear){
     '<button type="button" data-fy="' + i + '" class="' + (i === yi0 ? 'on' : '') + '">'
     + '<b>' + esc(y.gz) + '</b>' + y.age + '–' + y.endAge + '岁' + (y.current ? ' · 今' : '') + '</button>').join('') + '</div>';
   h += '<div class="fysum">当前查看：' + esc(yun.gz) + ' 大运（' + yun.god + '）· ' + yun.year + '–' + yun.endYear
-    + '年 · 点流年可展开当年十二流月</div><div class="fylist">';
+    + '年（按立春起的节气年）· 点流年展开当年十二流月</div><div class="fylist">';
   for(let k = 0; k < 10; k++){
     const yr = yun.year + k;
     const gz = gzOfYear(yr);
@@ -3970,14 +3973,17 @@ function flowTableHtml(bx, yi, openYear){
     if(isOpen) h += flowMonthsHtml(bx, yun, yr);
     h += '</div>';
   }
-  h += '</div><div class="fnote">神煞以年干、年支、月支、日干通行口诀排定，与四柱神煞同口径；'
-    + '流月按五虎遁与节气交接排定（各月约对应公历一月，精确日至交节时刻为准）。各派取用略有出入，仅作参考，不作吉凶死断。</div></div>';
+  h += '</div><div class="fnote">统一口径：流年以立春交接为界，流月以十二节交节换月（寅月起立春，不按农历初一），'
+    + '月干按五虎遁自年干起正月；神煞以年干、年支、月支、日干通行口诀排定，与四柱同法。'
+    + '精确月界以当年交节时刻为准，仅作参考，不作吉凶死断。</div></div>';
   return h;
 }
 
 function finePanelHtml(bx){
   const pal = palaceOf(bx), ling = lingOf(bx), rel = relationOf(bx), cg = chengguOf(bx), ss = shenshaOf(bx);
-  let h = '<div class="fsec"><div class="fsec-h">胎元 · 命宫 · 身宫</div><div class="fgrid">'
+  let h = '<div class="fkou"><b>本系统统一口径</b> · 四柱月柱、人元司令、流年与流月一律以十二「节」交节时刻换月（寅月起立春、卯月起惊蛰……丑月起小寒），'
+    + '不以农历初一为界；月干统一按五虎遁自年干起正月；神煞在四柱、大运、流年、流月四层同用一套口诀。结果仅作参考，不作吉凶死断。</div>';
+  h += '<div class="fsec"><div class="fsec-h">胎元 · 命宫 · 身宫</div><div class="fgrid">'
     + '<div class="fcell"><span>胎元</span><b>' + esc(pal.tai) + '</b><small style="color:var(--muted);font-size:9.5px">月干进一·支进三</small></div>'
     + '<div class="fcell"><span>命宫</span><b>' + esc(pal.ming) + '</b><small style="color:var(--muted);font-size:9.5px">月时合数起宫</small></div>'
     + '<div class="fcell"><span>身宫</span><b>' + esc(pal.shen) + '</b><small style="color:var(--muted);font-size:9.5px">命宫对冲</small></div>'
@@ -3992,13 +3998,13 @@ function finePanelHtml(bx){
   });
   h += '</div>' + (ss.special.length
     ? '<div class="ftags" style="margin-top:6px">' + ss.special.map(x => '<span class="hi">' + esc(x) + '</span>').join('') + '</div>' : '')
-    + '<div class="fnote">以日干、年干、年支、月支通行口诀排定；各派取用略有出入，仅作参考。</div></div>';
+    + '<div class="fnote">统一以日干、年干、年支、月支通行口诀排定，与大运、流年、流月神煞同口径；仅作参考。</div></div>';
 
   h += '<div class="fsec"><div class="fsec-h">人元司令 · 月令分用</div><div class="flist">'
     + '<div><span class="lab">交节</span>' + esc(ling.jieTxt) + ' 后第 ' + ling.days + ' 天 · 月令 ' + bx.pillars[1].branch + '</div>'
     + '<div><span class="lab">司令</span><b style="color:var(--gold-soft)">' + esc(ling.cur) + '</b>（' + ling.part + '，约 ' + ling.dur + ' 日）</div>'
     + '<div><span class="lab">分用</span>' + esc(ling.segTxt) + '</div>'
-    + '</div><div class="fnote">按节后 7/5/3 日粗略分段（两藏 10/5、一藏 15），各派分日用事略有出入。</div></div>';
+    + '</div><div class="fnote">统一按十二节交节后 7/5/3 日分段（两藏 10/5、一藏 15），与月柱、流月同一节气口径；仅作参考。</div></div>';
 
   h += '<div class="fsec"><div class="fsec-h">干支刑冲合害</div>';
   const rkeys = Object.keys(rel);
@@ -4013,7 +4019,7 @@ function finePanelHtml(bx){
     + '<div class="fcell"><span>农历日</span><b>' + cgTxt(cg.day) + '</b></div>'
     + '<div class="fcell"><span>时辰</span><b>' + cgTxt(cg.hr) + '</b></div>'
     + '</div><div class="flist" style="margin-top:7px"><span class="lab">合计骨重</span><b style="color:var(--gold-soft);font-size:14px">' + cgTxt(cg.total) + '</b></div>'
-    + '<div class="fnote">按农历年月日时与通行称骨表折算；称骨属民俗歌诀，各版本略有出入，仅作民俗参看。</div></div>';
+    + '<div class="fnote">统一按农历年月日时与本系统内置通行称骨表折算；称骨属民俗歌诀，仅作民俗参看。</div></div>';
 
   const yunTags = bx.yun.list.map(y => {
     const marks = shenshaOfGz(bx, y.gz).slice(0, 6).map(x => x.n.replace("贵人", ""));
@@ -4160,7 +4166,7 @@ function openYunModal(bx, yi){
     + '<button class="csx" type="button" aria-label="关闭">×</button>'
     + '<div class="cst">' + y.gz + ' 大运 · 流年</div>'
     + '<div class="ynsub">' + esc(y.god) + ' · ' + y.age + '–' + y.endAge + '岁 · ' + y.year + '–' + y.endYear + '</div>'
-    + '<div class="nmtxt">流年干支与十神相对日主 ' + bx.dayGan + bx.dayWx + ' 排定；喜忌参'
+    + '<div class="nmtxt">流年以立春交接为界，干支与十神相对日主 ' + bx.dayGan + bx.dayWx + ' 排定；喜忌参'
     + (mode === "ziping" ? "子平格局" : "邵伟华派旺衰") + '，只作气象参看，不作定论。</div>'
     + '<div class="lnlist">' + rows.join("") + '</div></div>';
   document.body.appendChild(mask);
