@@ -198,7 +198,7 @@
     box-shadow:0 0 0 3px rgba(185,68,56,.08)}
   .lead.cta b{display:block;font-size:18px;color:#ffe4b8;letter-spacing:2px;line-height:1.5;
     text-shadow:0 0 14px rgba(212,168,94,.35);margin-bottom:2px}
-  .dual-gua{display:grid;grid-template-columns:1.14fr .86fr;gap:7px;margin-bottom:10px}
+  .dual-gua{display:grid;grid-template-columns:1.28fr .72fr;gap:7px;margin-bottom:10px}
   .gcol{background:#191312;border:1px solid var(--line);border-radius:10px;padding:7px 8px}
   .gcol-h{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
   .gcol-tag{font-size:9px;border:1px solid var(--line-red);color:var(--red-soft);border-radius:4px;padding:0 4px}
@@ -212,7 +212,7 @@
   .dline{display:flex;align-items:center;gap:3px;padding:3px 0;font-size:11.5px;color:var(--ink);white-space:nowrap}
   .dline.dong{color:var(--red-soft)}
   .lshen{width:13px;flex:none;color:var(--gold);font-size:11px;font-family:"Songti SC","STSong",serif}
-  .fu{color:var(--red-soft);font-size:9.5px}
+  .fu{color:var(--red-soft);font-size:9px}
   .dp{width:10px;flex:none;color:var(--muted);font-size:9.5px}
   .dq{flex:1;min-width:0}
   .db{width:11px;flex:none;text-align:center;font-size:10px;color:var(--gold)}
@@ -1507,7 +1507,9 @@ function fushenOf(ben, ysName){
   const first = HEX.find(h => h.p === ben.p && h.u === h.l);
   if(!first) return null;
   const idx = first.L.findIndex(L => L[2] === ysName);
-  return idx < 0 ? null : { pos: idx + 1, name: ysName };
+  if(idx < 0) return null;
+  const L = first.L[idx];
+  return { pos: idx + 1, name: ysName, text: ysName + L[0] + L[1] };
 }
 function dualColumn(hex, mv, mark, tag, me, lshen, fu){
   const lines = me ? bianLines(hex, me) : hex.L;
@@ -1518,7 +1520,7 @@ function dualColumn(hex, mv, mark, tag, me, lshen, fu){
         + miniHex(hex, mv, mark) + '<div class="dsep"></div>';
   for(let k = 5; k >= 0; k--){
     const L = lines[k], dong = (k + 1) === mv;
-    const fuTag = (!me && fu && fu.pos === k + 1) ? '<span class="fu">（伏' + fu.name + '）</span>' : '';
+    const fuTag = (!me && fu && fu.pos === k + 1) ? '<span class="fu">（伏' + fu.text + '）</span>' : '';
     h += '<div class="dline' + (dong ? ' dong' : '') + '">'
        + (!me && lshen ? '<span class="lshen">' + lshen[k] + '</span>' : '')
        + '<span class="dp">' + POSNAME[k] + '</span>'
