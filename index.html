@@ -712,6 +712,27 @@ body.on-home .homebar{display:none}
   color:var(--ink);padding:9px;font-size:11.5px;line-height:1.6;outline:none;resize:vertical}
 .sprev-ta:focus{border-color:var(--red-soft)}
 .sprev-item .btn{margin-top:8px;width:100%}
+
+/* 2027 元旦轻量氛围（仅顶部留白，不遮挡任何功能；节后调用 __clearNewYear() 即可撤除） */
+header.ny-on{overflow:visible}
+header.ny-on::before{content:"";position:absolute;left:6%;right:6%;top:-46px;height:150px;z-index:0;pointer-events:none;
+  background:radial-gradient(ellipse at 50% 0%,rgba(210,70,45,.13),transparent 72%)}
+header.ny-on::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+  background-image:
+    radial-gradient(1.3px 1.3px at 20% 20%,rgba(235,192,120,.55),transparent),
+    radial-gradient(1.1px 1.1px at 30% 46%,rgba(235,192,120,.35),transparent),
+    radial-gradient(1.5px 1.5px at 76% 16%,rgba(235,192,120,.5),transparent),
+    radial-gradient(1px 1px at 84% 40%,rgba(240,160,110,.45),transparent),
+    radial-gradient(1px 1px at 8% 52%,rgba(235,192,120,.35),transparent),
+    radial-gradient(1.2px 1.2px at 92% 56%,rgba(235,192,120,.35),transparent)}
+header.ny-on .orn,header.ny-on .brand,header.ny-on .sub{position:relative;z-index:1}
+header.ny-on .orn .st{filter:drop-shadow(0 0 9px rgba(238,196,126,.65))}
+.ny-badge{position:absolute;top:18px;left:0;z-index:2;pointer-events:none;padding:3px 11px;border-radius:14px;
+  background:linear-gradient(135deg,#a32c20,#7e1e16);border:1px solid rgba(226,186,118,.85);
+  color:#ffe8c2;font-size:10.5px;letter-spacing:1px;font-family:"Songti SC","STSong",serif;
+  box-shadow:0 0 12px rgba(185,68,56,.25);line-height:1.5}
+.ny-wish{position:absolute;top:22px;right:0;z-index:2;pointer-events:none;color:rgba(224,186,126,.8);
+  font-family:"Songti SC","STSong",serif;font-size:10px;letter-spacing:1.5px;line-height:1.5}
 /*__HOME_CSS_END__*/
 </style>
 </head>
@@ -824,6 +845,7 @@ body.on-home .homebar{display:none}
   </div>
   <div class="foot">照片仅用于本次勘验；结果仅供参考，具体以实地勘验为准。</div>
 </section>
+<!--__HOME_MODULES_END__-->
 <!--__HOME_MODULES_END__-->
 <!--__HOME_MODULES_END__-->
 <!--__HOME_MODULES_END__-->
@@ -4914,9 +4936,36 @@ function initDreamMsg(){
     /* 客户版隐藏师傅专用入口（运行时兜底，构建时也会静态移除） */
     document.querySelectorAll("[data-client-only]").forEach(el => { el.style.display = CLIENT_VIEW ? "" : "none"; });
     document.querySelectorAll("[data-master-only]").forEach(el => { el.style.display = CLIENT_VIEW ? "none" : ""; });
-    initTarot(); initSpace();
+    initTarot(); initSpace(); initNewYear();
     window.__tarotMusicOn = () => musicOn;
     window.__starOn = () => starOn;
+  }
+
+  /* 2027 元旦轻量氛围：顶部小徽章 + 祝语 + 烟花星芒，节后可一键撤除 */
+  function initNewYear(){
+    const hd = document.querySelector("header");
+    if(!hd || hd.querySelector(".ny-badge")) return;
+    const b = document.createElement("div"); b.className = "ny-badge"; b.dataset.ny = "2027";
+    b.textContent = "2027 · 元旦";
+    const w = document.createElement("div"); w.className = "ny-wish"; w.dataset.ny = "2027";
+    w.textContent = "新岁启运 · 万象更新";
+    hd.appendChild(b); hd.appendChild(w);
+    const st = hd.querySelector(".orn .st");
+    if(st && !st.dataset.nyOrig){
+      st.dataset.nyOrig = st.innerHTML;
+      st.innerHTML = '<svg width="18" height="18" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">'
+        + '<g stroke="#efd6a2" stroke-width="1.6" stroke-linecap="round">'
+        + '<path d="M20 5v8M20 27v8M5 20h8M27 20h8M9.4 9.4l5.7 5.7M24.9 24.9l5.7 5.7M30.6 9.4l-5.7 5.7M15.1 24.9l-5.7 5.7"/>'
+        + '</g><g fill="#f0a06e"><circle cx="20" cy="5.5" r="1.1"/><circle cx="34.5" cy="20" r="1.1"/>'
+        + '<circle cx="20" cy="34.5" r="1.1"/><circle cx="5.5" cy="20" r="1.1"/></g>'
+        + '<circle cx="20" cy="20" r="2.2" fill="#ffe8c2"/></svg>';
+    }
+    hd.classList.add("ny-on");
+    window.__clearNewYear = () => {
+      hd.querySelectorAll('[data-ny="2027"]').forEach(e => e.remove());
+      hd.classList.remove("ny-on");
+      if(st && st.dataset.nyOrig){ st.innerHTML = st.dataset.nyOrig; delete st.dataset.nyOrig; }
+    };
   }
 
   /* 页面切换钩子：主页状态、返回条与星空音乐/动画生命周期 */
