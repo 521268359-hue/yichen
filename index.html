@@ -419,6 +419,36 @@
   .ftags span{font-size:10px;padding:2px 6px;border-radius:8px;background:rgba(208,166,96,.08);border:1px solid rgba(208,166,96,.22);color:#e4cfa4}
   .ftags span.hi{color:#f0c8a0;border-color:rgba(226,186,118,.5);background:rgba(163,44,32,.18)}
   .fnote{font-size:9.8px;color:var(--muted);line-height:1.6;margin-top:6px}
+  /* 大运 · 流年 · 流月神煞细表 */
+  .fyunbar{display:flex;gap:5px;overflow-x:auto;padding:2px 1px 6px;scrollbar-width:thin}
+  .fyunbar button{flex:none;font-family:inherit;cursor:pointer;padding:4px 8px;border-radius:7px;font-size:10.5px;
+    background:#191312;border:1px solid var(--line);color:#d8d0bf;line-height:1.3}
+  .fyunbar button b{color:var(--gold-soft);font-family:"Songti SC",serif;font-size:12px;margin-right:3px}
+  .fyunbar button.on{background:rgba(163,44,32,.18);border-color:rgba(226,186,118,.55);color:#ffe8c2}
+  .fysum{font-size:10px;color:var(--muted);margin:2px 0 6px}
+  .fylist{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#191312}
+  .fyrow+.fyrow{border-top:1px dashed rgba(201,161,90,.14)}
+  .fyrow.now{background:rgba(185,68,56,.08)}
+  .fyh{position:relative;display:flex;align-items:flex-start;gap:6px;padding:7px 22px 7px 8px;cursor:pointer;flex-wrap:wrap}
+  .fyt{font-size:10px;color:var(--muted);white-space:nowrap;line-height:1.7}
+  .fygz{font-family:"Songti SC",serif;font-size:13px;color:var(--gold-soft);letter-spacing:1px;white-space:nowrap;line-height:1.5}
+  .fyrel{font-size:9.5px;color:#c4b9a4;white-space:nowrap;line-height:1.7}
+  .fyss{display:flex;flex-wrap:wrap;gap:3px;flex:1;min-width:70px}
+  .fyss i,.fmss i{font-style:normal;font-size:9px;padding:1px 4px;border-radius:6px;line-height:1.45;
+    border:1px solid rgba(208,166,96,.26);color:#e4cfa4;background:rgba(208,166,96,.08);white-space:nowrap}
+  .fyss i.ji,.fmss i.ji{color:#e0a99c;border-color:rgba(190,90,75,.35);background:rgba(163,44,32,.12)}
+  .fyh em{position:absolute;right:8px;top:8px;font-style:normal;color:var(--gold-soft);font-size:12px;line-height:1.5;transition:transform .2s}
+  .fyrow.open .fyh em{transform:rotate(180deg)}
+  .fmmap{border-top:1px dashed rgba(201,161,90,.16);padding:5px 8px 7px;background:rgba(0,0,0,.14)}
+  .fmhd{font-size:9.5px;color:var(--muted);margin-bottom:4px}
+  .fmrow{display:flex;align-items:flex-start;gap:5px;padding:5px 0;flex-wrap:wrap}
+  .fmrow+.fmrow{border-top:1px solid rgba(208,166,96,.08)}
+  .fmm{font-size:10px;color:#d8d0bf;white-space:nowrap;width:44px;line-height:1.6}
+  .fmd{font-size:9px;color:var(--muted);white-space:nowrap;width:64px;line-height:1.7}
+  .fmgz{font-family:"Songti SC",serif;font-size:11.5px;color:var(--gold-soft);white-space:nowrap;line-height:1.5}
+  .fmtail{flex:1;min-width:130px;display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+  .fmrel{font-size:9px;color:#e0a99c;line-height:1.6}
+  .fmss{display:flex;flex-wrap:wrap;gap:3px}
   .bzwx{display:grid;gap:5px;margin-top:4px}
   .bzwx .row{display:flex;align-items:center;gap:8px;font-size:12px}
   .bzwx .nm{width:18px;flex:none;color:var(--gold-soft);font-weight:600}
@@ -3830,6 +3860,121 @@ function chengguOf(bx){
   return { y, mo, day, hr, total: Math.round((y + mo + day + hr) * 10) / 10 };
 }
 
+/* 任意大运/流年/流月干支的通行神煞（与四柱神煞同口径） */
+function shenshaOfGz(bx, gz){
+  if(!gz || gz.length < 2) return [];
+  const g = gz[0], z = gz[1], yG = bx.yg[0], yB = bx.yg[1], mB = bx.mg[1], dG = bx.dayGan;
+  const out = [];
+  const add = (n, good, hit) => { if(hit) out.push({ n, g: good }); };
+  add("天乙贵人", true, (SS_TIANYI[dG] || []).includes(z));
+  add("天乙·年", true, (SS_TIANYI[yG] || []).includes(z));
+  add("文昌贵人", true, SS_WENCHANG[dG] === z);
+  add("禄神", true, SS_LU[dG] === z);
+  add("羊刃", false, SS_YANGREN[dG] === z);
+  add("金舆", true, SS_JINYU[dG] === z);
+  add("驿马", true, SS_YIMA[yB] === z);
+  add("桃花", true, SS_TAOHUA[yB] === z);
+  add("将星", true, SS_JIANGXING[yB] === z);
+  add("华盖", true, SS_HUAGAI[yB] === z);
+  add("劫煞", false, SS_JIESHA[yB] === z);
+  add("亡神", false, SS_WANGSHEN[yB] === z);
+  add("孤辰", false, SS_GUCHEN[yB] === z);
+  add("寡宿", false, SS_GUASU[yB] === z);
+  add("红鸾", true, SS_HONGLUAN[yB] === z);
+  add("天喜", true, CHONG[SS_HONGLUAN[yB]] === z);
+  add("天德贵人", true, SS_TIANDE[mB] === g);
+  add("月德贵人", true, SS_YUEDE[mB] === g);
+  return out.sort((a, b) => (b.g ? 1 : 0) - (a.g ? 1 : 0));
+}
+/* 干支与参照柱（岁/运/日）的合冲刑害简标 */
+function gzRelShort(gz, refs){
+  if(!gz || gz.length < 2) return [];
+  const g = gz[0], z = gz[1], out = [];
+  (refs || []).forEach(r => {
+    if(!r || !r.gz || r.gz === gz) return;
+    const rg = r.gz[0], rz = r.gz[1];
+    if(GANHE5[g] === rg) out.push("合" + r.k);
+    if(GANCHONG[g] === rg) out.push("冲" + r.k);
+    if(HE6[z] === rz) out.push("支合" + r.k);
+    if(CHONG[z] === rz) out.push("冲" + r.k);
+    if(HAI6[z] === rz) out.push("害" + r.k);
+    if((z === "子" && rz === "卯") || (z === "卯" && rz === "子")) out.push("刑" + r.k);
+    if(ZIXING.includes(z) && z === rz) out.push("自刑");
+    for(const arr of XING3) if(arr.includes(z) && arr.includes(rz) && z !== rz) out.push("三刑" + r.k);
+  });
+  return [...new Set(out)];
+}
+function ssTags(list){
+  return list.length
+    ? list.map(x => '<i class="' + (x.g ? '' : 'ji') + '">' + esc(x.n) + '</i>').join('')
+    : '<i>—</i>';
+}
+/* 流年十二流月：五虎遁起月 + 节气交接定月界 */
+const WUHUDUN_M = { "甲":2,"己":2,"乙":4,"庚":4,"丙":6,"辛":6,"丁":8,"壬":8,"戊":0,"癸":0 };
+const LM_NAMES = ["正月","二月","三月","四月","五月","六月","七月","八月","九月","十月","冬月","腊月"];
+function flowMonthsOf(yr){
+  const startG = WUHUDUN_M[gzOfYear(yr)[0]] || 2;
+  const out = [];
+  for(let k = 0; k < 12; k++){
+    const j1 = jqAt(yr + (k >= 11 ? 1 : 0), (2 + 2 * k) % 24);
+    const k2 = k + 1;
+    const j2 = jqAt(yr + (k2 >= 11 ? 1 : 0), (2 + 2 * k2) % 24);
+    const gz = GAN[(startG + k) % 10] + ZHI[(2 + k) % 12];
+    out.push({ name: LM_NAMES[k], branch: ZHI[(2 + k) % 12], gz,
+      range: (j1 && j2) ? (j1.m + "/" + j1.d + "–" + j2.m + "/" + j2.d) : "—",
+      jie: j1 ? (j1.name + (j2 ? "～" + j2.name : "")) : "" });
+  }
+  return out;
+}
+function flowMonthsHtml(bx, yun, yr){
+  const gz = gzOfYear(yr), dayRef = [{ k:"日", gz:bx.dg }];
+  let h = '<div class="fmmap"><div class="fmhd">流月神煞 · 五虎遁起月，按节气交接（寅月起立春）</div>';
+  flowMonthsOf(yr).forEach(m => {
+    const mss = shenshaOfGz(bx, m.gz);
+    const mrel = gzRelShort(m.gz, [{ k:"岁", gz }, { k:"运", gz:yun.gz }].concat(dayRef));
+    h += '<div class="fmrow"><span class="fmm">' + m.name + '·' + m.branch + '</span>'
+      + '<span class="fmd">' + m.range + '</span><span class="fmgz">' + esc(m.gz) + '</span>'
+      + '<div class="fmtail"><span class="fmrel">' + esc(tenGod(bx.dayGan, m.gz[0]) + ' · ' + terrainOf(bx.dayGan, m.gz[1])
+        + (mrel.length ? ' · ' + mrel.join("、") : '')) + '</span>'
+      + '<span class="fmss">' + ssTags(mss) + '</span></div></div>';
+  });
+  return h + '</div>';
+}
+/* 大运 → 流年 → 流月神煞细表（可切换大运、逐年展开） */
+function flowTableHtml(bx, yi, openYear){
+  const list = (bx.yun && bx.yun.list) || [];
+  const yi0 = Math.max(0, Math.min(list.length - 1, yi || 0));
+  const yun = list[yi0];
+  if(!yun) return '';
+  const nowY = new Date().getFullYear();
+  const dayB = bx.pillars[2].branch, dayGz = bx.dg, yunGz = yun.gz;
+  const yunRef = [{ k:"运", gz:yunGz }], dayRef = [{ k:"日", gz:dayGz }];
+  let h = '<div class="fsec" id="fySec"><div class="fsec-h">大运 · 流年 · 流月神煞细表</div>';
+  h += '<div class="fyunbar">' + list.map((y, i) =>
+    '<button type="button" data-fy="' + i + '" class="' + (i === yi0 ? 'on' : '') + '">'
+    + '<b>' + esc(y.gz) + '</b>' + y.age + '–' + y.endAge + '岁' + (y.current ? ' · 今' : '') + '</button>').join('') + '</div>';
+  h += '<div class="fysum">当前查看：' + esc(yun.gz) + ' 大运（' + yun.god + '）· ' + yun.year + '–' + yun.endYear
+    + '年 · 点流年可展开当年十二流月</div><div class="fylist">';
+  for(let k = 0; k < 10; k++){
+    const yr = yun.year + k;
+    const gz = gzOfYear(yr);
+    const rel = gzRelShort(gz, yunRef.concat(dayRef));
+    const ss = shenshaOfGz(bx, gz);
+    const isOpen = yr === openYear;
+    h += '<div class="fyrow' + (yr === nowY ? ' now' : '') + (isOpen ? ' open' : '') + '">'
+      + '<div class="fyh" data-fyy="' + yr + '"><span class="fyt">' + yr + ' · ' + (yun.age + k) + '岁</span>'
+      + '<span class="fygz">' + esc(gz) + '</span>'
+      + '<span class="fyrel">' + esc(tenGod(bx.dayGan, gz[0])) + ' · ' + esc(terrainOf(bx.dayGan, gz[1]))
+      + (rel.length ? ' · ' + esc(rel.join("、")) : '') + '</span>'
+      + '<span class="fyss">' + ssTags(ss) + '</span><em>▾</em></div>';
+    if(isOpen) h += flowMonthsHtml(bx, yun, yr);
+    h += '</div>';
+  }
+  h += '</div><div class="fnote">神煞以年干、年支、月支、日干通行口诀排定，与四柱神煞同口径；'
+    + '流月按五虎遁与节气交接排定（各月约对应公历一月，精确日至交节时刻为准）。各派取用略有出入，仅作参考，不作吉凶死断。</div></div>';
+  return h;
+}
+
 function finePanelHtml(bx){
   const pal = palaceOf(bx), ling = lingOf(bx), rel = relationOf(bx), cg = chengguOf(bx), ss = shenshaOf(bx);
   let h = '<div class="fsec"><div class="fsec-h">胎元 · 命宫 · 身宫</div><div class="fgrid">'
@@ -3871,20 +4016,17 @@ function finePanelHtml(bx){
     + '<div class="fnote">按农历年月日时与通行称骨表折算；称骨属民俗歌诀，各版本略有出入，仅作民俗参看。</div></div>';
 
   const yunTags = bx.yun.list.map(y => {
-    const zb = y.branch, yb = bx.yg[1], marks = [];
-    if((SS_TIANYI[bx.dayGan] || []).includes(zb)) marks.push("天乙");
-    if(SS_YIMA[yb] === zb) marks.push("驿马");
-    if(SS_TAOHUA[yb] === zb) marks.push("桃花");
-    if(SS_JIANGXING[yb] === zb) marks.push("将星");
-    if(SS_HUAGAI[yb] === zb) marks.push("华盖");
-    if(SS_WENCHANG[bx.dayGan] === zb) marks.push("文昌");
-    if(SS_LU[bx.dayGan] === zb) marks.push("禄神");
-    if(SS_YANGREN[bx.dayGan] === zb) marks.push("羊刃");
+    const marks = shenshaOfGz(bx, y.gz).slice(0, 6).map(x => x.n.replace("贵人", ""));
     return '<span class="' + (y.current ? 'hi' : '') + '">' + y.gz + ' · ' + y.terrain
       + (marks.length ? ' · ' + esc(marks.join("、")) : '') + '</span>';
   }).join('');
   h += '<div class="fsec"><div class="fsec-h">大运星运 · 神煞</div><div class="ftags">' + yunTags + '</div>'
-    + '<div class="fnote">星运以日主对照大运地支排十二长生，神煞以年支、日干起，当前大运高亮。</div></div>';
+    + '<div class="fnote">星运以日主对照大运地支排十二长生，神煞以年干、年支、月支、日干起，当前大运高亮；逐年逐月细表见下。</div></div>';
+  const nowY = new Date().getFullYear();
+  const curIdx = bx.yun.list.findIndex(y => nowY >= y.year && nowY <= y.endYear);
+  const yi0 = curIdx >= 0 ? curIdx : 0;
+  const openYear = curIdx >= 0 ? nowY : bx.yun.list[yi0].year;
+  h += flowTableHtml(bx, yi0, openYear);
   return h;
 }
 
@@ -4088,7 +4230,7 @@ function renderBazi(){
   h += '<div class="bzrow"><span class="k">空亡</span>' + bx.pillars.map(p => '<span class="v">' + (p.kong.join("") || "—") + '</span>').join("") + '</div>';
   h += '</div>';
   h += '<div class="bzfine" id="bzFine"><button type="button" class="bzfine-btn" id="bzFineBtn">'
-    + '<b>专业细盘</b><small><span style="white-space:nowrap">神煞 · 胎元命宫 · 司令</span> <span style="white-space:nowrap">· 刑冲合害 · 称骨</span></small><em>▾</em></button>'
+    + '<b>专业细盘</b><small><span style="white-space:nowrap">神煞 · 胎元命宫 · 司令</span> <span style="white-space:nowrap">· 刑冲合害 · 称骨</span> <span style="white-space:nowrap">· 大运流月神煞</span></small><em>▾</em></button>'
     + '<div class="bzfine-body" id="bzFineBody" style="display:none">' + finePanelHtml(bx) + '</div></div>';
   const wxColor = { "木":"#6fa87f", "火":"#d46252", "土":"#c9a15a", "金":"#d8c8b4", "水":"#6f9fc4" };
   h += '<div class="nmsection"><h3>五行力量</h3><div class="bzwx">';
@@ -4173,6 +4315,35 @@ function renderBazi(){
     fin.classList.toggle("open", open);
     body.style.display = open ? "" : "none";
   };
+  $id("bzFineBody").addEventListener("click", e => {
+    if(!e.target || !e.target.closest) return;
+    const yBtn = e.target.closest("[data-fy]");
+    if(yBtn){
+      const yi = +yBtn.dataset.fy, yun = bx.yun.list[yi];
+      if(!yun) return;
+      const nowY = new Date().getFullYear();
+      const yr = (nowY >= yun.year && nowY <= yun.endYear) ? nowY : yun.year;
+      const sec = $id("fySec");
+      if(sec) sec.outerHTML = flowTableHtml(bx, yi, yr);
+      return;
+    }
+    const yrEl = e.target.closest("[data-fyy]");
+    if(yrEl){
+      const yr = +yrEl.dataset.fyy, row = yrEl.parentNode, wasOpen = row.classList.contains("open");
+      $id("bzFineBody").querySelectorAll(".fyrow.open").forEach(r => {
+        r.classList.remove("open");
+        const mp = r.querySelector(".fmmap"); if(mp) mp.remove();
+      });
+      if(!wasOpen){
+        const yi = +($id("bzFineBody").querySelector("[data-fy].on")?.dataset.fy || 0);
+        const yun = bx.yun.list[yi];
+        if(yun && yr >= yun.year && yr <= yun.endYear){
+          row.classList.add("open");
+          row.insertAdjacentHTML("beforeend", flowMonthsHtml(bx, yun, yr));
+        }
+      }
+    }
+  });
   box.querySelectorAll(".bzyun button[data-yi]").forEach(btn => {
     btn.onclick = () => openYunModal(bx, +btn.dataset.yi);
   });
