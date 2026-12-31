@@ -995,6 +995,11 @@ header.ny-on .orn .st{filter:drop-shadow(0 0 9px rgba(238,196,126,.65))}
 .zwcell .zwsub{color:#c4b9a4;font-size:8.5px;margin-top:2px;line-height:1.4}
 .zwcell .zwsi{display:inline-block;color:#e0a99c;margin-left:2px}
 /* 观音香谱 · 香炉三炷香（自上而下燃烧，上部余香随选择变化） */
+.xp-hd{display:flex;align-items:center;gap:8px}
+.xp-hd h2{flex:1;min-width:0}
+.xp-bgm{flex:none;border:1px solid rgba(226,186,118,.45);background:rgba(163,44,32,.18);color:#f0d6a4;
+  border-radius:16px;padding:5px 10px;font-family:inherit;font-size:10px;letter-spacing:.5px;cursor:pointer}
+.xp-bgm.on{background:rgba(212,168,94,.22);border-color:#e9c48a;color:#ffe8c2}
 .xp-stage{position:relative;border:1px solid var(--line);border-radius:12px;padding:10px 8px 0;margin:10px 0 12px;
   background:radial-gradient(ellipse at 50% 82%,rgba(163,44,32,.16),transparent 72%);overflow:hidden}
 .xp-sticks{display:grid;grid-template-columns:repeat(3,1fr);height:142px;padding:0 12px 8px;align-items:end}
@@ -1371,7 +1376,7 @@ header.ny-on .orn .st{filter:drop-shadow(0 0 9px rgba(238,196,126,.65))}
 <section class="page" id="p-xiangpu">
   <div class="card">
     <button type="button" class="back" data-page="p-oracle">‹ 返回圆盘</button>
-    <h2>观音香谱 · 廿四香对照</h2>
+    <div class="xp-hd"><h2>观音香谱 · 廿四香对照</h2><button type="button" class="xp-bgm" id="xpBgmBtn">♪ 静心梵音：开</button></div>
     <div class="note">上香三炷，待燃至余小炷时观左、中、右香头高低；选择对应高低后对照香谱，也可直接点选下方廿四香名查看签语。</div>
     <div class="xp-stage">
       <div class="xp-sticks" id="xpThree">
@@ -5091,14 +5096,21 @@ function switchPage(id){
     if(id === "p-time") openTimeRuleNotice();
     const ta = window.__tarotAudio;
     if(id === "p-oracle"){
+      if(typeof stopXiangpuMusic === "function") stopXiangpuMusic();
       if(ta && ta.isOn()){ ta.stop(); ta.sync(); }
       if(typeof playOracleChime === "function") playOracleChime();
       if(typeof startOracleMusic === "function" && !orcBgmOn) startOracleMusic();
     } else if(id === "p-tarot"){
       if(typeof stopOracleMusic === "function" && orcBgmOn) stopOracleMusic();
+      if(typeof stopXiangpuMusic === "function") stopXiangpuMusic();
       if(ta && !ta.isOn()){ ta.start(); ta.sync(); }
+    } else if(id === "p-xiangpu"){
+      if(typeof stopOracleMusic === "function" && orcBgmOn) stopOracleMusic();
+      if(ta && ta.isOn()){ ta.stop(); ta.sync(); }
+      if(typeof startXiangpuMusic === "function") startXiangpuMusic();
     } else {
       if(typeof stopOracleMusic === "function" && orcBgmOn) stopOracleMusic();
+      if(typeof stopXiangpuMusic === "function") stopXiangpuMusic();
       if(ta && ta.isOn()){ ta.stop(); ta.sync(); }
     }
   }
@@ -7130,6 +7142,127 @@ function syncOrcMusicBtn(){
   const b = $id("orcMusicBtn");
   if(b){ b.textContent = orcBgmOn ? "♪ 古琴雅乐：开" : "♪ 古琴雅乐：关"; b.classList.toggle("on", orcBgmOn); }
 }
+
+/* ---- 全站轻触音效 / 香燃烧特效音 / 观音香谱静心梵音（默认开） ---- */
+let uiTapLast = 0;
+function playUiTone(AC, f, dur, vol, type, delay, toF){
+  const now = AC.currentTime + (delay || 0);
+  const o = AC.createOscillator(), g = AC.createGain();
+  o.type = type || "sine";
+  o.frequency.setValueAtTime(f, now);
+  if(toF) o.frequency.exponentialRampToValueAtTime(toF, now + dur);
+  g.gain.setValueAtTime(0.0001, now);
+  g.gain.linearRampToValueAtTime(vol, now + 0.008);
+  g.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+  o.connect(g); g.connect(AC.destination);
+  o.start(now); o.stop(now + dur + 0.03);
+}
+function playIncenseBurn(AC, lv){
+  /* 立体燃烧：带通气流「嘶」＋细小火星「噼啪」＋落位小磬 */
+  const now = AC.currentTime, level = (typeof lv === "number") ? lv : 1;
+  const dur = 0.34 + level * 0.09;
+  const len = Math.ceil(AC.sampleRate * dur);
+  const buf = AC.createBuffer(1, len, AC.sampleRate), d = buf.getChannelData(0);
+  for(let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+  const src = AC.createBufferSource(); src.buffer = buf;
+  const bp = AC.createBiquadFilter(); bp.type = "bandpass"; bp.frequency.value = 1750 + level * 420; bp.Q.value = 0.9;
+  const g = AC.createGain();
+  g.gain.setValueAtTime(0.0001, now);
+  g.gain.linearRampToValueAtTime(0.055, now + 0.03);
+  g.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+  src.connect(bp); bp.connect(g); g.connect(AC.destination);
+  src.start(now); src.stop(now + dur + 0.02);
+  for(let k = 0; k < 3; k++){
+    const t0 = now + 0.04 + Math.random() * 0.24;
+    const n = Math.ceil(AC.sampleRate * 0.014);
+    const b2 = AC.createBuffer(1, n, AC.sampleRate), d2 = b2.getChannelData(0);
+    for(let i = 0; i < n; i++) d2[i] = (Math.random() * 2 - 1) * (1 - i / n);
+    const s2 = AC.createBufferSource(); s2.buffer = b2;
+    const hp = AC.createBiquadFilter(); hp.type = "highpass"; hp.frequency.value = 3000 + Math.random() * 1200;
+    const g2 = AC.createGain(); g2.gain.value = 0.035;
+    s2.connect(hp); hp.connect(g2); g2.connect(AC.destination);
+    s2.start(t0); s2.stop(t0 + 0.016);
+  }
+  playUiTone(AC, 440 + level * 55, 0.28, 0.032, "sine", 0, 330 + level * 40);
+}
+function playUiTap(kind, lv){
+  const AC = orcAudioCtx(); if(!AC) return;
+  const now = AC.currentTime;
+  if(now - uiTapLast < 0.055) return;
+  uiTapLast = now;
+  if(kind === "incense"){ playIncenseBurn(AC, lv); return; }
+  if(kind === "oracle"){
+    playUiTone(AC, 523.25, 0.55, 0.042, "sine", 0);
+    playUiTone(AC, 783.99, 0.42, 0.022, "sine", 0.01);
+    playUiTone(AC, 1046.50, 0.30, 0.010, "triangle", 0.02);
+  } else if(kind === "xp"){
+    playUiTone(AC, 392.00, 0.30, 0.034, "sine", 0);
+    playUiTone(AC, 587.33, 0.20, 0.012, "triangle", 0.01);
+  } else {
+    playUiTone(AC, 659.25, 0.24, 0.038, "sine", 0);
+    playUiTone(AC, 987.77, 0.16, 0.014, "triangle", 0.008);
+  }
+}
+let xpBgmGain = null, xpBgmTimer = null, xpBgmOn = false, xpBgmStep = 0;
+const XP_BOWL = [174.61, 196.00, 220.00, 261.63, 293.66, 329.63];
+function xpBgmPluck(f, dur, vol){
+  const AC = orcAudioCtx(); if(!AC || !xpBgmGain) return;
+  const now = AC.currentTime;
+  const o = AC.createOscillator(), o2 = AC.createOscillator(), g = AC.createGain();
+  o.type = "sine"; o.frequency.value = f;
+  o2.type = "sine"; o2.frequency.value = f * 1.503;
+  g.gain.setValueAtTime(0.0001, now);
+  g.gain.linearRampToValueAtTime(vol, now + 0.08);
+  g.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+  o.connect(g); o2.connect(g); g.connect(xpBgmGain);
+  o.start(now); o2.start(now); o.stop(now + dur + 0.1); o2.stop(now + dur + 0.1);
+}
+function startXiangpuMusic(){
+  const AC = orcAudioCtx(); if(!AC || xpBgmOn) return;
+  xpBgmOn = true;
+  if(!xpBgmGain){
+    xpBgmGain = AC.createGain(); xpBgmGain.gain.value = 0.0001;
+    const lp = AC.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 1400;
+    xpBgmGain.connect(lp); lp.connect(AC.destination);
+  }
+  xpBgmGain.gain.setTargetAtTime(0.9, AC.currentTime, 0.5);
+  const step = () => {
+    if(!xpBgmOn) return;
+    const f = XP_BOWL[(xpBgmStep * 2 + Math.floor(Math.random() * 2)) % XP_BOWL.length];
+    xpBgmPluck(f, 4.2, 0.036);
+    if(xpBgmStep % 2 === 0) xpBgmPluck(f * 2, 2.6, 0.011);
+    xpBgmStep++;
+  };
+  step(); clearInterval(xpBgmTimer); xpBgmTimer = setInterval(step, 2600);
+  syncXpMusicBtn();
+}
+function stopXiangpuMusic(){
+  xpBgmOn = false; clearInterval(xpBgmTimer); xpBgmTimer = null;
+  if(xpBgmGain && orcBgmAC) xpBgmGain.gain.setTargetAtTime(0.0001, orcBgmAC.currentTime, 0.25);
+  syncXpMusicBtn();
+}
+function syncXpMusicBtn(){
+  const b = $id("xpBgmBtn");
+  if(b){ b.textContent = xpBgmOn ? "♪ 静心梵音：开" : "♪ 静心梵音：关"; b.classList.toggle("on", xpBgmOn); }
+}
+document.addEventListener("click", e => {
+  const t = e.target && e.target.closest ? e.target.closest("button") : null;
+  if(!t || t.disabled) return;
+  const inXp = !!t.closest("#p-xiangpu");
+  const inOracle = !!t.closest("#p-oracle");
+  const inHome = !!t.closest("#p-home, nav, header, #limitedFab, #limitedPanel, .homebar");
+  if(inXp){
+    const seg = t.closest("[data-xp]");
+    if(seg) playUiTap("incense", +t.dataset.v);
+    else playUiTap("xp");
+  } else if(inOracle){
+    playUiTap("oracle");
+  } else if(inHome){
+    if(t.dataset && t.dataset.page === "p-oracle") return; /* 进入圆盘已有编钟音效 */
+    playUiTap("home");
+  }
+}, true);
+
 function initOracleWheel(){
   const g = $id("orcTicks");
   if(g && !g.childNodes.length){
@@ -7144,6 +7277,8 @@ function initOracleWheel(){
   }
   const mb = $id("orcMusicBtn");
   if(mb) mb.onclick = () => { if(orcBgmOn) stopOracleMusic(); else startOracleMusic(); };
+  const xb = $id("xpBgmBtn");
+  if(xb) xb.onclick = () => { if(xpBgmOn) stopXiangpuMusic(); else startXiangpuMusic(); };
 }
 function fmtLocalDt(d){
   const p = n => String(n).padStart(2, "0");
