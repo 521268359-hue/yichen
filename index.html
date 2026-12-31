@@ -393,9 +393,24 @@
     padding:6px 10px;font-size:11.5px;cursor:pointer;font-family:inherit}
   .bzmode button.on{border-color:var(--red-soft);background:rgba(185,68,56,.2);color:#ffe4b8;font-weight:600}
   .bzyun{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}
-  .bzyun div{background:#191312;border:1px solid var(--line);border-radius:8px;padding:7px 4px;text-align:center}
+  .bzyun button{font-family:inherit;background:#191312;border:1px solid var(--line);border-radius:8px;padding:7px 4px;text-align:center;cursor:pointer;transition:transform .12s,border-color .12s}
+  .bzyun button:hover{border-color:var(--gold)}
+  .bzyun button:active{transform:scale(.97)}
+  .bzyun button.cur{border-color:var(--red-soft);background:rgba(185,68,56,.14)}
   .bzyun b{display:block;font-family:"Songti SC",serif;font-size:17px;color:#ffe4b8;letter-spacing:1px}
   .bzyun small{display:block;font-size:9.5px;color:var(--muted);line-height:1.45}
+  .bzyun small em{display:block;font-style:normal;font-size:9px;color:var(--gold-soft);opacity:.8;margin-top:2px}
+  .ynbox{text-align:left;max-height:84vh;overflow:auto}
+  .ynbox .cst{text-align:center;font-size:19px}
+  .ynbox .ynsub{text-align:center;color:var(--gold-soft);font-size:12px;margin:6px 0 4px}
+  .ynbox .lnlist{margin-top:10px;border-top:1px dashed rgba(201,161,90,.16)}
+  .ynbox .lny{width:94px}
+  .ynbox .lny em{font-style:normal;display:block;font-size:10px}
+  .ynbox .lny small{display:block;font-size:10px;color:var(--muted)}
+  .ynmood{font-style:normal;font-weight:700;font-size:10px;padding:0 4px;border-radius:4px;margin-left:4px}
+  .ynmood.xi{color:#e6b36a;background:rgba(230,179,106,.14)}
+  .ynmood.ji{color:#e07a68;background:rgba(224,122,104,.14)}
+  .ynmood.zh{color:var(--muted);background:rgba(255,255,255,.06)}
   /* 当前大运 · 前后一两年 */
   .bzln .lnlist{margin-top:8px;border-top:1px dashed rgba(201,161,90,.16)}
   .lnrow{display:flex;gap:10px;padding:8px 2px;border-bottom:1px dashed rgba(201,161,90,.14);font-size:12px;line-height:1.65}
@@ -3121,6 +3136,11 @@ function buildYun(bz, pj, nj, ts){
 
 /* 邵伟华派 · 当前大运前后一两年简括（只作气象参看） */
 const LN_HE = { "子":"丑","丑":"子","寅":"亥","亥":"寅","卯":"戌","戌":"卯","辰":"酉","酉":"辰","巳":"申","申":"巳","午":"未","未":"午" };
+const LN_TXT = {
+  "喜": ["气机略顺，可有寸进；然成事仍系人事，宜稳中取势。", "得助之象微显，机遇与牵制并见，顺势而行较为合宜。"],
+  "忌": ["外象平稳，内里微有牵制；谋事宜缓，留有余地。", "得失相参，急则易乱，缓图或见转机。"],
+  "中": ["不喜不忌，得失相参，随势而行则安。", "平中带变，宜守中有进，未可一处定论。"]
+};
 function bzLiunian(bx){
   const yun = bx.yun, list = (yun && yun.list) || [];
   const nowY = new Date().getFullYear();
@@ -3128,11 +3148,6 @@ function bzLiunian(bx){
   if(!cur) return null;
   const fav = (bx.shao && bx.shao.favor) || [], avoid = (bx.shao && bx.shao.avoid) || [];
   const dayB = bx.pillars[2].branch;
-  const T = {
-    "喜": ["气机略顺，可有寸进；然成事仍系人事，宜稳中取势。", "得助之象微显，机遇与牵制并见，顺势而行较为合宜。"],
-    "忌": ["外象平稳，内里微有牵制；谋事宜缓，留有余地。", "得失相参，急则易乱，缓图或见转机。"],
-    "中": ["不喜不忌，得失相参，随势而行则安。", "平中带变，宜守中有进，未可一处定论。"]
-  };
   const rows = [];
   for(let off = -2; off <= 2; off++){
     const y = nowY + off;
@@ -3140,7 +3155,7 @@ function bzLiunian(bx){
     const gEl = GAN_WX[gz[0]], bEl = BRANCH_ELEMENT[gz[1]];
     const f = fav.includes(gEl) || fav.includes(bEl), a = avoid.includes(gEl) || avoid.includes(bEl);
     const mood = (f && !a) ? "喜" : (a && !f) ? "忌" : "中";
-    let txt = T[mood][(y & 1)];
+    let txt = LN_TXT[mood][(y & 1)];
     if(CHONG[dayB] === gz[1]) txt += "岁支与日支相冲，动象偏多，去旧迎新之意，宜多留余地。";
     else if(LN_HE[dayB] === gz[1]) txt += "岁支与日支相合，人和事顺之象略见，然合中亦防牵绊。";
     rows.push({ y, gz, off, mood, txt });
@@ -3149,6 +3164,47 @@ function bzLiunian(bx){
 }
 function lnLabel(off){
   return off === 0 ? "今年" : off < 0 ? "前" + (off === -1 ? "一" : "二") + "年" : "后" + (off === 1 ? "一" : "二") + "年";
+}
+/* 点击任一大运 → 展看该步大运内的十个流年 */
+function openYunModal(bx, yi){
+  const y = bx && bx.yun && bx.yun.list && bx.yun.list[yi];
+  if(!y) return;
+  const mode = (typeof bzMode !== "undefined") ? bzMode : "shaoweihua";
+  const an = mode === "ziping" ? bx.ziping : bx.shao;
+  const fav = (an && an.favor) || [], avoid = (an && an.avoid) || [];
+  const dayB = bx.pillars[2].branch;
+  const nowY = new Date().getFullYear();
+  const moodCls = { "喜":"xi", "忌":"ji", "中":"zh" };
+  const rows = [];
+  for(let k = 0; k < 10; k++){
+    const yr = y.year + k;
+    const gz = GAN[((yr - 4) % 10 + 10) % 10] + ZHI[((yr - 4) % 12 + 12) % 12];
+    const god = tenGod(bx.dayGan, gz[0]);
+    const gEl = GAN_WX[gz[0]], bEl = BRANCH_ELEMENT[gz[1]];
+    const f = fav.includes(gEl) || fav.includes(bEl), a = avoid.includes(gEl) || avoid.includes(bEl);
+    const mood = (f && !a) ? "喜" : (a && !f) ? "忌" : "中";
+    let txt = LN_TXT[mood][(yr & 1)];
+    if(CHONG[dayB] === gz[1]) txt += "岁支与日支相冲，动象偏多，宜多留余地。";
+    else if(LN_HE[dayB] === gz[1]) txt += "岁支与日支相合，人和事顺之象略见，合中亦防牵绊。";
+    rows.push('<div class="lnrow' + (yr === nowY ? ' on' : '') + '"><span class="lny">'
+      + '<em>' + yr + ' · ' + (y.age + k) + '岁</em><b>' + gz + '</b>'
+      + '<small>' + esc(god) + '<i class="ynmood ' + moodCls[mood] + '">' + mood + '</i></small>'
+      + '</span><span class="lnt">' + esc(txt) + '</span></div>');
+  }
+  const mask = document.createElement("div");
+  mask.className = "csmask";
+  mask.innerHTML = '<div class="csbox ynbox">'
+    + '<button class="csx" type="button" aria-label="关闭">×</button>'
+    + '<div class="cst">' + y.gz + ' 大运 · 流年</div>'
+    + '<div class="ynsub">' + esc(y.god) + ' · ' + y.age + '–' + y.endAge + '岁 · ' + y.year + '–' + y.endYear + '</div>'
+    + '<div class="nmtxt">流年干支与十神相对日主 ' + bx.dayGan + bx.dayWx + ' 排定；喜忌参'
+    + (mode === "ziping" ? "子平格局" : "邵伟华派旺衰") + '，只作气象参看，不作定论。</div>'
+    + '<div class="lnlist">' + rows.join("") + '</div></div>';
+  document.body.appendChild(mask);
+  const onKey = e => { if(e.key === "Escape") close(); };
+  const close = () => { if(mask.parentNode) mask.parentNode.removeChild(mask); document.removeEventListener("keydown", onKey); };
+  mask.addEventListener("click", e => { if(e.target === mask || (e.target.closest && e.target.closest(".csx"))) close(); });
+  document.addEventListener("keydown", onKey);
 }
 
 function calcBaziFromStr(dateStr, timeStr, sex){
@@ -3249,10 +3305,12 @@ function renderBazi(){
   const yun = bx.yun;
   h += '<div class="nmsection"><h3>大运 · ' + (yun.forward ? "顺行" : "逆行") + '</h3>'
     + '<div class="nmtxt">出生后约 ' + yun.startYears + ' 年' + yun.startMonths + ' 个月起运（约 ' + (yun.startYears || 0) + ' 岁起运）。'
-    + '阳男阴女顺排、阴男阳女逆排，以月柱 ' + bx.mg + ' 为基准。</div><div class="bzyun">';
-  for(const y of yun.list){
-    h += '<div' + (y.current ? ' style="border-color:var(--red-soft);background:rgba(185,68,56,.14)"' : '') + '>'
-      + '<b>' + y.gz + '</b><small>' + y.god + '<br/>' + y.age + '–' + y.endAge + '岁<br/>' + y.year + '–' + y.endYear + '</small></div>';
+    + '阳男阴女顺排、阴男阳女逆排，以月柱 ' + bx.mg + ' 为基准。点选任一大运，可查看该运十年流年。</div><div class="bzyun">';
+  for(let yi = 0; yi < yun.list.length; yi++){
+    const y = yun.list[yi];
+    h += '<button type="button" data-yi="' + yi + '"' + (y.current ? ' class="cur"' : '') + '>'
+      + '<b>' + y.gz + '</b><small>' + y.god + '<br/>' + y.age + '–' + y.endAge + '岁<br/>' + y.year + '–' + y.endYear
+      + '<em>点看流年</em></small></button>';
   }
   h += '</div></div>';
 
@@ -3274,6 +3332,9 @@ function renderBazi(){
   h += brandCard();
   box.innerHTML = h;
   bindBrandCard();
+  box.querySelectorAll(".bzyun button[data-yi]").forEach(btn => {
+    btn.onclick = () => openYunModal(bx, +btn.dataset.yi);
+  });
   const ptext = bx.pillars.map(p => p.gz).join(" ");
   const text = '【八字排盘】' + (nameTxt ? nameTxt + " " : "") + (bzSex === "male" ? "男" : "女")
     + '\n公历：' + dateStr + ' ' + timeStr + '　农历：' + lunarTxt + ' ' + hourName
