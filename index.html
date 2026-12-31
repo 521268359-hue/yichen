@@ -4317,7 +4317,7 @@ $id("ylDay").onchange = renderYima;
 
 /* ===== 会员注册 · 我的记录 · 浮动限时体验 ===== */
 const STATIC_HOST = location.protocol === "file:" || /github\.io$/i.test(location.hostname);
-const AUTH = { phone:"", name:"", birth:"", limited:false };
+const AUTH = { phone:"", name:"", birth:"", limited: STATIC_HOST };
 let MY_DATA = [], MY_FILTER = "", STY_KIND = "服装穿搭", STY_DAYS = 3, STY_LAST = null;
 /* 烟霞柔彩 · 新中式低饱和色板（日干阴阳分深浅） */
 const STY_MAIN = {
