@@ -822,6 +822,7 @@ header.ny-on .orn .st{filter:drop-shadow(0 0 9px rgba(238,196,126,.65))}
   </div>
   <div class="card">
     <h2>空间布局勘验</h2>
+    <div class="space-hint" style="margin:2px 0 8px">每个终端每日限勘验 1 次 · 报告凭姓名与联系电话随时查回</div>
     <label>姓名与联系电话（用于查询本人报告，不对外公开）</label>
     <div class="sp-lk-row">
       <input type="text" id="spaceName" maxlength="24" placeholder="您的姓名" autocomplete="name" />
@@ -845,6 +846,7 @@ header.ny-on .orn .st{filter:drop-shadow(0 0 9px rgba(238,196,126,.65))}
   </div>
   <div class="foot">照片仅用于本次勘验；结果仅供参考，具体以实地勘验为准。</div>
 </section>
+<!--__HOME_MODULES_END__-->
 <!--__HOME_MODULES_END__-->
 <!--__HOME_MODULES_END__-->
 <!--__HOME_MODULES_END__-->
@@ -4864,6 +4866,14 @@ function initDreamMsg(){
       }
     } catch(e){}
 
+    function deviceId(){
+      try {
+        let v = localStorage.getItem("yc_dev_id");
+        if(!v){ v = "d" + Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4);
+          localStorage.setItem("yc_dev_id", v); }
+        return v;
+      } catch(e){ return "d" + Math.random().toString(36).slice(2, 12); }
+    }
     submit.onclick = () => {
       const s = sel.value || (deg.value !== "" ? degToShan(deg.value) : "");
       const id = readIdentity();
@@ -4877,7 +4887,7 @@ function initDreamMsg(){
       result.innerHTML = renderReceived(refLabel, s, imgs.length, id.name, id.phone);
       submit.disabled = true; submit.textContent = "研判中…";
       fetch(spaceApi() + "/api/space/submit?sharecode=" + SPACE_SC, {
-        method: "POST", headers: {"Content-Type": "application/json"},
+        method: "POST", headers: {"Content-Type": "application/json", "X-Device-Id": deviceId()},
         body: JSON.stringify({ name: id.name, phone: id.phone, shan: s, sref: sref, imgs: imgs })
       }).then(r => r.json().then(d => ({ status: r.status, d: d })).catch(() => ({ status: 0, d: null }))).then(o => {
         const d = o.d;
@@ -4897,8 +4907,12 @@ function initDreamMsg(){
           result.innerHTML = renderReceived(refLabel, s, imgs.length, id.name, id.phone);
           pollUntilDone("id=" + encodeURIComponent(d.id), label, result, false, 12, true);
         }
-      }).catch(() => {
-        result.innerHTML = '<div class="note">网络不稳，提交未完成，请重试或联系师傅。</div>' + contactBtn();
+      }).catch(err => {
+        const e = err && err.message;
+        const msg = e === "daily_limit"
+          ? '本终端今日勘验次数已用完（每个终端每日限 1 次），请明天再试；急需勘验可联系师傅。'
+          : '网络不稳，提交未完成，请重试或联系师傅。';
+        result.innerHTML = '<div class="note">' + msg + '</div>' + contactBtn();
         bindContact();
       }).finally(() => { submit.disabled = false; submit.textContent = "生成二十四山勘验"; });
     };
