@@ -1094,7 +1094,7 @@ header.ny-on .orn .st{filter:drop-shadow(0 0 9px rgba(238,196,126,.65))}
 .trow b{flex:none;min-width:46px;max-width:66px;color:#e9d5a8}
 
 /*__TEMPLE_CSS_START__*/
-/* 烨辰道观 · 九殿胜境 */
+/* 啟明宮 · 九殿勝境 + 拜太歲 */
 #homeLimBtn,#limitedFab,#limitedPanel{display:none !important}
 
 #templeFab{position:fixed;right:12px;bottom:calc(76px + env(safe-area-inset-bottom));z-index:42;cursor:pointer;
@@ -1306,6 +1306,122 @@ header.ny-on .orn .st{filter:drop-shadow(0 0 9px rgba(238,196,126,.65))}
   font-size:13px;font-weight:700;letter-spacing:3px;color:#271409;border:1px solid rgba(255,229,175,.65);
   background:linear-gradient(135deg,#d9a95c,#b37a35 60%,#8d5a22)}
 #templeLeave .tl-tip{font-size:9px;color:#a88966;margin-top:9px;line-height:1.6}
+
+/* 拜太岁地图热点（三官殿右侧） */
+.tp-hot.taisui .tp-dot{background:radial-gradient(circle,#fff2cc,#b37ce0);border-color:#f3e0ff;
+  box-shadow:0 0 0 4px rgba(170,110,210,.26),0 0 14px rgba(200,150,240,.85)}
+.tp-hot.taisui .tp-pl{background:linear-gradient(180deg,rgba(86,38,104,.94),rgba(50,20,64,.94));
+  border-color:rgba(226,188,248,.75);color:#f5e2ff}
+.tp-hot.taisui.on .tp-pl{color:#2b1208;background:linear-gradient(135deg,#ffe3a4,#d7a04c);border-color:#fff2cf}
+
+/* 殿内功德榜殿名 */
+.th-bar b span{font-size:9px;color:#c9a77c;letter-spacing:.6px;font-weight:400}
+
+/* 注册用户仙缘亲密度（各殿独立、每日温和封顶、不设排行） */
+.th-bond{margin-top:10px;padding:8px 10px;border-radius:10px;
+  background:linear-gradient(180deg,rgba(110,42,28,.42),rgba(48,16,12,.56));
+  border:1px solid rgba(236,190,116,.34)}
+.tb-row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.tb-l{font-size:9.5px;color:#e4c596;letter-spacing:.6px}
+.tb-l b{color:#ffd98c;font-size:11px}
+.tb-r{font-size:9px;color:#c8a67b}
+.tb-bar{height:5px;border-radius:4px;margin-top:6px;background:rgba(12,6,5,.65);overflow:hidden;
+  border:1px solid rgba(230,185,115,.2)}
+.tb-bar i{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,#b9762e,#f3d28e);transition:width .5s}
+.tb-tip{font-size:8.5px;color:#b3936e;margin-top:5px;line-height:1.5}
+.tb-guest{text-align:center;font-size:9.5px;color:#cfb08a;cursor:pointer}
+.tb-guest u{color:#ffd98c;text-decoration:none}
+.th-bond.pop{animation:tbPop 1.1s ease}
+@keyframes tbPop{0%{box-shadow:0 0 0 0 rgba(255,215,130,.75)}
+  100%{box-shadow:0 0 0 12px rgba(255,215,130,0)}}
+
+/* 财神殿：多位财神同堂 */
+.th-pantheon{display:none;margin-top:12px}
+.ph-h{font-size:10px;letter-spacing:2px;color:#f4d49b;text-align:center;margin-bottom:7px}
+.ph-h span{display:inline-block;margin-left:6px;font-size:8.5px;letter-spacing:.5px;color:#c8a77b}
+.ph-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}
+.ph-card{padding:7px 8px;border-radius:10px;background:linear-gradient(180deg,rgba(122,42,26,.5),rgba(58,18,13,.56));
+  border:1px solid rgba(238,190,112,.34)}
+.ph-card b{display:block;font-size:11px;color:#ffe2ac;letter-spacing:.8px}
+.ph-card small{display:block;font-size:8.5px;color:#e5b96e;margin-top:2px}
+.ph-card i{display:block;font-style:normal;font-size:8.5px;color:#cdb08a;line-height:1.45;margin-top:3px}
+
+/* 拜太岁：六十甲子太岁大将军 */
+.th-taisui{display:none;margin-top:12px;padding:11px 10px;border-radius:12px;
+  background:linear-gradient(180deg,rgba(64,28,74,.52),rgba(34,14,40,.66));
+  border:1px solid rgba(226,184,246,.42)}
+.ts-h{font-size:10.5px;letter-spacing:1.8px;color:#f3d9ff;text-align:center;margin-bottom:8px}
+.ts-h span{display:block;font-size:8.5px;letter-spacing:.5px;color:#c9aed6;margin-top:2px}
+.ts-q{display:flex;gap:6px}
+.ts-q input{flex:1;min-width:0;height:34px;border-radius:9px;padding:0 9px;font-size:11px;color:#f5e4ff;
+  background:rgba(14,7,18,.75);border:1px solid rgba(218,176,240,.42);font-family:inherit;outline:none}
+.ts-q input:focus{border-color:#e4bdf7}
+.ts-find{flex:none;padding:0 14px;height:34px;border-radius:9px;cursor:pointer;font-family:inherit;
+  font-size:11px;font-weight:700;letter-spacing:1px;color:#2b1208;border:1px solid #ffe9c2;
+  background:linear-gradient(135deg,#f3d28e,#c99343)}
+.ts-quick{display:flex;align-items:center;gap:4px;flex-wrap:wrap;margin-top:8px;font-size:8.5px;color:#c9aed6}
+.ts-quick button{font-size:8.5px;padding:3px 6px;border-radius:8px;cursor:pointer;font-family:inherit;
+  color:#f2dcff;background:rgba(126,66,148,.45);border:1px solid rgba(218,176,240,.34)}
+.ts-result{margin-top:9px;padding:8px 9px;border-radius:9px;background:rgba(16,8,20,.62);
+  border:1px solid rgba(226,184,246,.3)}
+.ts-big{font-size:11.5px;color:#f7e2b8}
+.ts-big b{font-size:13px;color:#ffd98c;letter-spacing:.6px}
+.ts-sub{font-size:9px;color:#bfa6cb;margin-top:4px}
+.ts-rel{font-size:9.5px;color:#f0d3a8;margin-top:5px;line-height:1.5}
+.ts-now{font-size:8.5px;color:#b79ac6;margin-top:4px;line-height:1.5}
+.ts-err{font-size:10px;color:#ff9a84}
+.ts-list{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-top:9px;max-height:158px;overflow-y:auto;
+  padding-right:2px;scrollbar-width:thin}
+.ts-item{display:flex;flex-direction:column;align-items:center;padding:5px 2px;border-radius:8px;cursor:pointer;
+  font-family:inherit;background:rgba(104,48,124,.34);border:1px solid rgba(214,172,236,.22)}
+.ts-item b{font-size:10px;color:#f4d8ff}
+.ts-item span{font-size:8px;color:#d8bee4;margin-top:1px;white-space:nowrap}
+.ts-item small{font-size:7.5px;color:#a98cb8;margin-top:1px}
+.ts-item.on{background:linear-gradient(135deg,#f3d28e,#c99343);border-color:#fff0c8}
+.ts-item.on b,.ts-item.on span,.ts-item.on small{color:#2b1208;font-weight:700}
+
+/* 阎王殿：森罗幽冥压迫感 */
+#p-temple-hall.tm-yin{background:#080d11}
+#p-temple-hall.tm-yin .th-hero:after{
+  background:linear-gradient(180deg,rgba(2,6,9,.94) 0%,rgba(4,10,14,.28) 24%,rgba(4,10,14,.34) 58%,#080d11)}
+#p-temple-hall.tm-yin .th-head{background:linear-gradient(180deg,rgba(3,7,10,.96),transparent)}
+#p-temple-hall.tm-yin .th-head b{color:#dce8f0;letter-spacing:4px;text-shadow:0 0 18px rgba(90,190,200,.35)}
+#p-temple-hall.tm-yin .th-head small{color:#8ba6b4}
+#p-temple-hall.tm-yin .tp-back,#p-temple-hall.tm-yin .tp-music{
+  border-color:rgba(130,178,192,.45);background:rgba(8,18,24,.82);color:#cfe2ec}
+#p-temple-hall.tm-yin .th-god b{color:#d9e6ee;letter-spacing:3px;text-shadow:0 0 20px rgba(60,150,165,.35)}
+#p-temple-hall.tm-yin .th-god p{color:#8fa9b6;letter-spacing:1px}
+#p-temple-hall.tm-yin .th-meta span{color:#bcd2dd;background:rgba(18,44,54,.7);border-color:rgba(110,170,185,.36)}
+#p-temple-hall.tm-yin .th-bond{background:linear-gradient(180deg,rgba(18,44,54,.55),rgba(8,20,26,.7));
+  border-color:rgba(112,172,186,.34)}
+#p-temple-hall.tm-yin .tb-l,#p-temple-hall.tm-yin .tb-l b{color:#c6e2ea}
+#p-temple-hall.tm-yin .tb-r,#p-temple-hall.tm-yin .tb-tip,#p-temple-hall.tm-yin .tb-guest{color:#8ea8b4}
+#p-temple-hall.tm-yin .tb-bar i{background:linear-gradient(90deg,#3d7f8c,#a9dce4)}
+#p-temple-hall.tm-yin .th-line{background:linear-gradient(90deg,transparent,rgba(112,178,190,.45),transparent)}
+#p-temple-hall.tm-yin .th-ops button{color:#c7dce6;background:linear-gradient(180deg,rgba(24,48,58,.78),rgba(10,22,30,.82));
+  border-color:rgba(112,172,186,.45)}
+#p-temple-hall.tm-yin .th-ops button:first-child{color:#e6f3f7;background:linear-gradient(135deg,#2a4b57,#152a34);
+  border-color:rgba(138,202,214,.65);font-weight:700}
+#p-temple-hall.tm-yin .th-incense{background:linear-gradient(180deg,rgba(6,14,18,.88),rgba(18,42,50,.7));
+  border-color:rgba(110,172,186,.32)}
+#p-temple-hall.tm-yin .th-incense .th-smoke{background:rgba(140,210,215,.5)}
+#p-temple-hall.tm-yin .th-receipt{color:#b9dce2}
+#p-temple-hall.tm-yin .th-bar b{color:#c2dae3}
+#p-temple-hall.tm-yin .th-bar b span{color:#8ea8b4}
+#p-temple-hall.tm-yin .th-mini{color:#a9c4cf;background:rgba(20,44,54,.65);border-color:rgba(110,170,185,.34)}
+#p-temple-hall.tm-yin .th-danmu{background:linear-gradient(180deg,rgba(4,10,14,.92),rgba(14,32,40,.72));
+  border-color:rgba(112,174,188,.5);box-shadow:0 0 22px rgba(40,140,155,.16)}
+#p-temple-hall.tm-yin .th-danmu:after{background:linear-gradient(90deg,rgba(4,10,14,.94),transparent 10%,transparent 90%,rgba(4,10,14,.94))}
+#p-temple-hall.tm-yin .th-dm{color:#d2e5ec;background:linear-gradient(90deg,rgba(20,48,58,.9),rgba(10,24,32,.9));
+  border-color:rgba(118,180,194,.5)}
+#p-temple-hall.tm-yin .th-dm.vip{background:linear-gradient(90deg,rgba(44,74,80,.9),rgba(24,44,52,.9));
+  border-color:rgba(156,210,218,.72)}
+#p-temple-hall.tm-yin .th-dm i{color:#9fe0e6}
+#p-temple-hall.tm-yin .th-leave{color:#e6f4f7;border-color:rgba(138,202,214,.65);
+  background:linear-gradient(135deg,#2a4b57,#152a34 60%,#0b1a22);box-shadow:0 5px 22px rgba(30,110,125,.28)}
+#p-temple-hall.tm-yin .th-note{color:#7c98a4}
+#p-temple-hall.tm-yin .th-halls button{color:#a9c4cf;background:rgba(18,40,48,.55);border-color:rgba(110,170,185,.28)}
+#p-temple-hall.tm-yin .th-halls button.on{color:#081216;background:#a9cfd8;border-color:#dceef2}
 /*__TEMPLE_CSS_END__*/
 
 /*__ORACLE_CSS_END__*/
@@ -1644,16 +1760,16 @@ header.ny-on .orn .st{filter:drop-shadow(0 0 9px rgba(238,196,126,.65))}
 </section>
 
 <!--__TEMPLE_PAGES__-->
-<!-- 烨辰道观 · 俯视地图 -->
+<!-- 啟明宮 · 俯视地图 -->
 <section class="page" id="p-temple-map">
   <div class="tp-wrap">
     <div class="tp-head">
       <button type="button" class="tp-back" id="tpBack" aria-label="返回主页">‹</button>
-      <div class="tp-title"><b>烨 辰 道 观</b><small>九 殿 胜 境 · 点 殿 前 往</small></div>
+      <div class="tp-title"><b>啟 明 宮</b><small>九 殿 勝 境 · 拜 太 歲</small></div>
       <button type="button" class="tp-music" id="tpMusicBtn">♪ 道乐 开</button>
     </div>
     <div class="tp-stage" id="tpStage">
-      <img id="tpMapImg" alt="烨辰道观九殿俯视全景" />
+      <img id="tpMapImg" alt="啟明宮九殿胜境与拜太岁俯视全景" />
       <div class="tp-smoke" id="tpSmoke"></div>
       <div class="tp-pilgrims" id="tpPilgrims"></div>
       <div id="tpHots"></div>
@@ -1663,17 +1779,17 @@ header.ny-on .orn .st{filter:drop-shadow(0 0 9px rgba(238,196,126,.65))}
     <div class="tp-tipbar" id="tpTipBar">点殿宇牌匾或下方名称，直达殿内</div>
     <div class="tp-list" id="tpList"></div>
     <button type="button" class="tp-enter" id="tpEnter">进 入 财 神 殿</button>
-    <div class="tp-hint">每日上香不限次 · 功德榜留名每人每日 7 次 · 清静礼佛，不设排行与任务</div>
+    <div class="tp-hint">每日上香不限次 · 功德榜留名每人每日 7 次 · 各殿功德榜独立 · 不设排行与任务</div>
   </div>
 </section>
 
-<!-- 烨辰道观 · 殿内 -->
+<!-- 啟明宮 · 殿内 -->
 <section class="page" id="p-temple-hall">
   <div class="th-wrap">
     <div class="th-hero" id="thHero">
       <div class="th-head">
         <button type="button" class="tp-back" id="thBack" aria-label="返回道观地图">‹</button>
-        <div><b id="thTitle">玄 坛 宝 殿</b><small id="thSub">烨辰道观 · 财神殿</small></div>
+        <div><b id="thTitle">玄 坛 宝 殿</b><small id="thSub">啟明宮 · 财神殿</small></div>
         <button type="button" class="tp-music" id="thMusicBtn">♪ 道乐 开</button>
       </div>
     </div>
@@ -1681,6 +1797,9 @@ header.ny-on .orn .st{filter:drop-shadow(0 0 9px rgba(238,196,126,.65))}
       <div class="th-god"><b id="thGod"></b><p id="thDuty"></p>
         <div class="th-meta" id="thMeta"></div>
       </div>
+      <div class="th-bond" id="thBond"></div>
+      <div class="th-pantheon" id="thPantheon"></div>
+      <div class="th-taisui" id="thTaisui"></div>
       <div class="th-line"></div>
       <div class="th-ops">
         <button type="button" id="thIncenseBtn">上 香</button>
@@ -1692,7 +1811,7 @@ header.ny-on .orn .st{filter:drop-shadow(0 0 9px rgba(238,196,126,.65))}
         <div class="th-smoke"></div>
       </div>
       <div class="th-receipt" id="thReceipt"></div>
-      <div class="th-bar"><b>功 德 榜</b>
+      <div class="th-bar"><b>功 德 榜<span id="thBarName"></span></b>
         <div class="th-tools"><span id="thLeft" style="font-size:9px;color:#b5926d"></span>
           <button type="button" class="th-mini" id="thDanmuToggle">收起弹幕</button></div>
       </div>
@@ -7604,6 +7723,41 @@ function playUiTap(kind, lv){
     playUiTone(AC, 987.77, 0.16, 0.014, "triangle", 0.008);
   }
 }
+function playTempleBowl(){
+  const AC = orcAudioCtx(); if(!AC) return;
+  const now = AC.currentTime;
+  const master = AC.createGain(); master.gain.value = 0.9;
+  const lp = AC.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 2800;
+  master.connect(lp); lp.connect(AC.destination);
+  const base = 220.00;
+  const parts = [
+    [1.000, 0.052, 4.4],
+    [2.756, 0.019, 3.2],
+    [5.404, 0.008, 2.1],
+    [0.500, 0.020, 4.9],
+    [1.503, 0.011, 3.7]
+  ];
+  parts.forEach((p, i) => {
+    const t = now + i * 0.004;
+    const o = AC.createOscillator(), g = AC.createGain();
+    o.type = "sine";
+    o.frequency.setValueAtTime(base * p[0], t);
+    o.frequency.linearRampToValueAtTime(base * p[0] * 0.998, t + p[2]);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.linearRampToValueAtTime(p[1], t + 0.012);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + p[2]);
+    o.connect(g); g.connect(master);
+    o.start(t); o.stop(t + p[2] + 0.08);
+  });
+  const buf = AC.createBuffer(1, Math.floor(AC.sampleRate * 0.03), AC.sampleRate);
+  const ch = buf.getChannelData(0);
+  for(let i = 0; i < ch.length; i++) ch[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / ch.length, 3);
+  const src = AC.createBufferSource(); src.buffer = buf;
+  const bp = AC.createBiquadFilter(); bp.type = "bandpass"; bp.frequency.value = 1400; bp.Q.value = 1.2;
+  const ng = AC.createGain(); ng.gain.value = 0.012;
+  src.connect(bp); bp.connect(ng); ng.connect(master);
+  src.start(now);
+}
 let xpBgmGain = null, xpBgmTimer = null, xpBgmOn = false, xpBgmStep = 0;
 const XP_BOWL = [174.61, 196.00, 220.00, 261.63, 293.66, 329.63];
 function xpBgmPluck(f, dur, vol){
@@ -7658,6 +7812,7 @@ document.addEventListener("click", e => {
     if(seg) playUiTap("incense", +t.dataset.v);
     else playUiTap("xp");
   } else if(inTemple){
+    if(t.id === "thBowBtn") return; /* 叩拜单独击钵音 */
     playUiTap("temple");
   } else if(inOracle){
     playUiTap("oracle");
@@ -8115,7 +8270,7 @@ function initOracleModules(){
 
 initOracleModules();
 /*__TEMPLE_JS_START__*/
-/* 烨辰道观 · 九殿胜境（零社交·零任务·不限上香·功德榜弹幕） */
+/* 啟明宮 · 九殿勝境 + 拜太歲（零社交·零任务·不限上香·各殿独立功德榜） */
 const TEMPLE_HALLS = [
   {k:"lingxiao", n:"凌霄宝殿", hall:"凌霄宝殿 · 玉清", s:"玉皇大帝 · 昊天金阙至尊",
    d:"总摄三界 · 赐福赦罪 · 护佑万灵", b:"正月初九 · 玉皇圣诞", yi:"敬天祈福 · 阖家安泰",
@@ -8123,12 +8278,22 @@ const TEMPLE_HALLS = [
   {k:"longwang", n:"龙王殿", hall:"龙王殿 · 沧海水府", s:"东海龙王 · 广济龙王",
    d:"司掌风雨 · 风调雨顺 · 水路财源", b:"二月初二 · 龙抬头", yi:"祈风调雨顺 · 出行平安",
    img:"hall-longwang", x:22, y:29, tone:"water", c:"#8fc4d8", left:true},
-  {k:"jiuku", n:"救苦殿", hall:"救苦殿 · 慈航普度", s:"太乙救苦天尊",
-   d:"寻声救苦 · 消灾解厄 · 护佑安康", b:"十一月十一 · 救苦圣诞", yi:"祈消灾解厄 · 身心安宁",
-   img:"hall-jiuku", x:78, y:29, tone:"bowl", c:"#e9d7b4"},
-  {k:"caishen", n:"财神殿", hall:"玄坛宝殿 · 财神殿", s:"正财神 · 玄坛真君赵公明",
-   d:"招财进宝 · 护佑商贾 · 镇宅纳福", b:"三月十五 · 财神圣诞", yi:"开市求财 · 事业兴旺",
-   img:"hall-caishen", x:50, y:40, tone:"zhong", c:"#e8b860"},
+  {k:"jiuku", n:"救苦殿", hall:"救苦殿 · 东极妙严", s:"太乙救苦天尊",
+   d:"寻声赴感 · 救苦救难 · 消灾解厄", b:"十一月十一 · 太乙救苦天尊圣诞", yi:"祈消灾解厄 · 身心安宁",
+   img:"hall-jiuku", x:78, y:29, tone:"bowl", c:"#cfe3d6"},
+  {k:"caishen", n:"财神殿", hall:"玄坛宝殿 · 财神殿", s:"五路财神 · 文武诸真",
+   d:"赵公明 · 关圣帝君 · 比干 · 范蠡 · 五路财神同堂", b:"三月十五 · 赵公明圣诞", yi:"开市求财 · 事业兴旺",
+   img:"hall-caishen", x:50, y:40, tone:"zhong", c:"#e8b860",
+   pant:[
+     ["赵公明","中路正财神 · 玄坛真君","统帅五路，招财进宝，镇宅纳福"],
+     ["萧升","东路 · 招宝天尊","招宝纳祥，利市生财"],
+     ["曹宝","西路 · 纳珍天尊","纳珍聚宝，商路亨通"],
+     ["陈九公","南路 · 招财使者","招财进宝，货源丰足"],
+     ["姚少司","北路 · 利市仙官","利市三倍，买卖兴隆"],
+     ["关圣帝君","武财神 · 关公","忠义镇宅，护佑商贾诚信"],
+     ["比干","文财神 · 丞相","公正无私，主禄纳财"],
+     ["范蠡","文财神 · 陶朱公","善贾生财，聚财有道"]
+   ]},
   {k:"yuelao", n:"月老殿", hall:"月老殿 · 姻缘祠", s:"月下老人 · 姻缘之司",
    d:"牵红线 · 和姻缘 · 祈家宅和美", b:"八月十五 · 月老圣诞", yi:"祈姻缘和合 · 良缘永固",
    img:"hall-yuelao", x:15, y:50, tone:"silk", c:"#e9a7a0", left:true},
@@ -8138,40 +8303,135 @@ const TEMPLE_HALLS = [
   {k:"sanguan", n:"三官殿", hall:"三官殿 · 天地水府", s:"天官 · 地官 · 水官",
    d:"天官赐福 · 地官赦罪 · 水官解厄", b:"上元 · 中元 · 下元", yi:"祈赐福赦罪 · 诸事清吉",
    img:"hall-sanguan", x:50, y:60, tone:"bell", c:"#d7c39a"},
+  {k:"taisui", n:"拜太岁", hall:"太岁殿 · 拜太岁", s:"六十甲子太岁大将军",
+   d:"斗姥统帅 · 值年护岁 · 本命安宁", b:"正月初八 · 顺星拜太岁", yi:"祈岁岁平安 · 顺遂无虞",
+   img:"hall-taisui", x:73, y:62, tone:"qin", c:"#e6c98a", taisui:true},
   {k:"lingguan", n:"灵官殿", hall:"灵官殿 · 护法殿", s:"王灵官 · 护法神将",
    d:"镇山护法 · 荡邪扶正 · 守观安众", b:"六月十五 · 灵官圣诞", yi:"入门先拜 · 祈身心清正",
    img:"hall-lingguan", x:50, y:76, tone:"drum", c:"#e07c5a"},
-  {k:"yanwang", n:"阎王殿", hall:"森罗宝殿 · 阎王殿", s:"阎罗天子 · 阴司之主",
-   d:"明察善恶 · 慎终追远 · 超度安宁", b:"五月十一 · 阎王圣诞", yi:"祈先人安息 · 清明慎终",
+  {k:"yanwang", n:"阎王殿", hall:"森罗宝殿 · 阎王殿", s:"十殿阎罗 · 森罗天子",
+   d:"业镜高悬 · 明察善恶 · 慎终追远", b:"五月十一 · 阎王圣诞", yi:"祈先人安息 · 清明慎终",
    img:"hall-yanwang", x:12, y:18, tone:"yin", c:"#aebdcc", yin:true}
 ];
 const TEMPLE_FEST = {
   "正月初九":["lingxiao"], "三月十五":["caishen"], "二月初三":["wenchang"],
   "八月十五":["yuelao"], "六月十五":["lingguan"], "二月初二":["longwang"],
-  "正月十五":["sanguan"], "七月十五":["sanguan"], "十月十五":["sanguan"],
+  "正月初八":["taisui"], "正月十五":["sanguan"], "七月十五":["sanguan"], "十月十五":["sanguan"],
   "十一月十一":["jiuku"], "五月十一":["yanwang"]
 };
-const TM_SEED = [
-  {name:"林*婷", wish:"财源广进，诸事顺遂", act:"敬香三炷", vip:true},
-  {name:"陈*安", wish:"敬香三炷，愿家人平安", act:"敬香三炷", vip:false},
-  {name:"张*华", wish:"事业顺遂，开工大吉", act:"诚心叩拜", vip:true},
-  {name:"王*杰", wish:"祈愿学业精进，心想事成", act:"诵祝祈福", vip:false},
-  {name:"周*明", wish:"阖家安康，岁岁平安", act:"敬香三炷", vip:false},
-  {name:"李*宁", wish:"姻缘和合，良缘早至", act:"诚心叩拜", vip:true},
-  {name:"赵*然", wish:"风调雨顺，出行平安", act:"敬香三炷", vip:false},
-  {name:"吴*清", wish:"消灾解厄，身心安宁", act:"诵祝祈福", vip:false},
-  {name:"郑*禾", wish:"先人安息，慎终追远", act:"敬香三炷", vip:false},
-  {name:"孙*遥", wish:"敬天祈福，诸事清吉", act:"诚心叩拜", vip:true},
-  {name:"何*嘉", wish:"财源广进，生意兴隆", act:"敬香三炷", vip:false},
-  {name:"黄*辰", wish:"功名顺遂，稳步向前", act:"诵祝祈福", vip:false}
+
+/* 六十甲子太岁大将军（甲子 1984 起序，依道教通行名讳） */
+const TAI_SUI = [
+  ["甲子","金辨"],["乙丑","陈材"],["丙寅","耿章"],["丁卯","沈兴"],["戊辰","赵达"],
+  ["己巳","郭灿"],["庚午","王济"],["辛未","李素"],["壬申","刘旺"],["癸酉","康志"],
+  ["甲戌","施广"],["乙亥","任保"],["丙子","郭嘉"],["丁丑","汪文"],["戊寅","鲁先"],
+  ["己卯","龙仲"],["庚辰","董德"],["辛巳","郑但"],["壬午","陆明"],["癸未","魏仁"],
+  ["甲申","方杰"],["乙酉","蒋崇"],["丙戌","白敏"],["丁亥","封济"],["戊子","邹铛"],
+  ["己丑","傅佑"],["庚寅","邬桓"],["辛卯","范宁"],["壬辰","彭泰"],["癸巳","徐单"],
+  ["甲午","章词"],["乙未","杨仙"],["丙申","管仲"],["丁酉","唐杰"],["戊戌","姜武"],
+  ["己亥","谢太"],["庚子","卢秘"],["辛丑","杨信"],["壬寅","贺谔"],["癸卯","皮时"],
+  ["甲辰","李诚"],["乙巳","吴遂"],["丙午","文哲"],["丁未","缪丙"],["戊申","徐浩"],
+  ["己酉","程宝"],["庚戌","倪秘"],["辛亥","叶坚"],["壬子","丘德"],["癸丑","朱得"],
+  ["甲寅","张朝"],["乙卯","万清"],["丙辰","辛亚"],["丁巳","杨彦"],["戊午","黎卿"],
+  ["己未","傅党"],["庚申","毛梓"],["辛酉","石政"],["壬戌","洪充"],["癸亥","虞程"]
 ];
+function taiSuiOfYear(y){
+  const n = parseInt(y, 10);
+  if(!(n >= 1900 && n <= 2103)) return null;
+  const i = ((n - 1984) % 60 + 60) % 60;
+  return { year:n, idx:i, gz:TAI_SUI[i][0], name:TAI_SUI[i][1] };
+}
+function taiSuiRelation(birthYear, nowYear){
+  const a = taiSuiOfYear(birthYear), b = taiSuiOfYear(nowYear);
+  if(!a || !b) return "岁君护佑 · 平顺安康";
+  const z = "子丑寅卯辰巳午未申酉戌亥";
+  const m = z.indexOf(a.gz[1]), n = z.indexOf(b.gz[1]);
+  const d = (m - n + 12) % 12;
+  if(d === 0) return "与值年太岁同支 · 民俗称「值太岁」，宜静心自省、谨慎行事";
+  if(d === 6) return "与值年太岁相冲 · 民俗称「冲太岁」，宜和缓稳妥、广结善缘";
+  if([[2,5],[5,2],[5,11],[11,5],[11,8],[8,11]].some(x => x[0] === m && x[1] === n)
+     || (m === n)) return "与值年太岁相刑 · 民俗称「刑太岁」，宜守正循礼、安分守常";
+  if([[0,7],[7,0],[1,6],[6,1],[2,5],[5,2],[3,4],[4,3],[8,11],[11,8],[9,10],[10,9]].some(x => x[0] === m && x[1] === n)){
+    return "与值年太岁相害 · 民俗称「害太岁」，宜容让谦和、以诚待人";
+  }
+  return "与值年太岁无冲刑 · 民俗视为平顺，本命太岁护岁安宁";
+}
+
+/* 各殿独立功德榜种子（不跨殿串扰） */
+const TM_SEED_BY_HALL = {
+  lingxiao:[
+    {name:"孙*遥",wish:"敬天祈福，阖家安泰",act:"敬香三炷",vip:true},
+    {name:"周*明",wish:"愿岁岁平安，诸事顺遂",act:"诚心叩拜",vip:false},
+    {name:"林*安",wish:"国泰民安，风调雨顺",act:"敬香三炷",vip:false},
+    {name:"陈*宁",wish:"敬天法祖，身心清正",act:"诵祝祈福",vip:false}
+  ],
+  longwang:[
+    {name:"赵*然",wish:"风调雨顺，出行平安",act:"敬香三炷",vip:false},
+    {name:"吴*舟",wish:"水路平安，舟行顺遂",act:"诚心叩拜",vip:false},
+    {name:"郑*泽",wish:"水源清净，五谷丰登",act:"敬香三炷",vip:true},
+    {name:"何*澜",wish:"旅途安稳，一路顺风",act:"诵祝祈福",vip:false}
+  ],
+  jiuku:[
+    {name:"吴*清",wish:"消灾解厄，身心安宁",act:"诵祝祈福",vip:false},
+    {name:"杨*慈",wish:"太乙救苦，护佑安康",act:"敬香三炷",vip:true},
+    {name:"徐*安",wish:"病苦消除，家人康泰",act:"诚心叩拜",vip:false},
+    {name:"黄*宁",wish:"寻声赴感，逢凶化吉",act:"敬香三炷",vip:false}
+  ],
+  caishen:[
+    {name:"林*婷",wish:"财源广进，诸事顺遂",act:"敬香三炷",vip:true},
+    {name:"何*嘉",wish:"财源广进，生意兴隆",act:"敬香三炷",vip:false},
+    {name:"张*华",wish:"事业顺遂，开工大吉",act:"诚心叩拜",vip:true},
+    {name:"郭*盛",wish:"五路进财，利市三倍",act:"敬香三炷",vip:false},
+    {name:"高*财",wish:"文武财神护佑，纳福招财",act:"诵祝祈福",vip:false}
+  ],
+  yuelao:[
+    {name:"李*宁",wish:"姻缘和合，良缘早至",act:"诚心叩拜",vip:true},
+    {name:"苏*缘",wish:"牵红线，得良人",act:"敬香三炷",vip:false},
+    {name:"唐*欢",wish:"家宅和美，两情相悦",act:"诵祝祈福",vip:false},
+    {name:"许*琴",wish:"良缘永固，白首相依",act:"敬香三炷",vip:false}
+  ],
+  wenchang:[
+    {name:"王*杰",wish:"祈愿学业精进，心想事成",act:"诵祝祈福",vip:false},
+    {name:"黄*辰",wish:"功名顺遂，稳步向前",act:"敬香三炷",vip:false},
+    {name:"罗*文",wish:"启智开慧，金榜题名",act:"诚心叩拜",vip:true},
+    {name:"谢*书",wish:"文运亨通，考试顺利",act:"敬香三炷",vip:false}
+  ],
+  sanguan:[
+    {name:"冯*吉",wish:"天官赐福，地官赦罪",act:"敬香三炷",vip:false},
+    {name:"邓*清",wish:"水官解厄，诸事清吉",act:"诵祝祈福",vip:false},
+    {name:"曹*福",wish:"三官护佑，平安顺遂",act:"诚心叩拜",vip:true},
+    {name:"彭*和",wish:"赐福纳祥，家宅安宁",act:"敬香三炷",vip:false}
+  ],
+  taisui:[
+    {name:"丁*岁",wish:"拜太岁，岁岁平安",act:"敬香三炷",vip:true},
+    {name:"沈*顺",wish:"本命太岁护佑，诸事安稳",act:"诚心叩拜",vip:false},
+    {name:"韩*安",wish:"六十甲子护岁，顺遂无虞",act:"敬香三炷",vip:false},
+    {name:"梁*宁",wish:"顺星祈福，心安气和",act:"诵祝祈福",vip:false}
+  ],
+  lingguan:[
+    {name:"谭*正",wish:"王灵官护法，身心清正",act:"敬香三炷",vip:false},
+    {name:"廖*明",wish:"荡邪扶正，守观安众",act:"诚心叩拜",vip:true},
+    {name:"范*刚",wish:"镇山护法，出入平安",act:"敬香三炷",vip:false},
+    {name:"邹*清",wish:"清静无为，百邪不侵",act:"诵祝祈福",vip:false}
+  ],
+  yanwang:[
+    {name:"郑*禾",wish:"先人安息，慎终追远",act:"敬香三炷",vip:false},
+    {name:"秦*念",wish:"愿先灵安息，后人安宁",act:"诚心叩拜",vip:false},
+    {name:"白*孝",wish:"清明追思，善念长存",act:"敬香三炷",vip:true},
+    {name:"顾*仁",wish:"业镜明心，诸恶莫作",act:"诵祝祈福",vip:false}
+  ]
+};
 let TM_CUR = "caishen", TM_DM_ON = true, TM_DM_TIMER = null, TM_DM_TICK = 0, TM_REAL = [];
-let tmAudioOn = true, tmGain = null, tmTimer = null, tmStep = 0;
+let tmAudioOn = true, tmGain = null, tmTimer = null, tmStep = 0, TM_BONDS = {};
+const TM_BOND_LEVELS = [[0,"初结香缘"],[10,"诚心敬奉"],[30,"香火渐盛"],
+                        [60,"神缘深厚"],[100,"夙缘深重"],[200,"心诚感应"]];
+const TM_BOND_DAY_MAX = 20;
 
 function templeImgUrl(name){
   return STATIC_HOST ? ("https://521268359-hue.github.io/yichen/img/" + name + ".webp") : ("img/" + name + ".webp");
 }
 function templeHall(k){ return TEMPLE_HALLS.find(x => x.k === k) || TEMPLE_HALLS[3]; }
+function tmSeeds(k){ return TM_SEED_BY_HALL[k] || TM_SEED_BY_HALL.caishen; }
 function templeTodayHall(){
   let badge = "", txt = "";
   try { const b = window.__calendarBadgeOf ? window.__calendarBadgeOf(new Date()) : null; badge = b ? (b.short || b.text || "") : ""; } catch(e){}
@@ -8182,27 +8442,20 @@ function templeTodayHall(){
   } else {
     txt = "点殿宇牌匾或下方名称直达殿内 · 今日香火清静";
   }
-  return { keys, txt };
+  return { keys, txt, badge };
 }
 function tmSpeak(){
   if(!tmAudioOn || !("speechSynthesis" in window)) return;
   try{
     window.speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance("烨辰道观，恭迎入观。九殿胜境，灵官护法，财神纳福。点步入道观，或点右下角拜财神随时进入。");
+    const u = new SpeechSynthesisUtterance("啟明宮，恭迎入宮。九殿勝境，拜太歲，灵官护法，五路财神纳福。点步入宫观，或点右下角拜财神随时进入。");
     u.lang = "zh-CN"; u.rate = 0.96; u.volume = 0.85;
     window.speechSynthesis.speak(u);
   }catch(e){}
 }
 function tmStopSpeak(){ try{ if("speechSynthesis" in window) window.speechSynthesis.cancel(); }catch(e){} }
+/* 每次进入都弹出入场弹窗（不记忆次数，仅记忆语音开关） */
 function tmWelcome(){
-  const d = new Date(), p = n => String(n).padStart(2, "0");
-  const day = d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate());
-  const key = "yc_temple_pop_" + day;
-  let n = 0;
-  try{ n = parseInt(localStorage.getItem(key) || "0", 10) || 0; }catch(e){}
-  if(location.search.indexOf("temple_reset=1") >= 0){ n = 0; try{ localStorage.removeItem(key); }catch(e){} }
-  if(n >= 3) return;
-  try{ localStorage.setItem(key, String(n + 1)); }catch(e){}
   try{ tmAudioOn = localStorage.getItem("yc_temple_voice") !== "0"; }catch(e){}
   const m = $id("templeWelcome");
   if(!m) return;
@@ -8228,13 +8481,35 @@ function tmInitWelcome(){
   m.onclick = e => { if(e.target === m) close(); };
 }
 
-/* ---------- 道观分殿氛围音（与古琴／梵音／塔罗音乐互斥） ---------- */
+/* ---------- 节日氛围音乐：元旦欢快 / 清明肃穆 / 平日清静 ---------- */
 const TM_SCALE = {
   zhong:[196.00,261.63,293.66,392.00,440.00], bell:[220.00,293.66,329.63,440.00,493.88],
   silk:[261.63,293.66,329.63,392.00,440.00], qin:[196.00,220.00,261.63,329.63,392.00],
   water:[174.61,220.00,261.63,329.63,349.23], bowl:[174.61,196.00,220.00,261.63,293.66],
   drum:[130.81,146.83,174.61,196.00,220.00], yin:[146.83,164.81,196.00,220.00,246.94]
 };
+const TM_MOODS = {
+  joy:    {name:"佳节喜乐", sc:[261.63,293.66,329.63,392.00,440.00,523.25], ms:1250, dur:1.6, vol:0.038, bass:0.018, bell:true, tone:"bell"},
+  solemn: {name:"肃穆追思", sc:[146.83,174.61,196.00,220.00,261.63], ms:3400, dur:5.4, vol:0.025, bass:0.024, bell:false, tone:"bowl"}
+};
+function tmFestMood(){
+  const d = new Date(), m = d.getMonth() + 1, day = d.getDate();
+  let badge = "";
+  try{ const b = window.__calendarBadgeOf ? window.__calendarBadgeOf(d) : null; badge = b ? (b.short || b.text || "") : ""; }catch(e){}
+  /* 清明与追思日：肃穆 */
+  if((m === 4 && day >= 4 && day <= 6) || /清明/.test(badge)) return {k:"solemn", name:"清明肃乐"};
+  if((m === 7 && day >= 14 && day <= 16) || /中元|下元|冬至|寒衣/.test(badge)){
+    return {k:"solemn", name:"肃穆追思"};
+  }
+  /* 阎王殿始终幽冥肃穆 */
+  if(TM_CUR === "yanwang") return {k:"solemn", name:"森罗肃乐"};
+  /* 元旦假期与喜庆佳节：欢快 */
+  if(m === 1 && day <= 3) return {k:"joy", name:"元旦喜乐"};
+  if(/春节|元旦|元宵|中秋|七夕|腊八|除夕|国庆节/.test(badge) || (m === 10 && day <= 7)){
+    return {k:"joy", name:"佳节喜乐"};
+  }
+  return {k:"normal", name:"清静道乐"};
+}
 function tmPlayNote(f, dur, vol, tone){
   const AC = orcAudioCtx(); if(!AC || !tmGain) return;
   const now = AC.currentTime;
@@ -8257,15 +8532,23 @@ function tmStartMusic(){
     tmGain.connect(lp); lp.connect(AC.destination);
   }
   tmGain.gain.setTargetAtTime(0.85, AC.currentTime, 0.4);
-  const hall = templeHall(TM_CUR), sc = TM_SCALE[hall.tone] || TM_SCALE.zhong;
+  const hall = templeHall(TM_CUR), mood = tmFestMood(), md = TM_MOODS[mood.k];
+  const sc = md ? md.sc : (TM_SCALE[hall.tone] || TM_SCALE.zhong);
+  const ms = md ? md.ms : (hall.tone === "drum" ? 1500 : 2300);
+  const dur = md ? md.dur : (hall.tone === "drum" ? 1.1 : 3.2);
+  const vol = md ? md.vol : (hall.tone === "drum" ? 0.05 : 0.032);
+  const tone = md ? md.tone : hall.tone;
   const step = () => {
     if(!tmGain || tmGain.gain.value < 0.05) return;
     const f = sc[(tmStep * 2 + Math.floor(Math.random() * 2)) % sc.length];
-    tmPlayNote(f, hall.tone === "drum" ? 1.1 : 3.2, hall.tone === "drum" ? 0.05 : 0.032, hall.tone);
-    if(tmStep % 3 === 0) tmPlayNote(sc[0] / 2, 3.8, 0.018, "bowl");
+    tmPlayNote(f, dur, vol, tone);
+    if(tmStep % (md && md.bell ? 2 : 3) === 0){
+      tmPlayNote(sc[0] / 2, md ? md.dur * 1.2 : 3.8, md ? md.bass : 0.018, "bowl");
+    }
+    if(md && md.bell && tmStep % 4 === 1) tmPlayNote(sc[4] * 2, 0.85, 0.010, "bell");
     tmStep++;
   };
-  step(); clearInterval(tmTimer); tmTimer = setInterval(step, hall.tone === "drum" ? 1500 : 2300);
+  step(); clearInterval(tmTimer); tmTimer = setInterval(step, ms);
   tmSyncMusicBtn();
 }
 function tmStopMusic(){
@@ -8274,9 +8557,9 @@ function tmStopMusic(){
   tmSyncMusicBtn();
 }
 function tmSyncMusicBtn(){
-  ["tpMusicBtn","thMusicBtn"].forEach(id => {
-    const b = $id(id); if(b) b.textContent = tmAudioOn ? "♪ 道乐 开" : "♪ 道乐 关";
-  });
+  const m = tmFestMood();
+  const label = "♪ " + (m.k === "normal" ? "道乐" : m.name) + " " + (tmAudioOn ? "开" : "关");
+  ["tpMusicBtn","thMusicBtn"].forEach(id => { const b = $id(id); if(b) b.textContent = label; });
 }
 function tmToggleMusic(){
   tmAudioOn = !tmAudioOn;
@@ -8285,7 +8568,7 @@ function tmToggleMusic(){
   const v = $id("tmVoice"); if(v) v.textContent = tmAudioOn ? "🔊 语音播报：开" : "🔇 语音播报：关";
 }
 
-/* ---------- 俯视地图：九殿热点 + 人来人往 + 香火轻烟 ---------- */
+/* ---------- 俯视地图：九殿＋拜太岁热点 + 人来人往 + 香火轻烟 ---------- */
 function tmPilgrimSvg(color){
   return '<svg viewBox="0 0 10 15" xmlns="http://www.w3.org/2000/svg">'
     + '<circle cx="5" cy="2.6" r="1.9" fill="#e5c49a"/>'
@@ -8298,7 +8581,7 @@ function tmInitMap(){
   if(img && !img.src) img.src = templeImgUrl("temple-map");
   const smoke = $id("tpSmoke");
   if(smoke && !smoke.childNodes.length){
-    [[50,36],[22,26],[78,26],[50,57],[50,77]].forEach((p, i) => {
+    [[50,36],[22,26],[78,26],[50,57],[73,58],[50,77]].forEach((p, i) => {
       const e = document.createElement("i");
       e.style.left = p[0] + "%"; e.style.top = p[1] + "%";
       e.style.animationDelay = (-i * 1.7) + "s";
@@ -8307,7 +8590,7 @@ function tmInitMap(){
   }
   const pil = $id("tpPilgrims");
   if(pil && !pil.childNodes.length){
-    const spots = [[50,88],[47,82],[53,77],[50,70],[34,62],[66,62],[46,55],[55,49],[50,44],[26,35],[74,35],[50,22],[40,30],[60,30]];
+    const spots = [[50,88],[47,82],[53,77],[50,70],[34,62],[66,62],[46,55],[55,49],[50,44],[26,35],[74,35],[50,22],[40,30],[60,30],[68,66]];
     const robes = ["#7a5a42","#4f5f6b","#8c4a38","#635b4d","#3f4c45"];
     spots.forEach((p, i) => {
       const e = document.createElement("span");
@@ -8319,13 +8602,13 @@ function tmInitMap(){
     });
   }
   const today = templeTodayHall(), tip = $id("tpTipBar");
-  if(tip) tip.textContent = today.txt;
+  if(tip) tip.textContent = today.txt + " · 今日道乐：" + tmFestMood().name;
   const hs = $id("tpHots"), ls = $id("tpList");
   if(hs && !hs.childNodes.length){
     TEMPLE_HALLS.forEach(h => {
       const b = document.createElement("button");
       b.type = "button"; b.className = "tp-hot" + (h.left ? " left" : "") + (h.yin ? " yin" : "")
-        + (h.k === TM_CUR ? " on" : "");
+        + (h.taisui ? " taisui" : "") + (h.k === TM_CUR ? " on" : "");
       b.dataset.hall = h.k;
       b.style.left = h.x + "%"; b.style.top = h.y + "%";
       b.innerHTML = '<span class="tp-dot"></span><span class="tp-pl">' + esc(h.n) + '</span>'
@@ -8351,17 +8634,137 @@ function tmSyncMapSelection(){
   const e = $id("tpEnter"); if(e) e.textContent = "进 入 " + templeHall(TM_CUR).n;
 }
 
-/* ---------- 殿内渲染与双轨弹幕 ---------- */
+/* ---------- 殿内渲染：多位财神 / 六十太岁 / 阎王肃杀 / 独立弹幕 ---------- */
+function tmRenderPantheon(h){
+  const box = $id("thPantheon");
+  if(!box) return;
+  if(!h.pant){
+    box.innerHTML = ""; box.style.display = "none"; return;
+  }
+  box.style.display = "block";
+  box.innerHTML = '<div class="ph-h">诸 位 财 神 同 堂 <span>五路 · 文武 · 共祀纳福</span></div>'
+    + '<div class="ph-grid">' + h.pant.map(p =>
+      '<div class="ph-card"><b>' + esc(p[0]) + '</b><small>' + esc(p[1]) + '</small><i>' + esc(p[2]) + '</i></div>'
+    ).join("") + '</div>';
+}
+function tmRenderTaisui(h){
+  const box = $id("thTaisui");
+  if(!box) return;
+  if(!h.taisui){
+    box.innerHTML = ""; box.style.display = "none"; return;
+  }
+  box.style.display = "block";
+  const nowY = new Date().getFullYear();
+  const val = tmTaisuiSelected || (nowY >= 1900 && nowY <= 2103 ? nowY : 1989);
+  tmTaisuiSelected = val;
+  box.innerHTML = '<div class="ts-h">六 十 甲 子 太 岁 大 将 军 <span>按出生年份查本命太岁</span></div>'
+    + '<div class="ts-q"><input id="tsYear" type="text" inputmode="numeric" maxlength="4" placeholder="输入出生年份 如 1989" value="' + val + '">'
+    + '<button type="button" id="tsFind" class="ts-find">查 询</button></div>'
+    + '<div class="ts-quick"><span>常见年份：</span>'
+    + [1977,1989,2001,nowY].filter((v,i,a) => v >= 1900 && v <= 2103 && a.indexOf(v) === i)
+      .map(y => '<button type="button" data-y="' + y + '">' + y + ' ' + tmSuiLabel(y) + '</button>').join("") + '</div>'
+    + '<div class="ts-result" id="tsResult"></div>'
+    + '<div class="ts-list" id="tsList">' + TAI_SUI.map((x, i) => {
+        const base = 1984 + i;
+        const hit = taiSuiOfYear(val) && taiSuiOfYear(val).idx === i;
+        return '<button type="button" class="ts-item' + (hit ? ' on' : '') + '" data-i="' + i + '">'
+          + '<b>' + x[0] + '</b><span>' + x[1] + '大将军</span><small>' + base + '</small></button>';
+      }).join("") + '</div>';
+  tmPaintTaisuiResult(val);
+}
+let tmTaisuiSelected = null;
+function tmSuiLabel(y){ const s = taiSuiOfYear(y); return s ? s.gz : ""; }
+function tmPaintTaisuiResult(y){
+  const box = $id("tsResult"); if(!box) return;
+  const s = taiSuiOfYear(y);
+  if(!s){ box.innerHTML = '<span class="ts-err">请输入 1900–2103 之间的公历年份</span>'; return; }
+  const nowY = new Date().getFullYear();
+  const cur = taiSuiOfYear(nowY) || {gz:"丙午",name:"文哲",year:nowY};
+  const ys = [];
+  for(let v = s.year - 60; v <= s.year + 60; v += 60) if(v >= 1900 && v <= 2103) ys.push(v);
+  tmTaisuiSelected = s.year;
+  const inp = $id("tsYear"); if(inp) inp.value = String(s.year);
+  box.innerHTML = '<div class="ts-big">' + s.year + ' 年 · <b>' + s.gz + '太岁 ' + s.name + '大将军</b></div>'
+    + '<div class="ts-sub">对应年份：' + ys.join(" · ") + ' ｜ 本命太岁护岁</div>'
+    + '<div class="ts-rel">' + esc(taiSuiRelation(s.year, nowY)) + '</div>'
+    + '<div class="ts-now">当年值年太岁：' + nowY + ' ' + cur.gz + ' ' + cur.name + '大将军（民俗参考，以诚心为本）</div>';
+  document.querySelectorAll("#tsList .ts-item").forEach(b => {
+    b.classList.toggle("on", +b.dataset.i === s.idx);
+  });
+}
+function tmInitTaisuiEvents(){
+  const box = $id("thTaisui"); if(!box || box._tmBound) return;
+  box._tmBound = true;
+  box.addEventListener("click", e => {
+    const q = e.target.closest("#tsFind");
+    if(q){ const inp = $id("tsYear"); if(inp) tmPaintTaisuiResult(inp.value.trim()); return; }
+    const quick = e.target.closest(".ts-quick button[data-y]");
+    if(quick){ tmPaintTaisuiResult(quick.dataset.y); return; }
+    const it = e.target.closest(".ts-item[data-i]");
+    if(it){ tmPaintTaisuiResult(1984 + (+it.dataset.i)); return; }
+  });
+  box.addEventListener("keydown", e => {
+    if(e.key === "Enter" && e.target && e.target.id === "tsYear") tmPaintTaisuiResult(e.target.value.trim());
+  });
+}
+/* ---------- 注册用户仙缘亲密度（各殿独立、每日温和封顶、不设排行） ---------- */
+function tmBondOf(k){
+  return TM_BONDS[k] || {score:0, level:"初结香缘", next:10, today:0};
+}
+function tmRenderBond(){
+  const box = $id("thBond"); if(!box) return;
+  if(STATIC_HOST || !AUTH.phone){
+    box.innerHTML = '<div class="tb-guest"><u>注册登录</u>后可累积本殿仙缘亲密度 · 上香＋3 · 叩拜＋2 · 留名＋5</div>';
+    box.onclick = () => openAuthModal("register", () => tmLoadBond());
+    return;
+  }
+  box.onclick = null;
+  const b = tmBondOf(TM_CUR);
+  const prev = b.next ? Math.max(0, ...TM_BOND_LEVELS.map(x => x[0]).filter(x => x < b.next)) : 200;
+  const pct = b.next ? Math.min(100, Math.max(0, Math.round((b.score - prev) / (b.next - prev) * 100))) : 100;
+  const lvIdx = TM_BOND_LEVELS.findIndex(x => x[1] === b.level);
+  const nextName = lvIdx >= 0 && lvIdx + 1 < TM_BOND_LEVELS.length ? TM_BOND_LEVELS[lvIdx + 1][1] : "";
+  box.innerHTML = '<div class="tb-row"><span class="tb-l">仙缘亲密度 · <b>' + esc(b.level) + '</b> · ' + b.score + '</span>'
+    + '<span class="tb-r">' + (b.next && nextName ? ("距「" + nextName + "」还差 " + (b.next - b.score)) : "仙缘圆满") + '</span></div>'
+    + '<div class="tb-bar"><i style="width:' + pct + '%"></i></div>'
+    + '<div class="tb-tip">本殿今日已增 ' + (b.today || 0) + '/' + TM_BOND_DAY_MAX
+    + ' · 上香＋3 · 叩拜＋2 · 留名＋5 · 各殿独立，不设排行</div>';
+}
+function tmLoadBond(){
+  if(STATIC_HOST || typeof apiJson !== "function"){ tmRenderBond(); return; }
+  apiJson("/api/temple/bond").then(({ data }) => {
+    if(data && data.ok && data.login) TM_BONDS = data.bonds || {};
+    tmRenderBond();
+  }).catch(() => tmRenderBond());
+}
+function tmAddBond(act){
+  if(STATIC_HOST || !AUTH.phone || typeof apiPost !== "function") return;
+  const hall = TM_CUR;
+  apiPost("/api/temple/bond", { hall, act }).then(({ data }) => {
+    if(!data || !data.ok || hall !== TM_CUR) return;
+    TM_BONDS[hall] = { score:data.score, level:data.level, next:data.next,
+                       today:Math.max(0, TM_BOND_DAY_MAX - (data.left || 0)) };
+    tmRenderBond();
+    const box = $id("thBond");
+    if(box){ box.classList.remove("pop"); void box.offsetWidth; box.classList.add("pop"); }
+  }).catch(() => {});
+}
 function tmRenderHall(){
   const h = templeHall(TM_CUR);
   const hero = $id("thHero");
   if(hero) hero.style.backgroundImage = "url(" + templeImgUrl(h.img) + ")";
+  const hp = $id("p-temple-hall"); if(hp) hp.classList.toggle("tm-yin", !!h.yin);
   const set = (id, txt) => { const e = $id(id); if(e) e.textContent = txt; };
   set("thTitle", h.hall);
-  set("thSub", "烨辰道观 · " + h.n);
+  set("thSub", "啟明宮 · " + h.n);
   set("thGod", h.s); set("thDuty", h.d);
+  set("thBarName", " · " + h.n);
+  const sub = $id("tlSub"); if(sub) sub.textContent = "留名将显示在「" + h.n + "」本殿功德榜，以弹幕形式缓缓飘动";
   const meta = $id("thMeta");
   if(meta) meta.innerHTML = '<span>诞辰：' + esc(h.b) + '</span><span>宜祈：' + esc(h.yi) + '</span>';
+  tmRenderPantheon(h);
+  tmRenderTaisui(h);
+  tmInitTaisuiEvents();
   const bar = $id("thHalls");
   if(bar && !bar.childNodes.length){
     TEMPLE_HALLS.forEach(x => {
@@ -8373,7 +8776,7 @@ function tmRenderHall(){
   if(bar) bar.querySelectorAll("button").forEach(b => b.classList.toggle("on", b.dataset.hall === TM_CUR));
   const r = $id("thReceipt"); if(r) r.classList.remove("on");
   const inc = $id("thIncenseBox"); if(inc) inc.classList.remove("on");
-  tmLoadDanmu();
+  tmRenderBond(); tmLoadBond(); tmLoadDanmu();
 }
 function tmOpenHall(k){
   TM_CUR = k;
@@ -8384,6 +8787,7 @@ function tmOpenHall(k){
 function tmDanmuNode(item){
   const d = document.createElement("div");
   d.className = "th-dm" + (item.vip ? " vip" : "");
+  d.dataset.hall = TM_CUR;
   d.innerHTML = '<b>' + esc(item.name || "善信") + '</b> · ' + esc(item.act || "敬香三炷")
     + ' · <i>' + esc(item.wish || "诸事顺遂") + '</i>';
   return d;
@@ -8399,15 +8803,21 @@ function tmPushDanmu(item, delay){
   t.appendChild(node);
 }
 function tmDanmuStart(){
-  TM_DM_ON = true;
+  clearInterval(TM_DM_TIMER); TM_DM_TIMER = null;
+  ["thTrack0","thTrack1"].forEach(id => { const e = $id(id); if(e) e.innerHTML = ""; });
+  TM_DM_ON = true; TM_DM_TICK = 0;
   const box = $id("thDanmu"), tg = $id("thDanmuToggle");
   if(box) box.classList.remove("off");
   if(tg) tg.textContent = "收起弹幕";
-  clearInterval(TM_DM_TIMER);
-  const first = tmPushDanmu(TM_REAL.length ? TM_REAL.shift() : TM_SEED[TM_DM_TICK % TM_SEED.length], -5.2);
-  setTimeout(() => tmPushDanmu(TM_SEED[(TM_DM_TICK + 5) % TM_SEED.length], -2.4), 260);
+  const seeds = tmSeeds(TM_CUR);
+  const first = TM_REAL.length ? TM_REAL.shift() : seeds[0];
+  tmPushDanmu(first, -5.2);
+  setTimeout(() => {
+    if(TM_DM_ON && currentPage() === "p-temple-hall") tmPushDanmu(seeds[1], -2.4);
+  }, 260);
   TM_DM_TIMER = setInterval(() => {
-    const item = TM_REAL.length ? TM_REAL.shift() : TM_SEED[(TM_DM_TICK * 3 + 2) % TM_SEED.length];
+    if(currentPage() !== "p-temple-hall") return;
+    const item = TM_REAL.length ? TM_REAL.shift() : seeds[(TM_DM_TICK * 3 + 2) % seeds.length];
     tmPushDanmu(item);
   }, 3600);
 }
@@ -8416,12 +8826,16 @@ function tmDanmuStop(){
   ["thTrack0","thTrack1"].forEach(id => { const e = $id(id); if(e) e.innerHTML = ""; });
 }
 function tmLoadDanmu(){
-  if(STATIC_HOST || typeof apiJson !== "function"){ TM_REAL = []; return; }
-  apiJson("/api/temple/danmu?hall=" + encodeURIComponent(TM_CUR)).then(({ data }) => {
+  const hall = TM_CUR;
+  TM_REAL = [];
+  if(STATIC_HOST || typeof apiJson !== "function") return;
+  apiJson("/api/temple/danmu?hall=" + encodeURIComponent(hall)).then(({ data }) => {
+    if(hall !== TM_CUR) return;
     if(!data || !data.ok) return;
     TM_REAL = (data.items || []).map(x => ({name:x.name, wish:x.wish, act:x.act, vip:!!x.vip}));
     const left = $id("thLeft");
     if(left) left.textContent = AUTH.phone ? ("今日还可留名 " + data.left + " 次") : "";
+    if(TM_REAL.length && TM_DM_ON && currentPage() === "p-temple-hall") tmPushDanmu(TM_REAL.shift(), -3.6);
   }).catch(() => {});
 }
 function tmReceipt(txt){
@@ -8431,15 +8845,19 @@ function tmReceipt(txt){
 }
 function tmRitual(kind){
   const h = templeHall(TM_CUR);
-  playUiTap(kind === "incense" ? "incense" : "temple", 1);
+  /* 叩拜单独使用空灵击钵音，其余沿用宫观轻触音 */
+  if(kind === "bow"){ if(typeof playTempleBowl === "function") playTempleBowl(); }
+  else playUiTap(kind === "incense" ? "incense" : "temple", 1);
   if(kind === "incense"){
     const box = $id("thIncenseBox");
     if(box){ box.classList.remove("on"); void box.offsetWidth; box.classList.add("on"); }
     tmReceipt("三炷清香已敬 · 功德 +1 · 愿" + h.n.replace("殿", "") + "护佑：" + h.yi);
+    tmAddBond("incense");
   } else if(kind === "bow"){
     const hero = $id("thHero");
     if(hero){ hero.style.filter = "brightness(1.22)"; setTimeout(() => hero.style.filter = "", 650); }
     tmReceipt("诚心叩拜 · 功德 +1 · " + h.s + " 慈悲鉴察");
+    tmAddBond("bow");
   } else {
     tmLeaveOpen();
   }
@@ -8462,8 +8880,9 @@ function tmLeaveSubmit(){
   if(!wish){ if(err) err.textContent = "请写一句祈愿吉语"; return; }
   const actBtns = $id("tlPick") ? Array.from($id("tlPick").querySelectorAll("button")) : [];
   const act = (actBtns.find(b => b.classList.contains("on")) || {}).textContent || "敬香三炷";
+  const hall = TM_CUR;
   if(err) err.textContent = "正在诚心送达…";
-  apiPost("/api/temple/danmu", { hall:TM_CUR, name, wish, act }).then(({ data, status }) => {
+  apiPost("/api/temple/danmu", { hall, name, wish, act }).then(({ data, status }) => {
     if(!data || !data.ok){
       if(err) err.textContent = data && data.msg ? data.msg : "暂未能上榜，请稍后再试";
       if(status === 401){ tmLeaveClose(); openAuthModal("login", tmLeaveOpen); }
@@ -8471,15 +8890,16 @@ function tmLeaveSubmit(){
     }
     tmLeaveClose();
     if($id("tlWish")) $id("tlWish").value = "";
-    tmPushDanmu(data.item);
-    tmReceipt("已留名功德榜 · " + data.item.name + " · 今日还可留名 " + data.left + " 次");
+    if(hall === TM_CUR) tmPushDanmu(data.item);
+    tmReceipt("已留名「" + templeHall(hall).n + "」功德榜 · " + data.item.name + " · 今日还可留名 " + data.left + " 次");
     const left = $id("thLeft"); if(left) left.textContent = "今日还可留名 " + data.left + " 次";
+    tmAddBond("wish");
   }).catch(() => { if(err) err.textContent = "网络稍缓，请稍后重试"; });
 }
 
 function tmInitEvents(){
   const fab = $id("templeFab");
-  if(fab) fab.onclick = () => { if(currentPage() !== "p-temple-map") switchPage("p-temple-map"); };
+  if(fab) fab.onclick = () => { tmWelcome(); if(currentPage() !== "p-temple-map") switchPage("p-temple-map"); };
   const back = $id("tpBack"); if(back) back.onclick = () => switchPage("p-home");
   const back2 = $id("thBack"); if(back2) back2.onclick = () => switchPage("p-temple-map");
   const ent = $id("tpEnter"); if(ent) ent.onclick = () => tmOpenHall(TM_CUR);
@@ -8507,7 +8927,7 @@ function tmInitEvents(){
   if(pick) pick.querySelectorAll("button").forEach(b => b.onclick = () => {
     pick.querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b));
   });
-  tmInitWelcome(); tmInitMap();
+  tmInitWelcome(); tmInitMap(); tmInitTaisuiEvents(); tmSyncMusicBtn();
   const syncFab = () => {
     const f = $id("templeFab");
     if(f) f.style.display = (currentPage() === "p-home") ? "flex" : "none";
@@ -8523,20 +8943,25 @@ else tmInitEvents();
 </script>
 
 <!-- 入场弹窗 -->
-<div id="templeWelcome" role="dialog" aria-modal="true" aria-label="烨辰道观恭迎入观">
+<!-- 入场弹窗 -->
+<!-- 入场弹窗 -->
+<!-- 入场弹窗 -->
+<!-- 入场弹窗 -->
+<div id="templeWelcome" role="dialog" aria-modal="true" aria-label="啟明宮恭迎入宫">
   <div class="tm-modal">
     <button type="button" class="tm-x" id="tmClose" aria-label="关闭">×</button>
-    <div class="tm-hero" id="tmHero"><div class="tm-tag">烨 辰 道 观 · 九 殿 胜 境</div></div>
+    <div class="tm-hero" id="tmHero"><div class="tm-tag">啟 明 宮 · 九 殿 勝 境</div></div>
     <div class="tm-body">
-      <div class="tm-seal">烨辰</div>
-      <h3>恭 迎 入 观</h3>
-      <div class="tm-sub">灵官护法 · 诸神护佑 · 免登录亦可礼敬</div>
+      <div class="tm-seal">啟明</div>
+      <h3>恭 迎 入 宮</h3>
+      <div class="tm-sub">灵官护法 · 五路纳财 · 六十太岁护岁 · 免登录亦可礼敬</div>
       <div class="tm-halls">
         <span class="hi">凌霄宝殿</span><span>龙王殿</span><span>救苦殿</span>
         <span>月老殿</span><span class="hi">财神殿</span><span>文昌殿</span>
-        <span>三官殿</span><span>灵官殿</span><span>阎王殿</span>
+        <span>三官殿</span><span class="hi">拜太岁</span><span>灵官殿</span>
+        <span>阎王殿</span>
       </div>
-      <button type="button" class="tm-go" id="tmEnter">步 入 道 观</button>
+      <button type="button" class="tm-go" id="tmEnter">步 入 宮 觀</button>
       <div class="tm-later" id="tmLater">稍后再说 · 点右下角「拜财神」随时进入</div>
       <button type="button" class="tm-voice" id="tmVoice">🔊 语音播报：开</button>
     </div>
@@ -8548,7 +8973,7 @@ else tmInitEvents();
     <button type="button" class="tl-x" id="tlX" aria-label="关闭">×</button>
     <div class="tl-seal">功德</div>
     <h4>留 名 功 德 榜</h4>
-    <div class="tl-sub">注册用户可留名上榜，祈愿将以弹幕形式在殿内缓缓飘动</div>
+    <div class="tl-sub" id="tlSub">注册用户可留名上榜，祈愿将以弹幕形式在本殿缓缓飘动</div>
     <div class="tl-field"><label>称呼（自动脱敏为「姓氏＋*」）</label><input id="tlName" maxlength="12" placeholder="如：林小婷（显示为 林*婷）" /></div>
     <div class="tl-field"><label>祈愿事项（敏感词自动过滤）</label><input id="tlWish" maxlength="40" placeholder="如：财源广进，诸事顺遂" /></div>
     <div class="tl-pick" id="tlPick"><button type="button" class="on">敬香三炷</button><button type="button">诚心叩拜</button><button type="button">诵祝祈福</button></div>
@@ -8558,11 +8983,10 @@ else tmInitEvents();
   </div>
 </div>
 <!-- 右下浮标 -->
-<button type="button" id="templeFab" aria-label="进入烨辰道观">
+<button type="button" id="templeFab" aria-label="进入啟明宮">
   <span class="tm-badge">祈福</span>
   <span class="tm-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M3 16h18l-2 4H5l-2-4z" fill="#6e2c0c"/><path d="M7 16c0-3 2.2-5 5-5s5 2 5 5" fill="#b86b20" stroke="#6e2c0c" stroke-width="1"/><path d="M8.5 11c0-2 1.5-3.5 3.5-3.5s3.5 1.5 3.5 3.5" fill="#e8a63d" stroke="#8f4c12" stroke-width="1"/><circle cx="12" cy="6" r="1.4" fill="#fff0c2"/></svg></span>
-  <span><b>拜财神 · 九殿祈福</b><small>烨辰道观 · 上香祈愿</small></span>
+  <span><b>拜财神 · 九殿祈福</b><small>啟明宮 · 上香祈愿</small></span>
 </button>
-
 </body>
 </html>
