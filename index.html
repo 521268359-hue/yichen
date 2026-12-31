@@ -1807,7 +1807,6 @@ header.ny-on .orn .st{filter:drop-shadow(0 0 9px rgba(238,196,126,.65))}
         <div class="th-meta" id="thMeta"></div>
       </div>
       <div class="th-bond" id="thBond"></div>
-      <div class="th-taisui" id="thTaisui"></div>
       <div class="th-line"></div>
       <div class="th-ops">
         <button type="button" id="thIncenseBtn">上 香</button>
@@ -1820,6 +1819,7 @@ header.ny-on .orn .st{filter:drop-shadow(0 0 9px rgba(238,196,126,.65))}
       </div>
       <div class="th-receipt" id="thReceipt"></div>
       <div class="th-pantheon" id="thPantheon"></div>
+      <div class="th-taisui" id="thTaisui"></div>
       <div class="th-bar"><b>功 德 榜<span id="thBarName"></span></b>
         <div class="th-tools"><span id="thLeft" style="font-size:9px;color:#b5926d"></span>
           <button type="button" class="th-mini" id="thDanmuToggle">收起弹幕</button></div>
@@ -8437,7 +8437,7 @@ const TM_BOND_LEVELS = [[0,"初结香缘"],[10,"诚心敬奉"],[30,"香火渐盛
 const TM_BOND_DAY_MAX = 20;
 
 function templeImgUrl(name){
-  const v = "?v=20270101w";
+  const v = "?v=20270101x";
   return STATIC_HOST ? ("https://521268359-hue.github.io/yichen/img/" + name + ".webp" + v) : ("img/" + name + ".webp" + v);
 }
 function templeHall(k){ return TEMPLE_HALLS.find(x => x.k === k) || TEMPLE_HALLS[3]; }
@@ -8454,17 +8454,13 @@ function templeTodayHall(){
   }
   return { keys, txt, badge };
 }
+/* 入场弹窗：不使用语音播报，改为空灵击钵迎宾音 */
 function tmSpeak(){
-  if(!tmAudioOn || !("speechSynthesis" in window)) return;
-  try{
-    window.speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance("啟明宮，恭迎入宮。九殿勝境，拜太歲，灵官护法，五路财神纳福。点步入宫观，或点右下角拜财神随时进入。");
-    u.lang = "zh-CN"; u.rate = 0.96; u.volume = 0.85;
-    window.speechSynthesis.speak(u);
-  }catch(e){}
+  if(!tmAudioOn) return;
+  if(typeof playTempleBowl === "function") playTempleBowl();
 }
 function tmStopSpeak(){ try{ if("speechSynthesis" in window) window.speechSynthesis.cancel(); }catch(e){} }
-/* 每次进入都弹出入场弹窗（不记忆次数，仅记忆语音开关） */
+/* 每次进入都弹出入场弹窗（不记忆次数，仅记忆音效开关） */
 function tmWelcome(){
   try{ tmAudioOn = localStorage.getItem("yc_temple_voice") !== "0"; }catch(e){}
   const m = $id("templeWelcome");
@@ -8472,7 +8468,7 @@ function tmWelcome(){
   const hero = $id("tmHero");
   if(hero) hero.style.backgroundImage = "url(" + templeImgUrl("temple-map") + ")";
   const vb = $id("tmVoice");
-  if(vb) vb.textContent = tmAudioOn ? "🔊 语音播报：开" : "🔇 语音播报：关";
+  if(vb) vb.textContent = tmAudioOn ? "🔔 迎宾击钵：开" : "🔕 迎宾击钵：关";
   m.style.display = "flex";
   setTimeout(tmSpeak, 260);
 }
@@ -8485,7 +8481,7 @@ function tmInitWelcome(){
   $id("tmVoice").onclick = () => {
     tmAudioOn = !tmAudioOn;
     try{ localStorage.setItem("yc_temple_voice", tmAudioOn ? "1" : "0"); }catch(e){}
-    $id("tmVoice").textContent = tmAudioOn ? "🔊 语音播报：开" : "🔇 语音播报：关";
+    $id("tmVoice").textContent = tmAudioOn ? "🔔 迎宾击钵：开" : "🔕 迎宾击钵：关";
     if(tmAudioOn) tmSpeak(); else tmStopSpeak();
   };
   m.onclick = e => { if(e.target === m) close(); };
@@ -8575,7 +8571,7 @@ function tmToggleMusic(){
   tmAudioOn = !tmAudioOn;
   try{ localStorage.setItem("yc_temple_voice", tmAudioOn ? "1" : "0"); }catch(e){}
   if(tmAudioOn) tmStartMusic(); else tmStopMusic();
-  const v = $id("tmVoice"); if(v) v.textContent = tmAudioOn ? "🔊 语音播报：开" : "🔇 语音播报：关";
+  const v = $id("tmVoice"); if(v) v.textContent = tmAudioOn ? "🔔 迎宾击钵：开" : "🔕 迎宾击钵：关";
 }
 
 /* ---------- 俯视地图：九殿＋拜太岁热点 + 人来人往 + 香火轻烟 ---------- */
@@ -8978,6 +8974,7 @@ else tmInitEvents();
 <!-- 入场弹窗 -->
 <!-- 入场弹窗 -->
 <!-- 入场弹窗 -->
+<!-- 入场弹窗 -->
 <div id="templeWelcome" role="dialog" aria-modal="true" aria-label="啟明宮恭迎入宫">
   <div class="tm-modal">
     <button type="button" class="tm-x" id="tmClose" aria-label="关闭">×</button>
@@ -8994,7 +8991,7 @@ else tmInitEvents();
       </div>
       <button type="button" class="tm-go" id="tmEnter">步 入 宮 觀</button>
       <div class="tm-later" id="tmLater">稍后再说 · 点右下角「拜财神」随时进入</div>
-      <button type="button" class="tm-voice" id="tmVoice">🔊 语音播报：开</button>
+      <button type="button" class="tm-voice" id="tmVoice">🔔 迎宾击钵：开</button>
     </div>
   </div>
 </div>
