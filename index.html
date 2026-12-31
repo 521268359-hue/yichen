@@ -1530,6 +1530,158 @@ header.ny-on .orn .st{filter:drop-shadow(0 0 9px rgba(238,196,126,.65))}
 
   <button type="button" class="hcontact" data-act="contact" data-client-only="1">联 系 师 傅</button>
   
+<!--__SLEEP_SECTION_START__-->
+<style>
+#sleepSection{margin:14px 0 4px;padding:13px 12px 11px;border-radius:16px;
+  background:linear-gradient(160deg,rgba(24,58,94,.97),rgba(8,24,44,.98));
+  border:1px solid rgba(140,196,240,.48);box-shadow:0 10px 28px rgba(4,18,38,.42),inset 0 1px 0 rgba(190,225,255,.16);
+  color:#dcefff;font-family:inherit;user-select:none;-webkit-tap-highlight-color:transparent}
+.sl-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px}
+.sl-head b{font-size:12px;letter-spacing:1.4px;color:#e6f3ff}
+#sdStop{padding:3px 10px;border-radius:9px;cursor:pointer;font-family:inherit;font-size:9px;
+  color:#e4f2ff;background:rgba(130,185,235,.16);border:1px solid rgba(150,205,245,.42)}
+.sl-sub{font-size:8.5px;color:#8fb4d4;margin:0 0 5px;letter-spacing:.3px}
+.sl-tip{font-size:8px;color:#7fa6c8;line-height:1.5;margin:0 0 9px}
+.sl-list{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}
+.sl-item{display:flex;align-items:stretch;gap:0;border-radius:10px;overflow:hidden;
+  background:rgba(10,32,58,.72);border:1px solid rgba(126,182,230,.28);transition:.2s}
+.sl-item.on{background:linear-gradient(135deg,rgba(62,132,196,.55),rgba(26,66,108,.85));
+  border-color:#a8d6ff;box-shadow:0 0 12px rgba(110,180,240,.3)}
+.sl-play{flex:1;min-width:0;display:flex;align-items:center;gap:6px;text-align:left;padding:7px 6px 7px 8px;
+  cursor:pointer;font-family:inherit;background:none;border:0;color:inherit}
+.sl-play .sl-ico{width:22px;height:22px;flex:0 0 22px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-size:10px;color:#dcefff;background:rgba(130,185,235,.18);border:1px solid rgba(150,205,245,.36)}
+.sl-item.on .sl-ico{background:#b9dcff;color:#0d2642}
+.sl-play .sl-txt{min-width:0;flex:1}
+.sl-play b{display:block;font-size:10.5px;color:#e6f3ff;letter-spacing:.4px;white-space:nowrap}
+.sl-play small{display:block;font-size:8px;color:#8fb4d4;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sl-dl{display:flex;align-items:center;justify-content:center;width:28px;flex:0 0 28px;text-decoration:none;
+  font-size:11px;color:#a8d4f7;border-left:1px solid rgba(140,196,240,.24);background:rgba(120,180,235,.08)}
+.sl-dl:active{background:rgba(140,200,250,.28)}
+.sl-foot{margin-top:9px;padding-top:8px;border-top:1px solid rgba(140,196,240,.22);padding-right:96px}
+#sdState{font-size:8.5px;color:#9dc4e6}
+</style>
+<div id="sleepSection">
+  <div class="sl-head"><b>☾ 夜 助 眠</b><button type="button" id="sdStop">停止</button></div>
+  <div class="sl-sub">真实音频 · 锁屏可续听 · 约 30 分钟自动淡出</div>
+  <div class="sl-tip">锁屏续听：点浏览器菜单「添加到主屏幕」后打开，或点 ↓ 下载离线音频用系统播放器；微信内锁屏可能被暂停，推荐下载。</div>
+  <div class="sl-list">
+    <div class="sl-item" data-snd="temple">
+      <button type="button" class="sl-play" data-snd="temple"><span class="sl-ico">♪</span><span class="sl-txt"><b>宫观道乐</b><small>钟磬清音 · 静心缓眠</small></span></button>
+      <a class="sl-dl" data-snd="temple" download="烨辰助眠-宫观道乐.mp3" aria-label="下载宫观道乐">↓</a>
+    </div>
+    <div class="sl-item" data-snd="tarot">
+      <button type="button" class="sl-play" data-snd="tarot"><span class="sl-ico">♪</span><span class="sl-txt"><b>塔罗星空</b><small>星铃和声 · 空灵飘远</small></span></button>
+      <a class="sl-dl" data-snd="tarot" download="烨辰助眠-塔罗星空.mp3" aria-label="下载塔罗星空">↓</a>
+    </div>
+    <div class="sl-item" data-snd="coach">
+      <button type="button" class="sl-play" data-snd="coach"><span class="sl-ico">♪</span><span class="sl-txt"><b>长途汽车</b><small>低沉引擎 · 路面轻颠</small></span></button>
+      <a class="sl-dl" data-snd="coach" download="烨辰助眠-长途汽车.mp3" aria-label="下载长途汽车">↓</a>
+    </div>
+    <div class="sl-item" data-snd="plane">
+      <button type="button" class="sl-play" data-snd="plane"><span class="sl-ico">♪</span><span class="sl-txt"><b>飞机白噪</b><small>客舱风噪 · 匀速轰鸣</small></span></button>
+      <a class="sl-dl" data-snd="plane" download="烨辰助眠-飞机白噪.mp3" aria-label="下载飞机白噪">↓</a>
+    </div>
+  </div>
+  <div class="sl-foot"><span id="sdState">轻触音源开始伴眠</span></div>
+  <audio id="sdAudio" loop preload="none" playsinline webkit-playsinline></audio>
+</div>
+<script>
+(function(){
+  const $ = id => document.getElementById(id);
+  const sec = $("sleepSection"), audio = $("sdAudio");
+  if(!sec || !audio) return;
+  const state = $("sdState");
+  const items = Array.from(sec.querySelectorAll(".sl-item"));
+  const NAME = {temple:"宫观道乐", tarot:"塔罗星空", coach:"长途汽车", plane:"飞机白噪"};
+  const VER = "?v=20270101z";
+  const STATIC_AUDIO = "https://521268359-hue.github.io/yichen/audio/";
+  const AUTO_MS = 30 * 60 * 1000;
+  let cur = "", endAt = 0, autoTimer = null, tickTimer = null;
+  function url(kind){
+    const base = /github\.io$/i.test(location.hostname) ? STATIC_AUDIO : "audio/";
+    return base + kind + ".mp3" + VER;
+  }
+  items.forEach(it=>{
+    const dl = it.querySelector(".sl-dl");
+    if(dl) dl.href = url(it.dataset.snd);
+  });
+  function stopOthers(){
+    [()=>window.__tarotAudio && window.__tarotAudio.stop(),
+     ()=>typeof stopOracleMusic==="function" && stopOracleMusic(),
+     ()=>typeof stopXiangpuMusic==="function" && stopXiangpuMusic(),
+     ()=>typeof tmStopMusic==="function" && tmStopMusic()
+    ].forEach(fn=>{ try{fn();}catch(e){} });
+  }
+  function setMeta(kind){
+    if(!("mediaSession" in navigator)) return;
+    try{
+      navigator.mediaSession.metadata = new MediaMetadata({
+        title: NAME[kind] + " · 烨辰夜助眠",
+        artist: "烨辰启明星系统",
+        album: "锁屏伴眠 · 30分钟自动淡出"
+      });
+      navigator.mediaSession.setActionHandler("play", ()=>{ if(cur) play(cur); });
+      navigator.mediaSession.setActionHandler("pause", ()=>{ audio.pause(); if(state) state.textContent="已暂停 · 锁屏控件可恢复"; });
+      navigator.mediaSession.setActionHandler("stop", ()=>stop(false));
+    }catch(e){}
+  }
+  function paint(){
+    if(!state) return;
+    if(!cur){ state.textContent = "轻触音源开始伴眠"; return; }
+    const min = Math.max(0, Math.ceil((endAt - Date.now()) / 60000));
+    state.textContent = min > 0 ? "播放中 · 约 " + min + " 分后淡出" : "即将淡出 · 祝好眠";
+  }
+  function stop(auto){
+    clearTimeout(autoTimer); autoTimer = null;
+    clearInterval(tickTimer); tickTimer = null;
+    try{ audio.pause(); }catch(e){}
+    audio.removeAttribute("src");
+    cur = "";
+    items.forEach(it=>it.classList.remove("on"));
+    if(state) state.textContent = auto ? "已自动淡出 · 祝好眠" : "已停止";
+  }
+  function play(kind){
+    if(!NAME[kind]) return;
+    stopOthers();
+    const switching = cur !== kind;
+    if(switching){
+      audio.src = url(kind);
+      audio.volume = 1;
+      cur = kind;
+      items.forEach(it=>it.classList.toggle("on", it.dataset.snd === kind));
+      setMeta(kind);
+    }
+    /* 必须在用户手势同步链路中调用 play()，以满足手机后台/锁屏媒体播放资格 */
+    const p = audio.play();
+    if(p && typeof p.catch === "function") p.catch(()=>{
+      if(state) state.textContent = "请再点一次音源开始播放";
+    });
+    if(switching){
+      endAt = Date.now() + AUTO_MS;
+      clearTimeout(autoTimer); clearInterval(tickTimer);
+      autoTimer = setTimeout(()=>stop(true), AUTO_MS);
+      tickTimer = setInterval(()=>{
+        const left = endAt - Date.now();
+        if(left <= 45000){ try{ audio.volume = Math.max(0.02, left / 45000); }catch(e){} }
+        paint();
+      }, 10000);
+    }
+    paint();
+  }
+  audio.addEventListener("play", ()=>{ stopOthers(); if(cur) setMeta(cur); });
+  sec.addEventListener("click", e=>{
+    if(e.target.closest(".sl-dl")) return; /* 下载链接独立处理 */
+    const btn = e.target.closest(".sl-play");
+    if(!btn) return;
+    const k = btn.dataset.snd;
+    if(cur === k && !audio.paused) stop(false); else play(k);
+  });
+  $("sdStop").onclick = ()=>stop(false);
+})();
+</script>
+<!--__SLEEP_SECTION_END__-->
+
   <div class="foot">以上测算结果仅供参考 · 具体以人工研判为准</div>
 </section>
 
@@ -7848,7 +8000,7 @@ function syncXpMusicBtn(){
 document.addEventListener("click", e => {
   const t = e.target && e.target.closest ? e.target.closest("button") : null;
   if(!t || t.disabled) return;
-  if(t.closest("#sleepDock")) return; /* 助眠浮窗不使用通用点击音 */
+  if(t.closest("#sleepSection")) return; /* 助眠浮窗不使用通用点击音 */
   const inXp = !!t.closest("#p-xiangpu");
   const inOracle = !!t.closest("#p-oracle");
   const inHome = !!t.closest("#p-home, nav, header, #limitedFab, #limitedPanel, #templeFab, .homebar");
@@ -9019,6 +9171,9 @@ else tmInitEvents();
 <!-- 入场弹窗 -->
 <!-- 入场弹窗 -->
 <!-- 入场弹窗 -->
+<!-- 入场弹窗 -->
+<!-- 入场弹窗 -->
+<!-- 入场弹窗 -->
 <div id="templeWelcome" role="dialog" aria-modal="true" aria-label="啟明宮恭迎入宫">
   <div class="tm-modal">
     <button type="button" class="tm-x" id="tmClose" aria-label="关闭">×</button>
@@ -9060,173 +9215,5 @@ else tmInitEvents();
   <span class="tm-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M3 16h18l-2 4H5l-2-4z" fill="#6e2c0c"/><path d="M7 16c0-3 2.2-5 5-5s5 2 5 5" fill="#b86b20" stroke="#6e2c0c" stroke-width="1"/><path d="M8.5 11c0-2 1.5-3.5 3.5-3.5s3.5 1.5 3.5 3.5" fill="#e8a63d" stroke="#8f4c12" stroke-width="1"/><circle cx="12" cy="6" r="1.4" fill="#fff0c2"/></svg></span>
   <span><b>拜财神 · 九殿祈福</b><small>啟明宮 · 上香祈愿</small></span>
 </button>
-<!--__SLEEP_DOCK_START__-->
-<style>
-#sleepDock{position:fixed;left:8px;top:44%;z-index:44;font-family:inherit;user-select:none;-webkit-tap-highlight-color:transparent}
-#sdToggle{width:40px;min-height:116px;border-radius:20px;cursor:pointer;display:flex;flex-direction:column;
-  align-items:center;justify-content:center;gap:7px;padding:10px 0;color:#dcefff;font-family:inherit;
-  background:linear-gradient(160deg,#1d446e,#0d2642 65%,#081a2e);border:1px solid rgba(140,196,240,.55);
-  box-shadow:0 8px 26px rgba(4,18,38,.6),0 0 16px rgba(70,140,210,.22),inset 0 1px 0 rgba(200,230,255,.25);
-  animation:sdBreath 4s ease-in-out infinite}
-@keyframes sdBreath{0%,100%{box-shadow:0 8px 26px rgba(4,18,38,.6),0 0 12px rgba(70,140,210,.18)}
-  50%{box-shadow:0 8px 30px rgba(4,18,38,.7),0 0 22px rgba(100,175,240,.34)}}
-#sdToggle .sd-moon{font-size:18px;color:#b9dcff;line-height:1}
-#sdToggle .sd-vt{writing-mode:vertical-rl;letter-spacing:3px;font-size:11px;font-weight:700}
-#sdToggle .sd-note{font-size:10px;opacity:.8}
-#sdPanel{display:none;position:absolute;left:0;top:0;width:208px;border-radius:16px;padding:12px 11px 10px;
-  background:linear-gradient(160deg,rgba(24,58,94,.98),rgba(8,24,44,.98));
-  border:1px solid rgba(140,196,240,.52);box-shadow:0 16px 42px rgba(2,12,28,.78),inset 0 1px 0 rgba(190,225,255,.18)}
-#sleepDock.open #sdToggle{display:none}
-#sleepDock.open #sdPanel{display:block}
-.sd-h{display:flex;align-items:center;justify-content:space-between;gap:6px}
-.sd-h b{font-size:12px;letter-spacing:1.4px;color:#e6f3ff}
-.sd-h button{padding:2px 7px;border-radius:9px;cursor:pointer;font-family:inherit;font-size:9px;
-  color:#b8d9f7;background:rgba(120,180,235,.14);border:1px solid rgba(140,196,240,.35)}
-.sd-sub{font-size:8.5px;color:#90b6d8;margin:4px 0 9px;letter-spacing:.4px}
-.sd-list{display:flex;flex-direction:column;gap:6px}
-.sd-item{text-align:left;padding:7px 9px;border-radius:10px;cursor:pointer;font-family:inherit;
-  background:rgba(10,32,58,.72);border:1px solid rgba(126,182,230,.28);transition:.2s}
-.sd-item b{display:block;font-size:11px;color:#dcefff;letter-spacing:.6px}
-.sd-item small{display:block;font-size:8.5px;color:#8fb4d4;margin-top:2px}
-.sd-item.on{background:linear-gradient(135deg,rgba(62,132,196,.55),rgba(26,66,108,.85));
-  border-color:#a8d6ff;box-shadow:0 0 12px rgba(110,180,240,.32)}
-.sd-item.on b{color:#fff}
-.sd-foot{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:9px;
-  padding-top:8px;border-top:1px solid rgba(140,196,240,.22)}
-#sdState{font-size:8.5px;color:#9dc4e6}
-#sdStop{padding:3px 9px;border-radius:9px;cursor:pointer;font-family:inherit;font-size:9px;
-  color:#e4f2ff;background:rgba(130,185,235,.16);border:1px solid rgba(150,205,245,.42)}
-</style>
-<div id="sleepDock">
-  <button type="button" id="sdToggle" aria-label="打开助眠音乐"><span class="sd-moon">☾</span><span class="sd-vt">助 眠</span><span class="sd-note">♪</span></button>
-  <div id="sdPanel">
-    <div class="sd-h"><b>☾ 夜 助 眠</b><button type="button" id="sdClose">收起</button></div>
-    <div class="sd-sub">轻音伴眠 · 30 分钟后自动淡出</div>
-    <div class="sd-list">
-      <button type="button" class="sd-item" data-snd="temple"><b>宫观道乐</b><small>钟磬清音 · 静心缓眠</small></button>
-      <button type="button" class="sd-item" data-snd="tarot"><b>塔罗星空</b><small>星铃和声 · 空灵飘远</small></button>
-      <button type="button" class="sd-item" data-snd="coach"><b>长途汽车</b><small>低沉引擎 · 路面轻颠</small></button>
-      <button type="button" class="sd-item" data-snd="plane"><b>飞机白噪</b><small>客舱风噪 · 匀速轰鸣</small></button>
-    </div>
-    <div class="sd-foot"><span id="sdState">选择声音开始伴眠</span><button type="button" id="sdStop">停止</button></div>
-  </div>
-</div>
-<script>
-(function(){
-  const $ = id => document.getElementById(id);
-  const dock = $("sleepDock"); if(!dock) return;
-  const state = $("sdState"), items = Array.from(dock.querySelectorAll(".sd-item"));
-  let AC=null, bus=null, sg=null, nodes=[], stepTimer=null, autoTimer=null, tickTimer=null, cur="";
-  const AUTO_MS = 30 * 60 * 1000;
-  function ctx(){
-    if(!AC){
-      const C = window.AudioContext || window.webkitAudioContext; if(!C) return null;
-      AC = new C();
-      bus = AC.createGain(); bus.gain.value = 1;
-      const lp = AC.createBiquadFilter(); lp.type="lowpass"; lp.frequency.value=2400;
-      bus.connect(lp); lp.connect(AC.destination);
-    }
-    AC.resume(); return AC;
-  }
-  function fade(g, to, sec){
-    const now=AC.currentTime;
-    g.gain.cancelScheduledValues(now);
-    g.gain.setValueAtTime(Math.max(0.0001, g.gain.value), now);
-    g.gain.linearRampToValueAtTime(to, now+sec);
-  }
-  function stopOthers(){
-    [()=>window.__tarotAudio && window.__tarotAudio.stop(),
-     ()=>typeof stopOracleMusic==="function" && stopOracleMusic(),
-     ()=>typeof stopXiangpuMusic==="function" && stopXiangpuMusic(),
-     ()=>typeof tmStopMusic==="function" && tmStopMusic()
-    ].forEach(fn=>{ try{fn();}catch(e){} });
-  }
-  function noiseBuf(a, brown){
-    const len=Math.floor(a.sampleRate*3), b=a.createBuffer(1,len,a.sampleRate), d=b.getChannelData(0);
-    let last=0;
-    for(let i=0;i<len;i++){
-      const w=Math.random()*2-1;
-      if(brown){ last=(last+0.02*w)/1.02; d[i]=last*3.4; }
-      else { last=0.975*last+0.025*w; d[i]=last*3.2; }
-    }
-    for(let i=0;i<400;i++){ const k=i/400; d[i]*=k; d[len-1-i]*=k; }
-    return b;
-  }
-  function osc(a, f, type, vol, dur, delay){
-    const o=a.createOscillator(), g=a.createGain(), t=a.currentTime+(delay||0);
-    o.type=type||"sine"; o.frequency.value=f;
-    g.gain.setValueAtTime(0.0001,t);
-    g.gain.linearRampToValueAtTime(vol,t+Math.min(0.4,dur*0.18));
-    g.gain.linearRampToValueAtTime(0.0001,t+dur);
-    o.connect(g); g.connect(sg); o.start(t); o.stop(t+dur+0.06);
-    nodes.push(o); return o;
-  }
-  function loopNoise(a, brown, filterType, freq, q, vol){
-    const src=a.createBufferSource(); src.buffer=noiseBuf(a,brown); src.loop=true;
-    const flt=a.createBiquadFilter(); flt.type=filterType; flt.frequency.value=freq; if(q) flt.Q.value=q;
-    const g=a.createGain(); g.gain.value=vol;
-    src.connect(flt); flt.connect(g); g.connect(sg); src.start();
-    nodes.push(src); return g;
-  }
-  function stop(auto){
-    clearInterval(stepTimer); stepTimer=null;
-    clearTimeout(autoTimer); autoTimer=null;
-    clearInterval(tickTimer); tickTimer=null;
-    const old=nodes, oldGain=sg; nodes=[]; sg=null; cur="";
-    if(AC && oldGain) fade(oldGain, 0.0001, 0.6);
-    setTimeout(()=>{ old.forEach(n=>{ try{n.stop();}catch(e){} try{n.disconnect();}catch(e){} });
-      if(oldGain) try{oldGain.disconnect();}catch(e){} }, 720);
-    items.forEach(b=>b.classList.remove("on"));
-    if(state) state.textContent = auto ? "已自动淡出 · 祝好眠" : "已停止";
-  }
-  function build(kind, a){
-    if(kind==="temple"){
-      const sc=[130.81,146.83,164.81,196.00,220.00,261.63]; let i=0;
-      const step=()=>{ const f=sc[i++ % sc.length];
-        osc(a,f,"sine",0.032,5.6,0); osc(a,f*2,"sine",0.006,4.2,0.05);
-        if(i%3===0) osc(a,523.25,"sine",0.007,3.2,0.25); };
-      step(); stepTimer=setInterval(step,3600);
-    } else if(kind==="tarot"){
-      [130.81,196.00,261.63].forEach((f,i)=>osc(a,f,i===1?"triangle":"sine",0.009-i*0.001,60,0));
-      stepTimer=setInterval(()=>{
-        const f=[659.25,783.99,880,1046.5][Math.floor(Math.random()*4)];
-        osc(a,f,"sine",0.006,3.8,0);
-      },4200);
-    } else if(kind==="coach"){
-      osc(a,72,"sine",0.024,3600,0); osc(a,144,"triangle",0.005,3600,0);
-      const ng=loopNoise(a,false,"bandpass",420,0.7,0.018);
-      const lfo=a.createOscillator(), lg=a.createGain();
-      lfo.frequency.value=0.75; lg.gain.value=0.004;
-      lfo.connect(lg); lg.connect(ng.gain); lfo.start(); nodes.push(lfo);
-    } else if(kind==="plane"){
-      const ng=loopNoise(a,true,"lowpass",720,0,0.03);
-      const lfo=a.createOscillator(), lg=a.createGain();
-      lfo.frequency.value=0.11; lg.gain.value=0.008;
-      lfo.connect(lg); lg.connect(ng.gain); lfo.start(); nodes.push(lfo);
-      osc(a,62,"sine",0.012,3600,0); osc(a,124,"sine",0.005,3600,0);
-    }
-  }
-  function play(kind){
-    const a=ctx(); if(!a) return;
-    stop(false); stopOthers();
-    sg=a.createGain(); sg.gain.value=0.0001; sg.connect(bus);
-    fade(sg, 1, 0.9);
-    build(kind, a);
-    cur=kind;
-    items.forEach(b=>b.classList.toggle("on", b.dataset.snd===kind));
-    const end=Date.now()+AUTO_MS;
-    const paint=()=>{ if(state) state.textContent="播放中 · 约 "+Math.max(1,Math.ceil((end-Date.now())/60000))+" 分后自动停"; };
-    paint(); tickTimer=setInterval(paint,30000);
-    autoTimer=setTimeout(()=>stop(true), AUTO_MS);
-  }
-  dock.addEventListener("click", e=>{
-    if(e.target.closest("#sdToggle") || e.target.closest("#sdClose")){ dock.classList.toggle("open"); return; }
-    const it=e.target.closest(".sd-item");
-    if(it){ const k=it.dataset.snd; if(cur===k) stop(false); else play(k); return; }
-    if(e.target.closest("#sdStop")) stop(false);
-  });
-})();
-</script>
-<!--__SLEEP_DOCK_END__-->
 </body>
 </html>
