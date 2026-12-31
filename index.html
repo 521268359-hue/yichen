@@ -1093,6 +1093,221 @@ header.ny-on .orn .st{filter:drop-shadow(0 0 9px rgba(238,196,126,.65))}
 .tcard .tpos-tag{white-space:nowrap;max-width:92%;overflow:hidden;text-overflow:ellipsis}
 .trow b{flex:none;min-width:46px;max-width:66px;color:#e9d5a8}
 
+/*__TEMPLE_CSS_START__*/
+/* 烨辰道观 · 九殿胜境 */
+#homeLimBtn,#limitedFab,#limitedPanel{display:none !important}
+
+#templeFab{position:fixed;right:12px;bottom:calc(76px + env(safe-area-inset-bottom));z-index:42;cursor:pointer;
+  display:none;align-items:center;gap:9px;padding:10px 14px 10px 11px;border-radius:30px;
+  background:linear-gradient(120deg,#a82b20,#7a1812 65%,#5d110d);
+  border:1.5px solid rgba(245,205,135,.78);color:#ffebc4;font-family:inherit;
+  box-shadow:0 8px 26px rgba(120,20,12,.6),0 0 0 3px rgba(220,160,80,.16),inset 0 1px 0 rgba(255,225,175,.45);
+  animation:tmFabGlow 3.2s ease-in-out infinite}
+@keyframes tmFabGlow{0%,100%{box-shadow:0 8px 26px rgba(120,20,12,.6),0 0 0 3px rgba(220,160,80,.14)}
+  50%{box-shadow:0 8px 30px rgba(160,35,20,.75),0 0 0 5px rgba(245,195,110,.22)}}
+#templeFab .tm-ico{width:30px;height:30px;flex:none;border-radius:50%;
+  background:radial-gradient(circle,#ffe4a5,#d19a45);display:flex;align-items:center;justify-content:center;
+  box-shadow:0 0 12px rgba(240,190,100,.55)}
+#templeFab b{display:block;font-size:13.5px;letter-spacing:.6px;font-weight:700}
+#templeFab small{display:block;font-size:9.5px;opacity:.95;margin-top:1px;letter-spacing:.4px}
+#templeFab .tm-badge{position:absolute;top:-9px;right:12px;background:#f2cf86;color:#3a170a;
+  border-radius:11px;padding:1px 7px;font-size:9px;font-weight:700;letter-spacing:1px;box-shadow:0 2px 8px rgba(0,0,0,.3)}
+
+/* 入场弹窗 */
+#templeWelcome{position:fixed;inset:0;z-index:120;display:none;align-items:center;justify-content:center;
+  background:rgba(9,4,4,.82);padding:18px;backdrop-filter:blur(3px)}
+#templeWelcome .tm-modal{width:100%;max-width:354px;border-radius:18px;overflow:hidden;
+  border:1px solid rgba(238,198,128,.58);background:linear-gradient(180deg,#2b1210,#1a0c0b);
+  box-shadow:0 18px 55px rgba(0,0,0,.75),0 0 0 4px rgba(180,120,60,.12);position:relative}
+#templeWelcome .tm-hero{height:172px;position:relative;background:#2b1210 center 26%/cover no-repeat}
+#templeWelcome .tm-hero:after{content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(30,10,8,.12),rgba(30,10,8,.24) 55%,#2b1210)}
+#templeWelcome .tm-hero .tm-tag{position:absolute;top:11px;left:50%;transform:translateX(-50%);z-index:2;
+  font-size:10px;letter-spacing:3.5px;color:#ffe5b2;background:rgba(30,10,8,.62);
+  border:1px solid rgba(240,205,140,.5);border-radius:12px;padding:3px 13px;white-space:nowrap}
+#templeWelcome .tm-body{padding:8px 18px 18px;text-align:center;position:relative;z-index:2}
+#templeWelcome .tm-seal{width:42px;height:42px;margin:0 auto 8px;border:1.5px solid #c84535;border-radius:8px;
+  display:flex;align-items:center;justify-content:center;color:#e86652;font-size:15px;letter-spacing:1px;
+  background:rgba(160,38,28,.18);box-shadow:0 0 18px rgba(200,60,40,.25)}
+#templeWelcome h3{font-size:22px;letter-spacing:5px;color:#f8dfad;text-shadow:0 2px 12px rgba(220,140,60,.45)}
+#templeWelcome .tm-sub{font-size:10.5px;color:#d9b98a;letter-spacing:1.5px;margin-top:4px}
+#templeWelcome .tm-halls{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:13px 0 14px}
+#templeWelcome .tm-halls span{font-size:10.5px;color:#f0d6a8;padding:6px 0;border-radius:8px;letter-spacing:.4px;
+  background:linear-gradient(180deg,rgba(150,44,32,.42),rgba(90,22,18,.42));border:1px solid rgba(230,180,110,.28)}
+#templeWelcome .tm-halls span.hi{background:linear-gradient(180deg,rgba(205,148,62,.8),rgba(148,92,30,.74));
+  border-color:rgba(255,224,160,.8);font-weight:700;color:#2b1208}
+#templeWelcome .tm-go{width:100%;height:42px;border-radius:22px;font-size:14.5px;cursor:pointer;
+  background:linear-gradient(135deg,#d9a95c,#b37a35 60%,#8d5a22);color:#271409;font-weight:700;letter-spacing:3px;
+  border:1px solid rgba(255,229,175,.65);box-shadow:0 6px 20px rgba(190,125,50,.35);font-family:inherit}
+#templeWelcome .tm-later{margin-top:9px;font-size:10.5px;color:#c7a781;letter-spacing:.5px;cursor:pointer}
+#templeWelcome .tm-voice{margin-top:10px;width:100%;border:1px solid rgba(233,213,168,.38);
+  background:rgba(233,213,168,.07);color:#e7d3a8;border-radius:9px;padding:6px 0;font-family:inherit;
+  font-size:10.5px;letter-spacing:.5px;cursor:pointer}
+#templeWelcome .tm-x{position:absolute;top:9px;right:11px;z-index:4;width:28px;height:28px;border-radius:50%;
+  border:1px solid rgba(245,205,135,.45);background:rgba(24,10,8,.65);color:#f3d4a0;font-size:17px;cursor:pointer;line-height:1}
+
+/* 道观俯视地图 */
+#p-temple-map{padding:0 !important;background:#150b09;min-height:100vh}
+.tp-wrap{position:relative;max-width:460px;margin:0 auto;padding-bottom:calc(126px + env(safe-area-inset-bottom))}
+.tp-head{position:absolute;top:0;left:0;right:0;z-index:12;padding:calc(38px + env(safe-area-inset-top)) 14px 10px;
+  display:flex;align-items:center;justify-content:space-between;
+  background:linear-gradient(180deg,rgba(16,7,6,.94),rgba(16,7,6,.6) 68%,transparent)}
+.tp-head .tp-title{text-align:center;flex:1}
+.tp-head .tp-title b{display:block;font-size:15px;letter-spacing:3px;color:#fbe3b4}
+.tp-head .tp-title small{display:block;font-size:9px;color:#d9b483;letter-spacing:1.5px;margin-top:2px}
+.tp-back{width:30px;height:30px;flex:none;border-radius:50%;border:1px solid rgba(235,195,125,.45);
+  background:rgba(30,14,11,.75);color:#f5dbab;font-size:18px;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.tp-music{font-size:9.5px;padding:5px 8px;border-radius:12px;border:1px solid rgba(235,190,120,.45);
+  background:rgba(30,12,10,.75);color:#f3d4a0;cursor:pointer;font-family:inherit;white-space:nowrap}
+.tp-stage{position:relative;width:100%;overflow:hidden}
+.tp-stage>img{display:block;width:100%;height:auto;min-height:520px;object-fit:cover}
+.tp-smoke{position:absolute;inset:0;pointer-events:none;z-index:2;overflow:hidden}
+.tp-smoke i{position:absolute;width:14px;height:44px;border-radius:50%;
+  background:radial-gradient(ellipse at center,rgba(240,235,225,.34),rgba(240,235,225,0) 70%);
+  filter:blur(3px);animation:tpSmoke 8s ease-in-out infinite}
+@keyframes tpSmoke{0%{transform:translate(0,14px) scale(.7);opacity:0}30%{opacity:.65}100%{transform:translate(12px,-52px) scale(1.8);opacity:0}}
+/* 人来了人往：香客沿石阶缓行，零社交、不显示昵称 */
+.tp-pilgrims{position:absolute;inset:0;pointer-events:none;z-index:3;overflow:hidden}
+.tp-p{position:absolute;width:12px;height:18px;opacity:.86;filter:drop-shadow(0 0 2px rgba(255,235,190,.45)) drop-shadow(0 1px 2px rgba(0,0,0,.8));
+  animation:tpWalk 22s linear infinite}
+.tp-p svg{display:block;width:100%;height:100%}
+.tp-p.rev{animation-direction:reverse}
+.tp-p.slow{animation-duration:30s}
+.tp-p.fast{animation-duration:16s}
+@keyframes tpWalk{
+  0%{transform:translate(0,0) scale(.92)}
+  25%{transform:translate(8px,-26px) scale(.96)}
+  50%{transform:translate(-4px,-54px) scale(1)}
+  75%{transform:translate(6px,-26px) scale(.96)}
+  100%{transform:translate(0,0) scale(.92)}
+}
+.tp-hot{position:absolute;z-index:6;display:flex;align-items:center;gap:4px;transform:translate(-50%,-50%);
+  cursor:pointer;background:none;border:0;padding:0;font-family:inherit}
+.tp-hot .tp-dot{width:11px;height:11px;flex:none;border-radius:50%;
+  background:radial-gradient(circle,#fff2cc,#e5ad4d);border:2px solid #fff6dc;
+  box-shadow:0 0 0 4px rgba(240,185,90,.22),0 0 14px rgba(255,200,100,.9)}
+.tp-hot .tp-pl{white-space:nowrap;font-size:10px;letter-spacing:.5px;color:#ffe8bd;padding:3px 7px;border-radius:7px;
+  background:linear-gradient(180deg,rgba(132,31,23,.94),rgba(84,16,13,.94));
+  border:1px solid rgba(242,200,125,.75);box-shadow:0 3px 12px rgba(0,0,0,.55)}
+.tp-hot.left{flex-direction:row-reverse}
+.tp-hot.on .tp-dot{width:14px;height:14px;box-shadow:0 0 0 6px rgba(245,190,90,.34),0 0 22px rgba(255,215,120,1)}
+.tp-hot.on .tp-pl{font-weight:700;font-size:10.5px;color:#2b1208;
+  background:linear-gradient(135deg,#ffe3a4,#d7a04c);border-color:#fff2cf;box-shadow:0 3px 16px rgba(255,190,80,.7)}
+.tp-hot.yin .tp-dot{background:radial-gradient(circle,#cfd6de,#697887);border-color:#d8e0e8;
+  box-shadow:0 0 0 4px rgba(120,140,160,.25),0 0 12px rgba(150,175,200,.7)}
+.tp-hot.yin .tp-pl{background:linear-gradient(180deg,rgba(38,42,54,.94),rgba(22,24,32,.94));
+  border-color:rgba(180,195,215,.55);color:#dce5f0}
+.tp-hot .tp-today{position:absolute;top:-12px;right:-6px;font-size:8px;padding:1px 5px;border-radius:7px;
+  background:linear-gradient(135deg,#ffe6a8,#d99a38);color:#341506;font-weight:700;letter-spacing:.5px;
+  box-shadow:0 0 10px rgba(255,200,90,.8)}
+.tp-tipbar{text-align:center;font-size:9.5px;letter-spacing:.7px;color:#ffdfa4;
+  background:linear-gradient(90deg,rgba(32,12,10,.62),rgba(120,42,24,.72),rgba(32,12,10,.62));
+  border:1px solid rgba(240,195,120,.42);border-radius:10px;padding:4px 8px;margin-bottom:7px}
+.tp-foot{position:fixed;left:0;right:0;bottom:calc(58px + env(safe-area-inset-bottom));z-index:20;
+  max-width:460px;margin:0 auto;padding:10px 12px 12px;
+  background:linear-gradient(0deg,rgba(16,7,6,.98),rgba(16,7,6,.86) 75%,transparent)}
+.tp-list{display:flex;gap:4px;overflow-x:auto;padding-bottom:8px;scrollbar-width:none}
+.tp-list::-webkit-scrollbar{display:none}
+.tp-list button{flex:none;font-size:9.5px;color:#e8cba0;padding:5px 7px;border-radius:13px;white-space:nowrap;
+  cursor:pointer;font-family:inherit;background:rgba(120,34,25,.45);border:1px solid rgba(230,185,115,.3)}
+.tp-list button.on{color:#2b1208;font-weight:700;background:linear-gradient(135deg,#f6d894,#d39b48);border-color:#fff0c8}
+.tp-enter{width:100%;height:38px;border-radius:20px;cursor:pointer;font-family:inherit;font-size:13px;
+  font-weight:700;letter-spacing:3px;color:#271409;border:1px solid rgba(255,229,175,.65);
+  background:linear-gradient(135deg,#d9a95c,#b37a35 60%,#8d5a22);box-shadow:0 5px 18px rgba(190,125,50,.35)}
+.tp-hint{text-align:center;font-size:9px;color:#c6a57c;margin-top:5px;letter-spacing:.4px}
+
+/* 殿内 */
+#p-temple-hall{padding:0 !important;background:#180b0a;min-height:100vh}
+.th-wrap{position:relative;max-width:460px;margin:0 auto;padding-bottom:calc(26px + env(safe-area-inset-bottom))}
+.th-hero{position:relative;height:352px;background:#2b1210 center top/cover no-repeat}
+.th-hero:after{content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(18,7,6,.85) 0%,transparent 22%,transparent 60%,rgba(24,10,8,.95))}
+.th-head{position:absolute;top:0;left:0;right:0;z-index:5;padding:calc(34px + env(safe-area-inset-top)) 14px 0;
+  display:flex;align-items:center;justify-content:space-between;
+  background:linear-gradient(180deg,rgba(18,8,7,.92),transparent)}
+.th-head b{display:block;font-size:15px;letter-spacing:3px;color:#ffe5b6;text-align:center}
+.th-head small{display:block;font-size:9px;color:#d6b084;letter-spacing:1.5px;margin-top:2px;text-align:center}
+.th-body{padding:0 16px;position:relative;z-index:4;margin-top:-20px}
+.th-god{text-align:center}
+.th-god b{font-size:16.5px;letter-spacing:2.5px;color:#fae0ad}
+.th-god p{font-size:10.5px;color:#cfa97b;letter-spacing:.6px;margin-top:4px;line-height:1.6}
+.th-meta{display:flex;justify-content:center;gap:8px;margin-top:8px;flex-wrap:wrap}
+.th-meta span{font-size:9.5px;color:#e6c799;padding:3px 9px;border-radius:10px;
+  background:rgba(120,34,25,.4);border:1px solid rgba(230,185,115,.32)}
+.th-line{height:1px;margin:13px 0;background:linear-gradient(90deg,transparent,rgba(240,205,140,.5),transparent)}
+.th-ops{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.th-ops button{height:42px;border-radius:12px;cursor:pointer;font-family:inherit;font-size:12.5px;letter-spacing:1.5px;
+  color:#ffe1ad;background:linear-gradient(180deg,rgba(150,42,30,.6),rgba(92,20,15,.6));
+  border:1px solid rgba(236,190,120,.42)}
+.th-ops button:first-child{background:linear-gradient(135deg,#d9a75b,#a9702c);color:#2a1208;font-weight:700;border-color:#ffe8b5}
+.th-incense{display:none;height:74px;margin:10px 0 2px;border-radius:12px;position:relative;overflow:hidden;
+  background:linear-gradient(180deg,rgba(16,8,7,.75),rgba(48,18,13,.55));border:1px solid rgba(235,185,110,.28)}
+.th-incense.on{display:block}
+.th-incense .th-sticks{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);display:flex;gap:16px;align-items:flex-end}
+.th-incense .th-stick{width:3px;height:44px;border-radius:2px;background:linear-gradient(180deg,#d49a58 0%,#8c4a22 100%);
+  transform-origin:bottom;animation:thBurn 2.4s ease-out forwards}
+@keyframes thBurn{0%{clip-path:inset(0 0 0 0)}100%{clip-path:inset(46% 0 0 0)}}
+.th-incense .th-smoke{position:absolute;left:50%;bottom:64px;width:2px;height:26px;background:rgba(240,230,215,.5);
+  filter:blur(2px);animation:tpSmoke 2.6s ease-out infinite}
+.th-receipt{text-align:center;font-size:11px;color:#ffe0a8;letter-spacing:1px;min-height:20px;margin-top:8px;
+  opacity:0;transition:opacity .3s}
+.th-receipt.on{opacity:1}
+.th-bar{display:flex;align-items:center;justify-content:space-between;margin:12px 0 7px}
+.th-bar b{font-size:11.5px;color:#f2d29c;letter-spacing:2px}
+.th-bar .th-tools{display:flex;gap:8px;align-items:center}
+.th-mini{font-size:9px;color:#d1ad80;background:rgba(120,34,25,.4);border:1px solid rgba(230,185,115,.3);
+  border-radius:10px;padding:3px 8px;cursor:pointer;font-family:inherit}
+.th-danmu{height:92px;position:relative;overflow:hidden;border-radius:12px;
+  background:linear-gradient(180deg,rgba(12,6,5,.82),rgba(45,16,12,.55));
+  border:1px solid rgba(245,200,120,.68);box-shadow:0 0 16px rgba(220,150,60,.14)}
+.th-danmu.off{height:34px;display:flex;align-items:center;justify-content:center;color:#8f7255;font-size:10px}
+.th-danmu:after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(90deg,rgba(22,9,8,.92),transparent 10%,transparent 90%,rgba(22,9,8,.92))}
+.th-track{position:relative;height:46px;overflow:hidden}
+.th-dm{position:absolute;left:100%;white-space:nowrap;font-size:10px;letter-spacing:.3px;padding:4px 10px;border-radius:14px;
+  color:#ffe6bd;background:linear-gradient(90deg,rgba(150,42,30,.82),rgba(105,24,18,.82));
+  border:1px solid rgba(240,196,126,.5);animation:thFloat 11s linear forwards}
+.th-dm.vip{background:linear-gradient(90deg,rgba(196,138,48,.82),rgba(126,78,22,.82));border-color:rgba(255,224,160,.8)}
+.th-dm i{font-style:normal;color:#ffd07a;font-weight:700}
+@keyframes thFloat{0%{transform:translateX(0)}100%{transform:translateX(calc(-100vw - 320px))}}
+.th-leave{width:100%;height:42px;border-radius:21px;margin-top:13px;cursor:pointer;font-family:inherit;
+  font-size:13px;font-weight:700;letter-spacing:2px;color:#271409;border:1px solid rgba(255,229,175,.65);
+  background:linear-gradient(135deg,#d9a95c,#b37a35 60%,#8d5a22);box-shadow:0 5px 18px rgba(190,125,50,.3)}
+.th-note{text-align:center;font-size:9px;color:#a98a68;margin-top:8px;line-height:1.6}
+.th-halls{display:flex;justify-content:center;gap:4px;margin-top:11px;flex-wrap:wrap}
+.th-halls button{font-size:8.5px;color:#d7b489;padding:3px 6px;border-radius:9px;cursor:pointer;font-family:inherit;
+  background:rgba(120,34,25,.35);border:1px solid rgba(230,185,115,.24)}
+.th-halls button.on{color:#2b1208;font-weight:700;background:#eac782;border-color:#fff0c8}
+
+/* 留名弹窗 */
+#templeLeave{position:fixed;inset:0;z-index:130;display:none;align-items:center;justify-content:center;
+  background:rgba(10,5,4,.72);padding:18px}
+#templeLeave .tl-box{width:100%;max-width:346px;border-radius:18px;padding:18px 18px 16px;text-align:center;
+  background:linear-gradient(180deg,#2e1310,#1b0c0a);border:1px solid rgba(240,200,130,.6);
+  box-shadow:0 20px 60px rgba(0,0,0,.8);position:relative}
+#templeLeave .tl-x{position:absolute;top:9px;right:11px;width:26px;height:26px;border-radius:50%;
+  border:1px solid rgba(245,205,135,.4);background:rgba(24,10,8,.6);color:#f3d4a0;font-size:16px;cursor:pointer}
+#templeLeave .tl-seal{width:40px;height:40px;margin:0 auto 8px;border:1.5px solid #c84535;border-radius:8px;
+  display:flex;align-items:center;justify-content:center;color:#e86652;font-size:14px;letter-spacing:1px;
+  background:rgba(160,38,28,.18)}
+#templeLeave h4{font-size:18px;letter-spacing:4px;color:#fbe2b0}
+#templeLeave .tl-sub{font-size:10px;color:#d3b083;line-height:1.7;margin:7px 0 12px}
+#templeLeave .tl-field{text-align:left;margin-bottom:9px}
+#templeLeave .tl-field label{display:block;font-size:10px;color:#d9b98a;letter-spacing:.8px;margin-bottom:4px}
+#templeLeave input{width:100%;height:35px;border-radius:9px;padding:0 10px;font-size:11.5px;color:#f4dfb8;
+  background:rgba(12,6,5,.72);border:1px solid rgba(230,185,115,.36);font-family:inherit;outline:none}
+#templeLeave input:focus{border-color:#e9c27a}
+#templeLeave .tl-pick{display:flex;gap:6px;margin:10px 0 12px}
+#templeLeave .tl-pick button{flex:1;font-size:10px;padding:6px 0;border-radius:9px;cursor:pointer;font-family:inherit;
+  color:#e6c79a;background:rgba(120,34,25,.4);border:1px solid rgba(230,185,115,.3)}
+#templeLeave .tl-pick button.on{color:#2b1208;font-weight:700;background:linear-gradient(135deg,#f3d28e,#c99343);border-color:#fff0c8}
+#templeLeave .tl-err{font-size:10.5px;color:#ff9a84;min-height:16px;margin-bottom:5px}
+#templeLeave .tl-submit{width:100%;height:40px;border-radius:20px;cursor:pointer;font-family:inherit;
+  font-size:13px;font-weight:700;letter-spacing:3px;color:#271409;border:1px solid rgba(255,229,175,.65);
+  background:linear-gradient(135deg,#d9a95c,#b37a35 60%,#8d5a22)}
+#templeLeave .tl-tip{font-size:9px;color:#a88966;margin-top:9px;line-height:1.6}
+/*__TEMPLE_CSS_END__*/
+
 /*__ORACLE_CSS_END__*/
 </style>
 </head>
@@ -1426,6 +1641,70 @@ header.ny-on .orn .st{filter:drop-shadow(0 0 9px rgba(238,196,126,.65))}
     <div class="xplist" id="xpList"></div>
   </div>
   <div class="foot">香谱属民俗文化，香燃快慢受材质与风力影响；上香贵在诚心慈悲，仅供参考，不必执着吉凶。</div>
+</section>
+
+<!--__TEMPLE_PAGES__-->
+<!-- 烨辰道观 · 俯视地图 -->
+<section class="page" id="p-temple-map">
+  <div class="tp-wrap">
+    <div class="tp-head">
+      <button type="button" class="tp-back" id="tpBack" aria-label="返回主页">‹</button>
+      <div class="tp-title"><b>烨 辰 道 观</b><small>九 殿 胜 境 · 点 殿 前 往</small></div>
+      <button type="button" class="tp-music" id="tpMusicBtn">♪ 道乐 开</button>
+    </div>
+    <div class="tp-stage" id="tpStage">
+      <img id="tpMapImg" alt="烨辰道观九殿俯视全景" />
+      <div class="tp-smoke" id="tpSmoke"></div>
+      <div class="tp-pilgrims" id="tpPilgrims"></div>
+      <div id="tpHots"></div>
+    </div>
+  </div>
+  <div class="tp-foot">
+    <div class="tp-tipbar" id="tpTipBar">点殿宇牌匾或下方名称，直达殿内</div>
+    <div class="tp-list" id="tpList"></div>
+    <button type="button" class="tp-enter" id="tpEnter">进 入 财 神 殿</button>
+    <div class="tp-hint">每日上香不限次 · 功德榜留名每人每日 7 次 · 清静礼佛，不设排行与任务</div>
+  </div>
+</section>
+
+<!-- 烨辰道观 · 殿内 -->
+<section class="page" id="p-temple-hall">
+  <div class="th-wrap">
+    <div class="th-hero" id="thHero">
+      <div class="th-head">
+        <button type="button" class="tp-back" id="thBack" aria-label="返回道观地图">‹</button>
+        <div><b id="thTitle">玄 坛 宝 殿</b><small id="thSub">烨辰道观 · 财神殿</small></div>
+        <button type="button" class="tp-music" id="thMusicBtn">♪ 道乐 开</button>
+      </div>
+    </div>
+    <div class="th-body">
+      <div class="th-god"><b id="thGod"></b><p id="thDuty"></p>
+        <div class="th-meta" id="thMeta"></div>
+      </div>
+      <div class="th-line"></div>
+      <div class="th-ops">
+        <button type="button" id="thIncenseBtn">上 香</button>
+        <button type="button" id="thBowBtn">叩 拜</button>
+        <button type="button" id="thPrayBtn">祈 福</button>
+      </div>
+      <div class="th-incense" id="thIncenseBox">
+        <div class="th-sticks"><i class="th-stick"></i><i class="th-stick" style="height:48px"></i><i class="th-stick"></i></div>
+        <div class="th-smoke"></div>
+      </div>
+      <div class="th-receipt" id="thReceipt"></div>
+      <div class="th-bar"><b>功 德 榜</b>
+        <div class="th-tools"><span id="thLeft" style="font-size:9px;color:#b5926d"></span>
+          <button type="button" class="th-mini" id="thDanmuToggle">收起弹幕</button></div>
+      </div>
+      <div class="th-danmu" id="thDanmu">
+        <div class="th-track" id="thTrack0"></div>
+        <div class="th-track" id="thTrack1"></div>
+      </div>
+      <button type="button" class="th-leave" id="thLeaveBtn">留 名 功 德 榜（注 册 用 户）</button>
+      <div class="th-note">免注册亦可上香 · 每人每日留名 7 次 · 脱敏称呼 · 敏感词过滤 · 不入个人历史记录</div>
+      <div class="th-halls" id="thHalls"></div>
+    </div>
+  </div>
 </section>
 
 <!--__ORACLE_HTML_END__-->
@@ -5114,7 +5393,15 @@ function switchPage(id){
     track("view", { page: id });
     if(id === "p-time") openTimeRuleNotice();
     const ta = window.__tarotAudio;
-    if(id === "p-oracle"){
+    if(typeof tmStopMusic === "function") tmStopMusic();
+    if(id === "p-temple-map" || id === "p-temple-hall"){
+      if(typeof stopOracleMusic === "function" && orcBgmOn) stopOracleMusic();
+      if(typeof stopXiangpuMusic === "function") stopXiangpuMusic();
+      if(ta && ta.isOn()){ ta.stop(); ta.sync(); }
+      if(typeof tmStartMusic === "function") tmStartMusic();
+      if(id === "p-temple-map" && typeof tmInitMap === "function") tmInitMap();
+      if(id === "p-temple-hall" && typeof tmDanmuStart === "function") tmDanmuStart();
+    } else if(id === "p-oracle"){
       if(typeof stopXiangpuMusic === "function") stopXiangpuMusic();
       if(ta && ta.isOn()){ ta.stop(); ta.sync(); }
       if(typeof playOracleChime === "function") playOracleChime();
@@ -5134,10 +5421,15 @@ function switchPage(id){
     }
   }
   if(id !== "p-home"){
-    const fab0 = $id("limitedFab"), lp0 = $id("limitedPanel");
+    const fab0 = $id("limitedFab"), lp0 = $id("limitedPanel"), tfab0 = $id("templeFab");
     if(fab0) fab0.style.display = "none";
     if(lp0) lp0.style.display = "none";
-  } else if(typeof syncAuthUI === "function") syncAuthUI();
+    if(tfab0) tfab0.style.display = "none";
+  } else {
+    if(typeof syncAuthUI === "function") syncAuthUI();
+    const tfab1 = $id("templeFab");
+    if(tfab1) tfab1.style.display = "flex";
+  }
   if(id === "p-my"){ loadMyRecords(); if(typeof loadMyBazi === "function") loadMyBazi(); }
 }
 
@@ -7303,6 +7595,10 @@ function playUiTap(kind, lv){
   } else if(kind === "xp"){
     playUiTone(AC, 392.00, 0.30, 0.034, "sine", 0);
     playUiTone(AC, 587.33, 0.20, 0.012, "triangle", 0.01);
+  } else if(kind === "temple"){
+    playUiTone(AC, 392.00, 0.45, 0.036, "sine", 0);
+    playUiTone(AC, 587.33, 0.32, 0.020, "triangle", 0.012);
+    playUiTone(AC, 783.99, 0.24, 0.010, "sine", 0.024);
   } else {
     playUiTone(AC, 659.25, 0.24, 0.038, "sine", 0);
     playUiTone(AC, 987.77, 0.16, 0.014, "triangle", 0.008);
@@ -7355,11 +7651,14 @@ document.addEventListener("click", e => {
   if(!t || t.disabled) return;
   const inXp = !!t.closest("#p-xiangpu");
   const inOracle = !!t.closest("#p-oracle");
-  const inHome = !!t.closest("#p-home, nav, header, #limitedFab, #limitedPanel, .homebar");
+  const inHome = !!t.closest("#p-home, nav, header, #limitedFab, #limitedPanel, #templeFab, .homebar");
+  const inTemple = !!t.closest("#p-temple-map, #p-temple-hall, #templeFab");
   if(inXp){
     const seg = t.closest("[data-xp]");
     if(seg) playUiTap("incense", +t.dataset.v);
     else playUiTap("xp");
+  } else if(inTemple){
+    playUiTap("temple");
   } else if(inOracle){
     playUiTap("oracle");
   } else if(inHome){
@@ -7815,7 +8114,455 @@ function initOracleModules(){
 }
 
 initOracleModules();
+/*__TEMPLE_JS_START__*/
+/* 烨辰道观 · 九殿胜境（零社交·零任务·不限上香·功德榜弹幕） */
+const TEMPLE_HALLS = [
+  {k:"lingxiao", n:"凌霄宝殿", hall:"凌霄宝殿 · 玉清", s:"玉皇大帝 · 昊天金阙至尊",
+   d:"总摄三界 · 赐福赦罪 · 护佑万灵", b:"正月初九 · 玉皇圣诞", yi:"敬天祈福 · 阖家安泰",
+   img:"hall-lingxiao", x:50, y:13, tone:"bell", c:"#f2cf88"},
+  {k:"longwang", n:"龙王殿", hall:"龙王殿 · 沧海水府", s:"东海龙王 · 广济龙王",
+   d:"司掌风雨 · 风调雨顺 · 水路财源", b:"二月初二 · 龙抬头", yi:"祈风调雨顺 · 出行平安",
+   img:"hall-longwang", x:22, y:29, tone:"water", c:"#8fc4d8", left:true},
+  {k:"jiuku", n:"救苦殿", hall:"救苦殿 · 慈航普度", s:"太乙救苦天尊",
+   d:"寻声救苦 · 消灾解厄 · 护佑安康", b:"十一月十一 · 救苦圣诞", yi:"祈消灾解厄 · 身心安宁",
+   img:"hall-jiuku", x:78, y:29, tone:"bowl", c:"#e9d7b4"},
+  {k:"caishen", n:"财神殿", hall:"玄坛宝殿 · 财神殿", s:"正财神 · 玄坛真君赵公明",
+   d:"招财进宝 · 护佑商贾 · 镇宅纳福", b:"三月十五 · 财神圣诞", yi:"开市求财 · 事业兴旺",
+   img:"hall-caishen", x:50, y:40, tone:"zhong", c:"#e8b860"},
+  {k:"yuelao", n:"月老殿", hall:"月老殿 · 姻缘祠", s:"月下老人 · 姻缘之司",
+   d:"牵红线 · 和姻缘 · 祈家宅和美", b:"八月十五 · 月老圣诞", yi:"祈姻缘和合 · 良缘永固",
+   img:"hall-yuelao", x:15, y:50, tone:"silk", c:"#e9a7a0", left:true},
+  {k:"wenchang", n:"文昌殿", hall:"文昌殿 · 桂籍宫", s:"文昌帝君 · 梓潼帝君",
+   d:"主学业功名 · 启智开慧 · 护佑文运", b:"二月初三 · 文昌圣诞", yi:"祈金榜题名 · 学业精进",
+   img:"hall-wenchang", x:85, y:50, tone:"qin", c:"#a9c4a2"},
+  {k:"sanguan", n:"三官殿", hall:"三官殿 · 天地水府", s:"天官 · 地官 · 水官",
+   d:"天官赐福 · 地官赦罪 · 水官解厄", b:"上元 · 中元 · 下元", yi:"祈赐福赦罪 · 诸事清吉",
+   img:"hall-sanguan", x:50, y:60, tone:"bell", c:"#d7c39a"},
+  {k:"lingguan", n:"灵官殿", hall:"灵官殿 · 护法殿", s:"王灵官 · 护法神将",
+   d:"镇山护法 · 荡邪扶正 · 守观安众", b:"六月十五 · 灵官圣诞", yi:"入门先拜 · 祈身心清正",
+   img:"hall-lingguan", x:50, y:76, tone:"drum", c:"#e07c5a"},
+  {k:"yanwang", n:"阎王殿", hall:"森罗宝殿 · 阎王殿", s:"阎罗天子 · 阴司之主",
+   d:"明察善恶 · 慎终追远 · 超度安宁", b:"五月十一 · 阎王圣诞", yi:"祈先人安息 · 清明慎终",
+   img:"hall-yanwang", x:12, y:18, tone:"yin", c:"#aebdcc", yin:true}
+];
+const TEMPLE_FEST = {
+  "正月初九":["lingxiao"], "三月十五":["caishen"], "二月初三":["wenchang"],
+  "八月十五":["yuelao"], "六月十五":["lingguan"], "二月初二":["longwang"],
+  "正月十五":["sanguan"], "七月十五":["sanguan"], "十月十五":["sanguan"],
+  "十一月十一":["jiuku"], "五月十一":["yanwang"]
+};
+const TM_SEED = [
+  {name:"林*婷", wish:"财源广进，诸事顺遂", act:"敬香三炷", vip:true},
+  {name:"陈*安", wish:"敬香三炷，愿家人平安", act:"敬香三炷", vip:false},
+  {name:"张*华", wish:"事业顺遂，开工大吉", act:"诚心叩拜", vip:true},
+  {name:"王*杰", wish:"祈愿学业精进，心想事成", act:"诵祝祈福", vip:false},
+  {name:"周*明", wish:"阖家安康，岁岁平安", act:"敬香三炷", vip:false},
+  {name:"李*宁", wish:"姻缘和合，良缘早至", act:"诚心叩拜", vip:true},
+  {name:"赵*然", wish:"风调雨顺，出行平安", act:"敬香三炷", vip:false},
+  {name:"吴*清", wish:"消灾解厄，身心安宁", act:"诵祝祈福", vip:false},
+  {name:"郑*禾", wish:"先人安息，慎终追远", act:"敬香三炷", vip:false},
+  {name:"孙*遥", wish:"敬天祈福，诸事清吉", act:"诚心叩拜", vip:true},
+  {name:"何*嘉", wish:"财源广进，生意兴隆", act:"敬香三炷", vip:false},
+  {name:"黄*辰", wish:"功名顺遂，稳步向前", act:"诵祝祈福", vip:false}
+];
+let TM_CUR = "caishen", TM_DM_ON = true, TM_DM_TIMER = null, TM_DM_TICK = 0, TM_REAL = [];
+let tmAudioOn = true, tmGain = null, tmTimer = null, tmStep = 0;
+
+function templeImgUrl(name){
+  return STATIC_HOST ? ("https://521268359-hue.github.io/yichen/img/" + name + ".webp") : ("img/" + name + ".webp");
+}
+function templeHall(k){ return TEMPLE_HALLS.find(x => x.k === k) || TEMPLE_HALLS[3]; }
+function templeTodayHall(){
+  let badge = "", txt = "";
+  try { const b = window.__calendarBadgeOf ? window.__calendarBadgeOf(new Date()) : null; badge = b ? (b.short || b.text || "") : ""; } catch(e){}
+  let keys = TEMPLE_FEST[badge] || [];
+  if(!keys.length && (/初一|十五|上元|中元|下元/.test(badge))) keys = TEMPLE_HALLS.map(x => x.k);
+  if(keys.length){
+    txt = "今日「" + badge + "」· " + keys.map(k => templeHall(k).n).join("、") + " 香火共沾";
+  } else {
+    txt = "点殿宇牌匾或下方名称直达殿内 · 今日香火清静";
+  }
+  return { keys, txt };
+}
+function tmSpeak(){
+  if(!tmAudioOn || !("speechSynthesis" in window)) return;
+  try{
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance("烨辰道观，恭迎入观。九殿胜境，灵官护法，财神纳福。点步入道观，或点右下角拜财神随时进入。");
+    u.lang = "zh-CN"; u.rate = 0.96; u.volume = 0.85;
+    window.speechSynthesis.speak(u);
+  }catch(e){}
+}
+function tmStopSpeak(){ try{ if("speechSynthesis" in window) window.speechSynthesis.cancel(); }catch(e){} }
+function tmWelcome(){
+  const d = new Date(), p = n => String(n).padStart(2, "0");
+  const day = d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate());
+  const key = "yc_temple_pop_" + day;
+  let n = 0;
+  try{ n = parseInt(localStorage.getItem(key) || "0", 10) || 0; }catch(e){}
+  if(location.search.indexOf("temple_reset=1") >= 0){ n = 0; try{ localStorage.removeItem(key); }catch(e){} }
+  if(n >= 3) return;
+  try{ localStorage.setItem(key, String(n + 1)); }catch(e){}
+  try{ tmAudioOn = localStorage.getItem("yc_temple_voice") !== "0"; }catch(e){}
+  const m = $id("templeWelcome");
+  if(!m) return;
+  const hero = $id("tmHero");
+  if(hero) hero.style.backgroundImage = "url(" + templeImgUrl("temple-map") + ")";
+  const vb = $id("tmVoice");
+  if(vb) vb.textContent = tmAudioOn ? "🔊 语音播报：开" : "🔇 语音播报：关";
+  m.style.display = "flex";
+  setTimeout(tmSpeak, 260);
+}
+function tmInitWelcome(){
+  const m = $id("templeWelcome"); if(!m) return;
+  const close = () => { m.style.display = "none"; tmStopSpeak(); };
+  $id("tmClose").onclick = close;
+  $id("tmLater").onclick = close;
+  $id("tmEnter").onclick = () => { close(); switchPage("p-temple-map"); };
+  $id("tmVoice").onclick = () => {
+    tmAudioOn = !tmAudioOn;
+    try{ localStorage.setItem("yc_temple_voice", tmAudioOn ? "1" : "0"); }catch(e){}
+    $id("tmVoice").textContent = tmAudioOn ? "🔊 语音播报：开" : "🔇 语音播报：关";
+    if(tmAudioOn) tmSpeak(); else tmStopSpeak();
+  };
+  m.onclick = e => { if(e.target === m) close(); };
+}
+
+/* ---------- 道观分殿氛围音（与古琴／梵音／塔罗音乐互斥） ---------- */
+const TM_SCALE = {
+  zhong:[196.00,261.63,293.66,392.00,440.00], bell:[220.00,293.66,329.63,440.00,493.88],
+  silk:[261.63,293.66,329.63,392.00,440.00], qin:[196.00,220.00,261.63,329.63,392.00],
+  water:[174.61,220.00,261.63,329.63,349.23], bowl:[174.61,196.00,220.00,261.63,293.66],
+  drum:[130.81,146.83,174.61,196.00,220.00], yin:[146.83,164.81,196.00,220.00,246.94]
+};
+function tmPlayNote(f, dur, vol, tone){
+  const AC = orcAudioCtx(); if(!AC || !tmGain) return;
+  const now = AC.currentTime;
+  const o = AC.createOscillator(), o2 = AC.createOscillator(), g = AC.createGain();
+  o.type = tone === "drum" ? "triangle" : "sine";
+  o.frequency.value = f;
+  o2.type = "sine"; o2.frequency.value = tone === "bowl" ? f * 1.503 : f * 2.003;
+  g.gain.setValueAtTime(0.0001, now);
+  g.gain.linearRampToValueAtTime(vol, now + (tone === "drum" ? 0.01 : 0.05));
+  g.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+  o.connect(g); o2.connect(g); g.connect(tmGain);
+  o.start(now); o2.start(now); o.stop(now + dur + 0.06); o2.stop(now + dur + 0.06);
+}
+function tmStartMusic(){
+  if(!tmAudioOn) return;
+  const AC = orcAudioCtx(); if(!AC) return;
+  if(!tmGain){
+    tmGain = AC.createGain(); tmGain.gain.value = 0.0001;
+    const lp = AC.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 1600;
+    tmGain.connect(lp); lp.connect(AC.destination);
+  }
+  tmGain.gain.setTargetAtTime(0.85, AC.currentTime, 0.4);
+  const hall = templeHall(TM_CUR), sc = TM_SCALE[hall.tone] || TM_SCALE.zhong;
+  const step = () => {
+    if(!tmGain || tmGain.gain.value < 0.05) return;
+    const f = sc[(tmStep * 2 + Math.floor(Math.random() * 2)) % sc.length];
+    tmPlayNote(f, hall.tone === "drum" ? 1.1 : 3.2, hall.tone === "drum" ? 0.05 : 0.032, hall.tone);
+    if(tmStep % 3 === 0) tmPlayNote(sc[0] / 2, 3.8, 0.018, "bowl");
+    tmStep++;
+  };
+  step(); clearInterval(tmTimer); tmTimer = setInterval(step, hall.tone === "drum" ? 1500 : 2300);
+  tmSyncMusicBtn();
+}
+function tmStopMusic(){
+  clearInterval(tmTimer); tmTimer = null;
+  if(tmGain && orcBgmAC) tmGain.gain.setTargetAtTime(0.0001, orcBgmAC.currentTime, 0.25);
+  tmSyncMusicBtn();
+}
+function tmSyncMusicBtn(){
+  ["tpMusicBtn","thMusicBtn"].forEach(id => {
+    const b = $id(id); if(b) b.textContent = tmAudioOn ? "♪ 道乐 开" : "♪ 道乐 关";
+  });
+}
+function tmToggleMusic(){
+  tmAudioOn = !tmAudioOn;
+  try{ localStorage.setItem("yc_temple_voice", tmAudioOn ? "1" : "0"); }catch(e){}
+  if(tmAudioOn) tmStartMusic(); else tmStopMusic();
+  const v = $id("tmVoice"); if(v) v.textContent = tmAudioOn ? "🔊 语音播报：开" : "🔇 语音播报：关";
+}
+
+/* ---------- 俯视地图：九殿热点 + 人来人往 + 香火轻烟 ---------- */
+function tmPilgrimSvg(color){
+  return '<svg viewBox="0 0 10 15" xmlns="http://www.w3.org/2000/svg">'
+    + '<circle cx="5" cy="2.6" r="1.9" fill="#e5c49a"/>'
+    + '<path d="M2.4 5.6h5.2l.8 6.2H1.6z" fill="' + color + '"/>'
+    + '<path d="M3.4 11.8h1.1v3H3.4zM5.5 11.8h1.1v3H5.5z" fill="#3b2a22"/>'
+    + '</svg>';
+}
+function tmInitMap(){
+  const img = $id("tpMapImg");
+  if(img && !img.src) img.src = templeImgUrl("temple-map");
+  const smoke = $id("tpSmoke");
+  if(smoke && !smoke.childNodes.length){
+    [[50,36],[22,26],[78,26],[50,57],[50,77]].forEach((p, i) => {
+      const e = document.createElement("i");
+      e.style.left = p[0] + "%"; e.style.top = p[1] + "%";
+      e.style.animationDelay = (-i * 1.7) + "s";
+      smoke.appendChild(e);
+    });
+  }
+  const pil = $id("tpPilgrims");
+  if(pil && !pil.childNodes.length){
+    const spots = [[50,88],[47,82],[53,77],[50,70],[34,62],[66,62],[46,55],[55,49],[50,44],[26,35],[74,35],[50,22],[40,30],[60,30]];
+    const robes = ["#7a5a42","#4f5f6b","#8c4a38","#635b4d","#3f4c45"];
+    spots.forEach((p, i) => {
+      const e = document.createElement("span");
+      e.className = "tp-p" + (i % 3 === 0 ? " rev" : "") + (i % 4 === 0 ? " slow" : i % 5 === 0 ? " fast" : "");
+      e.style.left = p[0] + "%"; e.style.top = p[1] + "%";
+      e.style.animationDelay = (-(i * 1.9)) + "s";
+      e.innerHTML = tmPilgrimSvg(robes[i % robes.length]);
+      pil.appendChild(e);
+    });
+  }
+  const today = templeTodayHall(), tip = $id("tpTipBar");
+  if(tip) tip.textContent = today.txt;
+  const hs = $id("tpHots"), ls = $id("tpList");
+  if(hs && !hs.childNodes.length){
+    TEMPLE_HALLS.forEach(h => {
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "tp-hot" + (h.left ? " left" : "") + (h.yin ? " yin" : "")
+        + (h.k === TM_CUR ? " on" : "");
+      b.dataset.hall = h.k;
+      b.style.left = h.x + "%"; b.style.top = h.y + "%";
+      b.innerHTML = '<span class="tp-dot"></span><span class="tp-pl">' + esc(h.n) + '</span>'
+        + (today.keys.indexOf(h.k) >= 0 ? '<span class="tp-today">今日</span>' : '');
+      b.onclick = () => tmOpenHall(h.k);
+      hs.appendChild(b);
+    });
+  }
+  if(ls && !ls.childNodes.length){
+    TEMPLE_HALLS.forEach(h => {
+      const b = document.createElement("button");
+      b.type = "button"; b.textContent = h.n; b.dataset.hall = h.k;
+      if(h.k === TM_CUR) b.className = "on";
+      b.onclick = () => tmOpenHall(h.k);
+      ls.appendChild(b);
+    });
+  }
+  tmSyncMapSelection();
+}
+function tmSyncMapSelection(){
+  document.querySelectorAll("#tpHots .tp-hot").forEach(b => b.classList.toggle("on", b.dataset.hall === TM_CUR));
+  document.querySelectorAll("#tpList button").forEach(b => b.classList.toggle("on", b.dataset.hall === TM_CUR));
+  const e = $id("tpEnter"); if(e) e.textContent = "进 入 " + templeHall(TM_CUR).n;
+}
+
+/* ---------- 殿内渲染与双轨弹幕 ---------- */
+function tmRenderHall(){
+  const h = templeHall(TM_CUR);
+  const hero = $id("thHero");
+  if(hero) hero.style.backgroundImage = "url(" + templeImgUrl(h.img) + ")";
+  const set = (id, txt) => { const e = $id(id); if(e) e.textContent = txt; };
+  set("thTitle", h.hall);
+  set("thSub", "烨辰道观 · " + h.n);
+  set("thGod", h.s); set("thDuty", h.d);
+  const meta = $id("thMeta");
+  if(meta) meta.innerHTML = '<span>诞辰：' + esc(h.b) + '</span><span>宜祈：' + esc(h.yi) + '</span>';
+  const bar = $id("thHalls");
+  if(bar && !bar.childNodes.length){
+    TEMPLE_HALLS.forEach(x => {
+      const b = document.createElement("button"); b.type = "button"; b.textContent = x.n; b.dataset.hall = x.k;
+      b.onclick = () => tmOpenHall(x.k);
+      bar.appendChild(b);
+    });
+  }
+  if(bar) bar.querySelectorAll("button").forEach(b => b.classList.toggle("on", b.dataset.hall === TM_CUR));
+  const r = $id("thReceipt"); if(r) r.classList.remove("on");
+  const inc = $id("thIncenseBox"); if(inc) inc.classList.remove("on");
+  tmLoadDanmu();
+}
+function tmOpenHall(k){
+  TM_CUR = k;
+  tmSyncMapSelection(); tmRenderHall();
+  switchPage("p-temple-hall");
+  tmStartMusic();
+}
+function tmDanmuNode(item){
+  const d = document.createElement("div");
+  d.className = "th-dm" + (item.vip ? " vip" : "");
+  d.innerHTML = '<b>' + esc(item.name || "善信") + '</b> · ' + esc(item.act || "敬香三炷")
+    + ' · <i>' + esc(item.wish || "诸事顺遂") + '</i>';
+  return d;
+}
+function tmPushDanmu(item, delay){
+  if(!TM_DM_ON) return;
+  const t = $id("thTrack" + (TM_DM_TICK++ % 2));
+  if(!t) return;
+  while(t.childNodes.length >= 4) t.removeChild(t.firstChild);
+  const node = tmDanmuNode(item);
+  if(typeof delay === "number" && delay < 0) node.style.animationDelay = delay + "s";
+  node.addEventListener("animationend", () => { if(node.parentNode) node.parentNode.removeChild(node); });
+  t.appendChild(node);
+}
+function tmDanmuStart(){
+  TM_DM_ON = true;
+  const box = $id("thDanmu"), tg = $id("thDanmuToggle");
+  if(box) box.classList.remove("off");
+  if(tg) tg.textContent = "收起弹幕";
+  clearInterval(TM_DM_TIMER);
+  const first = tmPushDanmu(TM_REAL.length ? TM_REAL.shift() : TM_SEED[TM_DM_TICK % TM_SEED.length], -5.2);
+  setTimeout(() => tmPushDanmu(TM_SEED[(TM_DM_TICK + 5) % TM_SEED.length], -2.4), 260);
+  TM_DM_TIMER = setInterval(() => {
+    const item = TM_REAL.length ? TM_REAL.shift() : TM_SEED[(TM_DM_TICK * 3 + 2) % TM_SEED.length];
+    tmPushDanmu(item);
+  }, 3600);
+}
+function tmDanmuStop(){
+  clearInterval(TM_DM_TIMER); TM_DM_TIMER = null;
+  ["thTrack0","thTrack1"].forEach(id => { const e = $id(id); if(e) e.innerHTML = ""; });
+}
+function tmLoadDanmu(){
+  if(STATIC_HOST || typeof apiJson !== "function"){ TM_REAL = []; return; }
+  apiJson("/api/temple/danmu?hall=" + encodeURIComponent(TM_CUR)).then(({ data }) => {
+    if(!data || !data.ok) return;
+    TM_REAL = (data.items || []).map(x => ({name:x.name, wish:x.wish, act:x.act, vip:!!x.vip}));
+    const left = $id("thLeft");
+    if(left) left.textContent = AUTH.phone ? ("今日还可留名 " + data.left + " 次") : "";
+  }).catch(() => {});
+}
+function tmReceipt(txt){
+  const e = $id("thReceipt"); if(!e) return;
+  e.textContent = txt; e.classList.add("on");
+  clearTimeout(e._tmT); e._tmT = setTimeout(() => e.classList.remove("on"), 4200);
+}
+function tmRitual(kind){
+  const h = templeHall(TM_CUR);
+  playUiTap(kind === "incense" ? "incense" : "temple", 1);
+  if(kind === "incense"){
+    const box = $id("thIncenseBox");
+    if(box){ box.classList.remove("on"); void box.offsetWidth; box.classList.add("on"); }
+    tmReceipt("三炷清香已敬 · 功德 +1 · 愿" + h.n.replace("殿", "") + "护佑：" + h.yi);
+  } else if(kind === "bow"){
+    const hero = $id("thHero");
+    if(hero){ hero.style.filter = "brightness(1.22)"; setTimeout(() => hero.style.filter = "", 650); }
+    tmReceipt("诚心叩拜 · 功德 +1 · " + h.s + " 慈悲鉴察");
+  } else {
+    tmLeaveOpen();
+  }
+}
+function tmLeaveOpen(){
+  const m = $id("templeLeave"); if(!m) return;
+  if(STATIC_HOST || !AUTH.phone){
+    openAuthModal("register", () => { m.style.display = "flex"; });
+    return;
+  }
+  const err = $id("tlErr"); if(err) err.textContent = "";
+  m.style.display = "flex";
+}
+function tmLeaveClose(){ const m = $id("templeLeave"); if(m) m.style.display = "none"; }
+function tmLeaveSubmit(){
+  if(STATIC_HOST || !AUTH.phone){ tmLeaveClose(); openAuthModal("register", tmLeaveOpen); return; }
+  const wish = ($id("tlWish") ? $id("tlWish").value : "").trim();
+  const name = ($id("tlName") ? $id("tlName").value : "").trim();
+  const err = $id("tlErr");
+  if(!wish){ if(err) err.textContent = "请写一句祈愿吉语"; return; }
+  const actBtns = $id("tlPick") ? Array.from($id("tlPick").querySelectorAll("button")) : [];
+  const act = (actBtns.find(b => b.classList.contains("on")) || {}).textContent || "敬香三炷";
+  if(err) err.textContent = "正在诚心送达…";
+  apiPost("/api/temple/danmu", { hall:TM_CUR, name, wish, act }).then(({ data, status }) => {
+    if(!data || !data.ok){
+      if(err) err.textContent = data && data.msg ? data.msg : "暂未能上榜，请稍后再试";
+      if(status === 401){ tmLeaveClose(); openAuthModal("login", tmLeaveOpen); }
+      return;
+    }
+    tmLeaveClose();
+    if($id("tlWish")) $id("tlWish").value = "";
+    tmPushDanmu(data.item);
+    tmReceipt("已留名功德榜 · " + data.item.name + " · 今日还可留名 " + data.left + " 次");
+    const left = $id("thLeft"); if(left) left.textContent = "今日还可留名 " + data.left + " 次";
+  }).catch(() => { if(err) err.textContent = "网络稍缓，请稍后重试"; });
+}
+
+function tmInitEvents(){
+  const fab = $id("templeFab");
+  if(fab) fab.onclick = () => { if(currentPage() !== "p-temple-map") switchPage("p-temple-map"); };
+  const back = $id("tpBack"); if(back) back.onclick = () => switchPage("p-home");
+  const back2 = $id("thBack"); if(back2) back2.onclick = () => switchPage("p-temple-map");
+  const ent = $id("tpEnter"); if(ent) ent.onclick = () => tmOpenHall(TM_CUR);
+  const mb = $id("tpMusicBtn"), mb2 = $id("thMusicBtn");
+  if(mb) mb.onclick = tmToggleMusic;
+  if(mb2) mb2.onclick = tmToggleMusic;
+  const ib = $id("thIncenseBtn"), bb = $id("thBowBtn"), pb = $id("thPrayBtn");
+  if(ib) ib.onclick = () => tmRitual("incense");
+  if(bb) bb.onclick = () => tmRitual("bow");
+  if(pb) pb.onclick = () => tmRitual("pray");
+  const dt = $id("thDanmuToggle");
+  if(dt) dt.onclick = () => {
+    TM_DM_ON = !TM_DM_ON;
+    dt.textContent = TM_DM_ON ? "收起弹幕" : "展开弹幕";
+    const box = $id("thDanmu");
+    if(box) box.classList.toggle("off", !TM_DM_ON);
+    if(TM_DM_ON) tmDanmuStart(); else tmDanmuStop();
+  };
+  const lv = $id("thLeaveBtn"); if(lv) lv.onclick = tmLeaveOpen;
+  const lx = $id("tlX"); if(lx) lx.onclick = tmLeaveClose;
+  const lm = $id("templeLeave");
+  if(lm) lm.onclick = e => { if(e.target === lm) tmLeaveClose(); };
+  const ls = $id("tlSubmit"); if(ls) ls.onclick = tmLeaveSubmit;
+  const pick = $id("tlPick");
+  if(pick) pick.querySelectorAll("button").forEach(b => b.onclick = () => {
+    pick.querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b));
+  });
+  tmInitWelcome(); tmInitMap();
+  const syncFab = () => {
+    const f = $id("templeFab");
+    if(f) f.style.display = (currentPage() === "p-home") ? "flex" : "none";
+  };
+  window.addEventListener("resize", syncFab);
+  setTimeout(() => { syncFab(); tmWelcome(); }, 420);
+}
+if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", tmInitEvents);
+else tmInitEvents();
+/*__TEMPLE_JS_END__*/
+
 /*__ORACLE_JS_END__*/
 </script>
+
+<!-- 入场弹窗 -->
+<div id="templeWelcome" role="dialog" aria-modal="true" aria-label="烨辰道观恭迎入观">
+  <div class="tm-modal">
+    <button type="button" class="tm-x" id="tmClose" aria-label="关闭">×</button>
+    <div class="tm-hero" id="tmHero"><div class="tm-tag">烨 辰 道 观 · 九 殿 胜 境</div></div>
+    <div class="tm-body">
+      <div class="tm-seal">烨辰</div>
+      <h3>恭 迎 入 观</h3>
+      <div class="tm-sub">灵官护法 · 诸神护佑 · 免登录亦可礼敬</div>
+      <div class="tm-halls">
+        <span class="hi">凌霄宝殿</span><span>龙王殿</span><span>救苦殿</span>
+        <span>月老殿</span><span class="hi">财神殿</span><span>文昌殿</span>
+        <span>三官殿</span><span>灵官殿</span><span>阎王殿</span>
+      </div>
+      <button type="button" class="tm-go" id="tmEnter">步 入 道 观</button>
+      <div class="tm-later" id="tmLater">稍后再说 · 点右下角「拜财神」随时进入</div>
+      <button type="button" class="tm-voice" id="tmVoice">🔊 语音播报：开</button>
+    </div>
+  </div>
+</div>
+<!-- 功德榜留名 -->
+<div id="templeLeave" role="dialog" aria-modal="true" aria-label="留名功德榜">
+  <div class="tl-box">
+    <button type="button" class="tl-x" id="tlX" aria-label="关闭">×</button>
+    <div class="tl-seal">功德</div>
+    <h4>留 名 功 德 榜</h4>
+    <div class="tl-sub">注册用户可留名上榜，祈愿将以弹幕形式在殿内缓缓飘动</div>
+    <div class="tl-field"><label>称呼（自动脱敏为「姓氏＋*」）</label><input id="tlName" maxlength="12" placeholder="如：林小婷（显示为 林*婷）" /></div>
+    <div class="tl-field"><label>祈愿事项（敏感词自动过滤）</label><input id="tlWish" maxlength="40" placeholder="如：财源广进，诸事顺遂" /></div>
+    <div class="tl-pick" id="tlPick"><button type="button" class="on">敬香三炷</button><button type="button">诚心叩拜</button><button type="button">诵祝祈福</button></div>
+    <div class="tl-err" id="tlErr"></div>
+    <button type="button" class="tl-submit" id="tlSubmit">诚 心 留 名 · 上 榜</button>
+    <div class="tl-tip">每人每日限 7 次 · 上香不限次 · 不写入个人历史记录</div>
+  </div>
+</div>
+<!-- 右下浮标 -->
+<button type="button" id="templeFab" aria-label="进入烨辰道观">
+  <span class="tm-badge">祈福</span>
+  <span class="tm-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M3 16h18l-2 4H5l-2-4z" fill="#6e2c0c"/><path d="M7 16c0-3 2.2-5 5-5s5 2 5 5" fill="#b86b20" stroke="#6e2c0c" stroke-width="1"/><path d="M8.5 11c0-2 1.5-3.5 3.5-3.5s3.5 1.5 3.5 3.5" fill="#e8a63d" stroke="#8f4c12" stroke-width="1"/><circle cx="12" cy="6" r="1.4" fill="#fff0c2"/></svg></span>
+  <span><b>拜财神 · 九殿祈福</b><small>烨辰道观 · 上香祈愿</small></span>
+</button>
+
 </body>
 </html>
