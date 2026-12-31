@@ -922,7 +922,7 @@ header.ny-on .orn .st{filter:drop-shadow(0 0 9px rgba(238,196,126,.65))}
       <button class="btn" id="tcalc">按此刻起卦</button>
       <div class="result" id="tresult"></div>
     </div>
-    <div class="foot">点击起卦后请静心默念所问之事（30 秒至 2 分钟），待心定再起；依据起问时刻起卦，速览仅供参考；<b style="color:#ffe4b8;font-size:13px;letter-spacing:1px">具体详批请联系师傅</b>。</div>
+    <div class="foot">每日子时（23:00—次日 01:00）不可起卦；点击起卦后请静心默念所问之事（30 秒至 2 分钟），待心定再起；依据起问时刻起卦，速览仅供参考；<b style="color:#ffe4b8;font-size:13px;letter-spacing:1px">具体详批请联系师傅</b>。</div>
   </section>
 
   <!-- 驿马速查 -->
@@ -1739,6 +1739,7 @@ function renderTime(){
   if(!v){ box.innerHTML = '<div class="empty">请选择起问日期与时间</div>'; return; }
   const p = v.match(/^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/);
   if(!p){ box.innerHTML = '<div class="empty">时间格式不正确</div>'; return; }
+  if(isZishiHour(+p[4])){ box.innerHTML = '<div class="empty">每日子时不可起卦（23:00 — 次日 01:00）</div>'; return; }
   const dt = new Date(+p[1], +p[2] - 1, +p[3], +p[4], +p[5]);
   const r = calcTimeGua(dt, tCategory);
   if(r.err){ box.innerHTML = '<div class="empty">' + esc(r.err) + '</div>'; return; }
@@ -4017,19 +4018,32 @@ function openCalmBeat(onGo){
 function syncSexBox(){
   $id("sexBox").style.display = tCategory === "感情婚恋" ? "" : "none";
 }
-/* 进入时间起卦 · 一时辰一事的提醒 */
+/* 每日子时（23:00 — 次日 01:00）不起卦 */
+function isZishiHour(h){ return h === 23 || h === 0; }
+/* 进入时间起卦 · 子时止占 / 一时辰一事的提醒 */
 function openTimeRuleNotice(){
   const old = $id("timeRuleMask"); if(old) old.remove();
+  const zishi = isZishiHour(new Date().getHours());
+  if(zishi) $id("tresult").innerHTML = '<div class="empty">每日子时不可起卦（23:00 — 次日 01:00）</div>';
   const d = document.createElement("div");
   d.className = "csmask"; d.id = "timeRuleMask";
-  d.innerHTML = '<div class="csbox notibox" role="dialog" aria-modal="true" aria-label="时间起卦须知">'
-    + '<button class="csx" id="timeRuleX" type="button" aria-label="关闭">×</button>'
-    + '<div class="csseal">启明</div>'
-    + '<div class="cst">时间起卦 · 问事须知</div>'
-    + '<div class="css">一时辰只问一件事</div>'
-    + '<div class="nmtxt">同一个时辰之内，只宜专注问一件事。心念既定而后起卦，事专则气聚，卦象方有准绳；若一时并问数事，念杂则卦乱，难辨主次。如需另问他事，请待下一个时辰再起一卦。</div>'
-    + '<div class="pwbtns" style="margin-top:16px"><button class="btn sm" id="timeRuleOk" type="button">知道了 · 开始起卦</button></div>'
-    + '</div>';
+  d.innerHTML = zishi
+    ? '<div class="csbox notibox" role="dialog" aria-modal="true" aria-label="子时止占提示">'
+      + '<button class="csx" id="timeRuleX" type="button" aria-label="关闭">×</button>'
+      + '<div class="csseal">启明</div>'
+      + '<div class="cst">每日子时不可起卦</div>'
+      + '<div class="css">23:00 — 次日 01:00 · 子时止占</div>'
+      + '<div class="nmtxt">子时为阴阳交叠、新旧交替之时，气机未定，故不以此刻起卦。请于凌晨 01:00 之后静心择时再问；一时辰只问一件事。</div>'
+      + '<div class="pwbtns" style="margin-top:16px"><button class="btn sm" id="timeRuleOk" type="button">知道了</button></div>'
+      + '</div>'
+    : '<div class="csbox notibox" role="dialog" aria-modal="true" aria-label="时间起卦须知">'
+      + '<button class="csx" id="timeRuleX" type="button" aria-label="关闭">×</button>'
+      + '<div class="csseal">启明</div>'
+      + '<div class="cst">时间起卦 · 问事须知</div>'
+      + '<div class="css">一时辰只问一件事</div>'
+      + '<div class="nmtxt">同一个时辰之内，只宜专注问一件事。心念既定而后起卦，事专则气聚，卦象方有准绳；若一时并问数事，念杂则卦乱，难辨主次。如需另问他事，请待下一个时辰再起一卦。</div>'
+      + '<div class="pwbtns" style="margin-top:16px"><button class="btn sm" id="timeRuleOk" type="button">知道了 · 开始起卦</button></div>'
+      + '</div>';
   document.body.appendChild(d);
   const onKey = e => { if(e.key === "Escape") close(); };
   const close = () => { if(d.parentNode) d.parentNode.removeChild(d); document.removeEventListener("keydown", onKey); };
@@ -4128,7 +4142,10 @@ $id("ndate").onchange = () => { if($id("nresult").innerHTML) renderNumber(); };
 $id("pdate").onchange = () => { if($id("nresult").innerHTML) renderNumber(); };
 $id("ncalc").onclick = renderNumber;
 $id("ninput").addEventListener("keydown", e => { if(e.key === "Enter") renderNumber(); });
-$id("tcalc").onclick = () => openCalmBeat(renderTime);
+$id("tcalc").onclick = () => {
+  if(isZishiHour(new Date().getHours())){ openTimeRuleNotice(); return; }
+  openCalmBeat(renderTime);
+};
 $id("tnow").onclick = () => { setNowTime(); renderTime(); };
 $id("dcalc").onclick = renderDays;
 $id("ycalc").onclick = renderYima;
