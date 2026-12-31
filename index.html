@@ -433,12 +433,29 @@
   .yzbox .row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
   /* 会员注册 · 我的记录 · 限时体验（客户版保留） */
   #limitedFab{position:fixed;right:12px;bottom:calc(78px + env(safe-area-inset-bottom));z-index:42;cursor:pointer;
-    border:1px solid rgba(226,186,118,.85);border-radius:22px;padding:8px 12px;font-family:inherit;text-align:center;
-    background:linear-gradient(135deg,#a32c20,#6d1a13);color:#fff0d0;box-shadow:0 5px 18px rgba(0,0,0,.45);line-height:1.3}
-  #limitedFab b{display:block;font-size:12px;letter-spacing:.5px}
-  #limitedFab small{display:block;font-size:9px;opacity:.9}
-  #limitedFab .lfd{position:absolute;top:-8px;left:-6px;background:#e6b95f;color:#311c0d;border-radius:10px;
-    padding:1px 6px;font-size:9px;font-weight:700;border:1px solid #fff0cf}
+    border:1.5px solid rgba(244,204,134,.95);border-radius:26px;padding:10px 15px;font-family:inherit;text-align:center;
+    background:linear-gradient(135deg,#b63324,#6d1a13);color:#fff3d6;line-height:1.35;
+    box-shadow:0 6px 22px rgba(0,0,0,.5),0 0 0 2px rgba(230,185,95,.18);animation:limGlow 2.6s ease-in-out infinite}
+  #limitedFab b{display:block;font-size:14px;letter-spacing:.6px}
+  #limitedFab small{display:block;font-size:10px;opacity:.95;margin-top:1px}
+  #limitedFab .lfd{position:absolute;top:-10px;left:-8px;background:#f0c677;color:#311c0d;border-radius:11px;
+    padding:2px 8px;font-size:10px;font-weight:700;border:1px solid #fff2d0;box-shadow:0 2px 8px rgba(0,0,0,.35)}
+  @keyframes limGlow{0%,100%{box-shadow:0 6px 22px rgba(0,0,0,.5),0 0 0 2px rgba(230,185,95,.18)}
+    50%{box-shadow:0 6px 26px rgba(176,50,36,.65),0 0 0 5px rgba(240,198,119,.32)}}
+  .limstrip{display:flex;align-items:center;gap:10px;width:100%;text-align:left;cursor:pointer;font-family:inherit;
+    margin:8px 0 4px;padding:11px 12px 11px 14px;border-radius:13px;position:relative;
+    border:1.5px solid rgba(244,204,134,.9);
+    background:linear-gradient(115deg,#a82e21 0%,#6d1a13 62%,#43100c 100%);
+    color:#fff2d6;box-shadow:0 6px 20px rgba(140,40,28,.34),inset 0 0 18px rgba(255,214,140,.14);
+    animation:limGlow 2.6s ease-in-out infinite}
+  .limstrip .lsi{flex:none;width:32px;height:32px;border-radius:10px;display:flex;align-items:center;justify-content:center;
+    background:rgba(240,198,119,.2);border:1px solid rgba(240,198,119,.65);color:#ffe0a8;font-size:17px}
+  .limstrip .lsbadge{position:absolute;top:-8px;left:10px;background:#f0c677;color:#311c0d;border-radius:10px;
+    padding:1px 8px;font-size:9.5px;font-weight:700;border:1px solid #fff2d0}
+  .limstrip .lst{flex:1;min-width:0}
+  .limstrip b{display:block;font-size:14px;letter-spacing:.4px}
+  .limstrip small{display:block;font-size:10.5px;opacity:.92;margin-top:2px}
+  .limstrip .ar{color:#ffdca0;font-size:20px;line-height:1}
   #limitedPanel{position:fixed;right:12px;bottom:calc(134px + env(safe-area-inset-bottom));z-index:43;
     width:min(276px,calc(100vw - 24px));background:var(--card);border:1px solid rgba(226,186,118,.7);
     border-radius:14px;padding:12px;box-shadow:0 10px 32px rgba(0,0,0,.55)}
@@ -815,6 +832,12 @@ header.ny-on .orn .st{filter:drop-shadow(0 0 9px rgba(238,196,126,.65))}
       <span class="mi"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 2l4 4-4 4-4-4zM12 14l4 4-4 4-4-4zM2 12l4-4 4 4-4 4zM14 12l4-4 4 4-4 4z"/></svg></span>
       <span class="t"><h4>特殊业务</h4><p>情缘 / 解厄 / 堪舆 · 一事一议</p></span><span class="ar">›</span></button>
   </div>
+
+  <!-- 限时体验 · 主页醒目入口（后台可开关） -->
+  <button type="button" class="limstrip" id="homeLimBtn" style="display:none">
+    <span class="lsbadge">限时</span><span class="lsi">✦</span>
+    <span class="lst"><b>服装穿搭 · 美甲配色</b><small>按未来 1–3 天干支配色 · 注册后可回看</small></span><span class="ar">›</span>
+  </button>
 
   <!-- 师傅版：客户记录入口置顶 -->
   
@@ -4336,10 +4359,13 @@ function syncAuthUI(){
   const l1 = $id("limLock1"), l2 = $id("limLock2");
   if(l1) l1.textContent = lk;
   if(l2) l2.textContent = lk;
+  const showLim = !!AUTH.limited;
   const fab = $id("limitedFab");
-  if(fab) fab.style.display = (AUTH.limited && !STATIC_HOST) ? "" : "none";
+  if(fab) fab.style.display = showLim ? "" : "none";
+  const hb = $id("homeLimBtn");
+  if(hb) hb.style.display = (showLim && CLIENT_VIEW) ? "" : "none";
   if(fab && fab.querySelector("small")) fab.querySelector("small").textContent = on ? "已解锁" : "注册即解锁";
-  if(!AUTH.limited || STATIC_HOST){ const p = $id("limitedPanel"); if(p) p.style.display = "none"; }
+  if(!AUTH.limited){ const p = $id("limitedPanel"); if(p) p.style.display = "none"; }
 }
 function initAuth(){
   if(STATIC_HOST){ syncAuthUI(); return; }
@@ -4351,7 +4377,21 @@ function initAuth(){
 }
 function openAuthModal(mode, cb){
   if(STATIC_HOST){
-    alert("当前为静态入口，无法保存账号与记录。请从带服务的动态入口注册：备用链接或腾讯云托管地址。");
+    const old0 = $id("authMask"); if(old0) old0.remove();
+    const d0 = document.createElement("div");
+    d0.className = "csmask"; d0.id = "authMask";
+    d0.innerHTML = '<div class="csbox notibox" role="dialog" aria-modal="true" aria-label="限时体验说明">'
+      + '<button class="csx" id="authX" type="button" aria-label="关闭">×</button>'
+      + '<div class="csseal">启明</div>'
+      + '<div class="cst">限时体验 · 穿搭配色</div>'
+      + '<div class="css" style="margin-top:12px;line-height:1.9;letter-spacing:.5px;font-size:12.5px">'
+      + '当前为静态展示入口，暂不支持手机号注册与个人记录留存。<br/>请向师傅获取带服务的入口完成注册，即可解锁并永久回看。</div>'
+      + '<button type="button" class="hcontact" id="authStaticOk" style="margin-top:16px">知 道 了</button></div>';
+    document.body.appendChild(d0);
+    const close0 = () => d0.remove();
+    d0.querySelector("#authX").onclick = close0;
+    d0.querySelector("#authStaticOk").onclick = close0;
+    d0.onclick = e => { if(e.target === d0) close0(); };
     return;
   }
   const old = $id("authMask"); if(old) old.remove();
@@ -4524,6 +4564,7 @@ function renderMyRecords(){
     + '</div></div>').join("");
 }
 $id("limitedFab").onclick = openLimitedPanel;
+$id("homeLimBtn").onclick = openLimitedPanel;
 $id("limClose").onclick = () => { $id("limitedPanel").style.display = "none"; };
 document.querySelectorAll("#limitedPanel [data-lim]").forEach(b => b.onclick = () => {
   const k = b.dataset.lim;
