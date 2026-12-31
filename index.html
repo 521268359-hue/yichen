@@ -659,6 +659,35 @@ body.on-home .homebar{display:none}
 #p-home .hmini{margin-top:7px;padding:9px 12px}
 #p-home .hcontact{margin-top:12px}
 #p-home .foot{padding:6px 12px 2px}
+
+/* 空间布局勘验报告 */
+.sp-rep{margin-top:12px;border:1px solid var(--line);border-radius:11px;overflow:hidden;background:rgba(24,19,17,.9)}
+.sp-rep-h{padding:9px 12px;font-family:"Songti SC","STSong",serif;font-size:13px;letter-spacing:2px;color:var(--gold-soft);
+  background:linear-gradient(90deg,rgba(185,68,56,.28),rgba(42,33,29,.5));border-bottom:1px solid var(--line)}
+.sp-item{padding:10px 12px;border-bottom:1px solid rgba(208,166,96,.12)}
+.sp-item:last-child{border-bottom:0}
+.sp-item-h{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.sp-item-h b{font-size:12.5px;color:#f3e4c8;font-weight:600}
+.sp-item-h em{font-style:normal;font-size:9.5px;padding:1px 7px;border-radius:10px;white-space:nowrap}
+.sp-item-h em.hi{color:#ffc7b5;background:rgba(185,68,56,.28);border:1px solid rgba(220,107,88,.45)}
+.sp-item-h em.mid{color:#efd6a2;background:rgba(212,168,94,.16);border:1px solid rgba(212,168,94,.35)}
+.sp-item-h em.lo{color:var(--muted);background:rgba(255,255,255,.06);border:1px solid var(--line)}
+.sp-item-r{font-size:10.5px;color:var(--gold);margin-top:4px}
+.sp-item-d{font-size:11.5px;color:#dccdb9;line-height:1.65;margin-top:4px}
+.sp-note{padding:9px 12px;font-size:10.5px;color:var(--muted);line-height:1.65;border-top:1px solid rgba(208,166,96,.12)}
+
+/* 师傅端空间勘验研判 */
+.sprevbox{max-height:86vh;overflow:auto;text-align:left}
+.sprevbox .cst{text-align:center;margin:0 0 14px;font-size:18px}
+.sprev-item{border:1px solid var(--line);border-radius:10px;padding:10px;background:rgba(20,16,14,.7);margin-bottom:10px}
+.sprev-h{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:11px;color:var(--muted)}
+.sprev-h b{color:var(--gold-soft);font-weight:600}
+.sprev-imgs{display:flex;gap:8px;margin:8px 0}
+.sprev-imgs img{width:96px;height:96px;object-fit:cover;border-radius:8px;border:1px solid var(--line)}
+.sprev-ta{width:100%;min-height:110px;background:#171210;border:1px solid var(--line);border-radius:8px;
+  color:var(--ink);padding:9px;font-size:11.5px;line-height:1.6;outline:none;resize:vertical}
+.sprev-ta:focus{border-color:var(--red-soft)}
+.sprev-item .btn{margin-top:8px;width:100%}
 /*__HOME_CSS_END__*/
 </style>
 </head>
@@ -754,6 +783,8 @@ body.on-home .homebar{display:none}
   </div>
   <div class="foot">照片仅用于本次勘验；结果仅供参考，具体以实地勘验为准。</div>
 </section>
+<!--__HOME_MODULES_END__-->
+<!--__HOME_MODULES_END__-->
 <!--__HOME_MODULES_END__-->
 <!--__HOME_MODULES_END__-->
 <!--__HOME_MODULES_END__-->
@@ -4646,16 +4677,89 @@ function initDreamMsg(){
         rd.readAsDataURL(f);
       });
     };
+    const SPACE_SC = "4ABFZJZJOC";
+    const spaceApi = () => (location.hostname.endsWith("github.io") || location.protocol === "file:")
+      ? "https://a9bd64f8d3fb2761e.app.workbuddy.host" : location.origin;
+    function contactBtn(){
+      return '<button type="button" class="btn ghost" id="spaceContact">联系师傅</button>';
+    }
+    function bindContact(){
+      const c = document.getElementById("spaceContact");
+      if(c) c.onclick = () => openContactSheet("空间布局勘验");
+    }
+    function renderSpaceReport(text){
+      const lines = String(text || "").split(/\n+/).map(x => x.trim()).filter(Boolean);
+      let h = '<div class="sp-rep"><div class="sp-rep-h">二十四山勘验记录</div>';
+      lines.forEach(ln => {
+        if(/^未入镜|^以上为/.test(ln)){ h += '<div class="sp-note">' + escHtml(ln) + '</div>'; return; }
+        const m = ln.match(/【位置】([^｜\n]*)｜?\s*【对应山向】([^｜\n]*)｜?\s*【依据】([^｜\n]*)｜?\s*【把握程度】(.+)$/);
+        if(m){
+          const lv = m[4].trim();
+          const cls = lv.indexOf("显著") >= 0 ? "hi" : lv.indexOf("存疑") >= 0 ? "lo" : "mid";
+          h += '<div class="sp-item"><div class="sp-item-h"><b>' + escHtml(m[1].trim()) +
+            '</b><em class="' + cls + '">' + escHtml(lv) + '</em></div>' +
+            '<div class="sp-item-r">对应山向：' + escHtml(m[2].trim()) + '</div>' +
+            '<div class="sp-item-d">' + escHtml(m[3].trim()) + '</div></div>';
+        } else {
+          h += '<div class="sp-item"><div class="sp-item-d">' + escHtml(ln.replace(/^\d+[.、)]\s*/, "")) + '</div></div>';
+        }
+      });
+      return h + '</div>';
+    }
+    function renderReceived(refLabel, s, n){
+      return '<div class="note">已收件：' + escHtml(refLabel) + ' · ' + escHtml(s) +
+        '（' + n + ' 张照片），正在研判，请稍候…</div>';
+    }
+    function waitReport(id, refLabel, s, n, silent){
+      let tries = 0;
+      const tick = () => {
+        fetch(spaceApi() + "/api/space/report?id=" + encodeURIComponent(id) + "&sharecode=" + SPACE_SC, {cache:"no-store"})
+          .then(r => r.json()).then(d => {
+            if(d && d.ok && d.status === "done" && d.report){
+              result.innerHTML = renderSpaceReport(d.report);
+              return;
+            }
+            if(++tries >= 12){
+              if(!silent) result.innerHTML = renderReceived(refLabel, s, n) +
+                '<div class="note">师傅正在研判，稍后重新打开本页即可查看勘验报告。</div>' + contactBtn();
+              bindContact();
+              return;
+            }
+            setTimeout(tick, 2500);
+          }).catch(() => {
+            if(!silent){ result.innerHTML = '<div class="note">网络不稳，稍后重新打开本页可查看研判结果。</div>' + contactBtn(); bindContact(); }
+          });
+      };
+      setTimeout(tick, 1800);
+    }
+    /* 刷新页面后自动取回最近一次勘验报告 */
+    try {
+      const last = localStorage.getItem("yc_space_last");
+      if(last && !result.innerHTML.trim()) waitReport(last, "", "", 0, true);
+    } catch(e){}
+
     submit.onclick = () => {
       const s = sel.value || (deg.value !== "" ? degToShan(deg.value) : "");
       if(!imgs.length){ result.innerHTML = '<div class="note">请先上传 1～2 张空间照片。</div>'; return; }
       if(!s){ result.innerHTML = '<div class="note">请先选择二十四山，或输入罗盘度数。</div>'; return; }
-      // 预留后端接口：SPACE_API 配置后改为 POST 图片与山向并渲染报告
-      result.innerHTML = '<div class="note">已记录：' + escHtml(sref === "door" ? "大门朝向" : "房间坐向") + ' · ' + escHtml(s) +
-        '（' + imgs.length + ' 张照片）。<br/>二十四山勘验服务即将开放，如需先行研判，可直接联系师傅。</div>' +
-        '<button type="button" class="btn ghost" id="spaceContact">联系师傅</button>';
-      const c = document.getElementById("spaceContact");
-      if(c) c.onclick = () => openContactSheet("空间布局勘验");
+      const refLabel = sref === "door" ? "大门朝向" : "房间坐向";
+      result.innerHTML = renderReceived(refLabel, s, imgs.length);
+      submit.disabled = true; submit.textContent = "研判中…";
+      fetch(spaceApi() + "/api/space/submit?sharecode=" + SPACE_SC, {
+        method: "POST", headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({ shan: s, sref: sref, imgs: imgs })
+      }).then(r => r.json()).then(d => {
+        if(!d || !d.ok) throw new Error((d && d.error) || "提交失败");
+        try { localStorage.setItem("yc_space_last", d.id); } catch(e){}
+        if(d.report){
+          result.innerHTML = renderSpaceReport(d.report);
+        } else {
+          waitReport(d.id, refLabel, s, imgs.length, false);
+        }
+      }).catch(() => {
+        result.innerHTML = '<div class="note">网络不稳，提交未完成，请重试或联系师傅。</div>' + contactBtn();
+        bindContact();
+      }).finally(() => { submit.disabled = false; submit.textContent = "生成二十四山勘验"; });
     };
   }
 
