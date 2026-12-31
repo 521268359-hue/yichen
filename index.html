@@ -392,6 +392,33 @@
   .bzrow .k{color:var(--muted);text-align:left;font-size:11px}
   .bzrow .v{color:#d8d0bf;word-break:break-all}
   .bzrow .v b{color:var(--gold-soft);font-weight:600}
+  /* 专业细盘（可下拉展开） */
+  .bzfine{margin:10px 0 12px;border:1px solid rgba(208,166,96,.34);border-radius:11px;overflow:hidden;background:var(--card2)}
+  .bzfine-btn{width:100%;display:flex;align-items:center;gap:8px;padding:10px 12px;border:0;cursor:pointer;font-family:inherit;
+    background:linear-gradient(135deg,rgba(163,44,32,.24),rgba(208,166,96,.10));color:var(--gold-soft);text-align:left}
+  .bzfine-btn b{font-family:"Songti SC",serif;font-size:13.5px;letter-spacing:2px;white-space:nowrap}
+  .bzfine-btn small{flex:1;color:var(--muted);font-size:10px;line-height:1.45}
+  .bzfine-btn em{font-style:normal;color:var(--gold-soft);font-size:15px;transition:transform .2s}
+  .bzfine.open .bzfine-btn em{transform:rotate(180deg)}
+  .bzfine-body{border-top:1px solid var(--line);padding:10px 11px 12px}
+  .fsec{margin-bottom:11px}
+  .fsec:last-child{margin-bottom:0}
+  .fsec-h{display:flex;align-items:center;gap:7px;font-family:"Songti SC",serif;font-size:12px;color:var(--gold-soft);letter-spacing:1.5px;margin-bottom:6px}
+  .fsec-h::before{content:"";width:2px;height:11px;background:var(--red-soft);border-radius:1px}
+  .fgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+  .fgrid4{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+  .fcell{background:#191312;border:1px solid var(--line);border-radius:8px;padding:7px 6px;text-align:center;font-size:11px;color:#d8d0bf;min-width:0}
+  .fcell span{display:block;color:var(--muted);font-size:10px;margin-bottom:3px}
+  .fcell b{color:var(--gold-soft);font-size:12px;display:block}
+  .fss{display:flex;flex-wrap:wrap;gap:3px;justify-content:center;margin-top:4px}
+  .fss i{font-style:normal;font-size:9.5px;padding:1px 4px;border-radius:7px;border:1px solid rgba(208,166,96,.28);color:#e4cfa4;background:rgba(208,166,96,.08)}
+  .fss i.ji{color:#e0a99c;border-color:rgba(190,90,75,.35);background:rgba(163,44,32,.12)}
+  .flist{font-size:11px;color:#d8d0bf;line-height:1.75}
+  .flist .lab{color:var(--muted);display:inline-block;min-width:56px}
+  .ftags{display:flex;flex-wrap:wrap;gap:5px}
+  .ftags span{font-size:10px;padding:2px 6px;border-radius:8px;background:rgba(208,166,96,.08);border:1px solid rgba(208,166,96,.22);color:#e4cfa4}
+  .ftags span.hi{color:#f0c8a0;border-color:rgba(226,186,118,.5);background:rgba(163,44,32,.18)}
+  .fnote{font-size:9.8px;color:var(--muted);line-height:1.6;margin-top:6px}
   .bzwx{display:grid;gap:5px;margin-top:4px}
   .bzwx .row{display:flex;align-items:center;gap:8px;font-size:12px}
   .bzwx .nm{width:18px;flex:none;color:var(--gold-soft);font-weight:600}
@@ -3640,6 +3667,227 @@ function calcBazi(y, m, d, hh, mi, sex){
 }
 function pgBranch(pillars){ return pillars[1].branch; }
 
+/* ================= 专业细盘（神煞 / 胎元命宫 / 人元司令 / 刑冲合害 / 称骨 / 大运星运神煞） ================= */
+const HE6 = { "子":"丑","丑":"子","寅":"亥","亥":"寅","卯":"戌","戌":"卯","辰":"酉","酉":"辰","巳":"申","申":"巳","午":"未","未":"午" };
+const HAI6 = { "子":"未","未":"子","丑":"午","午":"丑","寅":"巳","巳":"寅","卯":"辰","辰":"卯","申":"亥","亥":"申","酉":"戌","戌":"酉" };
+const GANHE5 = { "甲":"己","己":"甲","乙":"庚","庚":"乙","丙":"辛","辛":"丙","丁":"壬","壬":"丁","戊":"癸","癸":"戊" };
+const GANHE_WX = { "甲":"土","己":"土","乙":"金","庚":"金","丙":"水","辛":"水","丁":"木","壬":"木","戊":"火","癸":"火" };
+const GANCHONG = { "甲":"庚","庚":"甲","乙":"辛","辛":"乙","丙":"壬","壬":"丙","丁":"癸","癸":"丁" };
+const SANHE3 = [["申","子","辰","水"],["亥","卯","未","木"],["寅","午","戌","火"],["巳","酉","丑","金"]];
+const SANHUI3 = [["寅","卯","辰","木"],["巳","午","未","火"],["申","酉","戌","金"],["亥","子","丑","水"]];
+const XING3 = [["寅","巳","申"],["丑","未","戌"]];
+const ZIXING = ["辰","午","酉","亥"];
+const SS_TIANYI = { "甲":["丑","未"],"戊":["丑","未"],"庚":["丑","未"],"乙":["子","申"],"己":["子","申"],
+  "丙":["亥","酉"],"丁":["亥","酉"],"壬":["卯","巳"],"癸":["卯","巳"],"辛":["寅","午"] };
+const SS_WENCHANG = { "甲":"巳","乙":"午","丙":"申","丁":"酉","戊":"申","己":"酉","庚":"亥","辛":"子","壬":"寅","癸":"卯" };
+const SS_LU = { "甲":"寅","乙":"卯","丙":"巳","丁":"午","戊":"巳","己":"午","庚":"申","辛":"酉","壬":"亥","癸":"子" };
+const SS_YANGREN = { "甲":"卯","乙":"寅","丙":"午","丁":"巳","戊":"午","己":"巳","庚":"酉","辛":"申","壬":"子","癸":"亥" };
+const SS_JINYU = { "甲":"辰","乙":"巳","丙":"未","丁":"申","戊":"未","己":"申","庚":"戌","辛":"亥","壬":"丑","癸":"寅" };
+const SS_YIMA = { "申":"寅","子":"寅","辰":"寅","寅":"申","午":"申","戌":"申","巳":"亥","酉":"亥","丑":"亥","亥":"巳","卯":"巳","未":"巳" };
+const SS_TAOHUA = { "申":"酉","子":"酉","辰":"酉","寅":"卯","午":"卯","戌":"卯","巳":"午","酉":"午","丑":"午","亥":"子","卯":"子","未":"子" };
+const SS_JIANGXING = { "申":"子","子":"子","辰":"子","寅":"午","午":"午","戌":"午","巳":"酉","酉":"酉","丑":"酉","亥":"卯","卯":"卯","未":"卯" };
+const SS_HUAGAI = { "申":"辰","子":"辰","辰":"辰","寅":"戌","午":"戌","戌":"戌","巳":"丑","酉":"丑","丑":"丑","亥":"未","卯":"未","未":"未" };
+const SS_JIESHA = { "申":"巳","子":"巳","辰":"巳","寅":"亥","午":"亥","戌":"亥","巳":"寅","酉":"寅","丑":"寅","亥":"申","卯":"申","未":"申" };
+const SS_WANGSHEN = { "申":"亥","子":"亥","辰":"亥","寅":"巳","午":"巳","戌":"巳","巳":"申","酉":"申","丑":"申","亥":"寅","卯":"寅","未":"寅" };
+const SS_GUCHEN = { "亥":"寅","子":"寅","丑":"寅","寅":"巳","卯":"巳","辰":"巳","巳":"申","午":"申","未":"申","申":"亥","酉":"亥","戌":"亥" };
+const SS_GUASU = { "亥":"戌","子":"戌","丑":"戌","寅":"丑","卯":"丑","辰":"丑","巳":"辰","午":"辰","未":"辰","申":"未","酉":"未","戌":"未" };
+const SS_HONGLUAN = { "子":"卯","丑":"寅","寅":"丑","卯":"子","辰":"亥","巳":"戌","午":"酉","未":"申","申":"未","酉":"午","戌":"巳","亥":"辰" };
+const SS_TIANDE = { "寅":"丁","卯":"申","辰":"壬","巳":"辛","午":"亥","未":"甲","申":"癸","酉":"寅","戌":"丙","亥":"乙","子":"巳","丑":"庚" };
+const SS_YUEDE = { "寅":"丙","午":"丙","戌":"丙","申":"壬","子":"壬","辰":"壬","亥":"甲","卯":"甲","未":"甲","巳":"庚","酉":"庚","丑":"庚" };
+const SS_KUIGANG = ["庚辰","庚戌","壬辰","戊戌"];
+const SS_YINCHA = ["丙子","丁丑","戊寅","辛卯","壬辰","癸巳","丙午","丁未","戊申","辛酉","壬戌","癸亥"];
+const SS_SHILING = ["甲辰","乙亥","丙辰","丁酉","戊午","庚戌","庚寅","辛亥","壬寅","癸未"];
+const SS_RIGUI = ["丁酉","丁亥","癸巳","癸卯"];
+const SS_RIDE = ["甲寅","丙辰","戊辰","庚辰","壬戌"];
+const CG_YEAR = {
+  "甲子":1.2,"丙子":1.6,"戊子":1.5,"庚子":0.7,"壬子":0.5,
+  "乙丑":0.9,"丁丑":0.8,"己丑":0.7,"辛丑":0.7,"癸丑":0.7,
+  "丙寅":0.6,"戊寅":0.8,"庚寅":0.9,"壬寅":0.9,"甲寅":1.2,
+  "丁卯":0.7,"己卯":1.9,"辛卯":1.2,"癸卯":1.2,"乙卯":0.8,
+  "戊辰":1.2,"庚辰":1.2,"壬辰":1.0,"甲辰":0.8,"丙辰":0.8,
+  "己巳":0.5,"辛巳":0.6,"癸巳":0.7,"乙巳":0.7,"丁巳":0.6,
+  "庚午":0.9,"壬午":0.8,"甲午":1.5,"丙午":1.3,"戊午":1.9,
+  "辛未":0.8,"癸未":0.7,"乙未":0.6,"丁未":0.5,"己未":0.6,
+  "壬申":0.7,"甲申":0.5,"丙申":0.5,"戊申":1.4,"庚申":0.8,
+  "癸酉":0.8,"乙酉":1.5,"丁酉":1.4,"己酉":0.5,"辛酉":1.6,
+  "甲戌":1.5,"丙戌":0.6,"戊戌":1.4,"庚戌":0.9,"壬戌":1.0,
+  "乙亥":0.9,"丁亥":1.6,"己亥":0.9,"辛亥":1.7,"癸亥":0.6
+};
+const CG_MONTH = [0.6,0.7,1.8,0.9,0.5,1.6,0.9,1.5,1.8,0.8,0.9,0.5];
+const CG_DAY = [0.5,1.0,0.8,1.5,1.6,1.5,0.8,1.6,0.8,1.6,0.9,1.7,0.8,1.7,1.0,0.8,0.9,1.8,0.5,1.5,1.0,0.9,0.8,0.9,1.5,1.8,0.7,0.8,1.6,0.6];
+const CG_HOUR = { "子":1.6,"丑":0.6,"寅":0.7,"卯":1.0,"辰":0.9,"巳":1.6,"午":1.0,"未":0.8,"申":0.8,"酉":0.9,"戌":0.6,"亥":0.6 };
+function cgTxt(v){ const q = Math.round(v * 10); return Math.floor(q / 10) + "两" + (q % 10 ? (q % 10) + "钱" : ""); }
+
+function shenshaOf(bx){
+  const P = bx.pillars, yG = bx.yg[0], dG = bx.dayGan, yB = bx.yg[1], mB = bx.mg[1];
+  const bAll = P.map(p => p.branch);
+  const per = P.map(() => []);
+  const add = (i, n, g) => { if(i >= 0 && !per[i].some(x => x.n === n)) per[i].push({ n, g }); };
+  const addBr = (n, g, zs) => { (Array.isArray(zs) ? zs : [zs]).forEach(z => bAll.forEach((b, i) => { if(b === z) add(i, n, g); })); };
+  const addGan = (n, g, gs) => { (Array.isArray(gs) ? gs : [gs]).forEach(gz => P.forEach((p, i) => { if(p.stem === gz) add(i, n, g); })); };
+  /* 以日干起 */
+  addBr("天乙贵人", true, SS_TIANYI[dG]);
+  addBr("文昌贵人", true, SS_WENCHANG[dG]);
+  addBr("禄神", true, SS_LU[dG]);
+  addBr("羊刃", false, SS_YANGREN[dG]);
+  addBr("金舆", true, SS_JINYU[dG]);
+  /* 以年干起 */
+  addBr("天乙·年", true, SS_TIANYI[yG]);
+  /* 以年支起 */
+  addBr("驿马", true, SS_YIMA[yB]);
+  addBr("桃花", true, SS_TAOHUA[yB]);
+  addBr("将星", true, SS_JIANGXING[yB]);
+  addBr("华盖", true, SS_HUAGAI[yB]);
+  addBr("劫煞", false, SS_JIESHA[yB]);
+  addBr("亡神", false, SS_WANGSHEN[yB]);
+  addBr("孤辰", false, SS_GUCHEN[yB]);
+  addBr("寡宿", false, SS_GUASU[yB]);
+  addBr("红鸾", true, SS_HONGLUAN[yB]);
+  addBr("天喜", true, CHONG[SS_HONGLUAN[yB]]);
+  /* 以月支起 */
+  addGan("天德贵人", true, SS_TIANDE[mB]);
+  addGan("月德贵人", true, SS_YUEDE[mB]);
+  per.forEach(arr => arr.sort((a, b) => (b.g ? 1 : 0) - (a.g ? 1 : 0)));
+  const special = [];
+  const dgz = bx.dg;
+  if(SS_KUIGANG.includes(dgz)) special.push("魁罡日");
+  if(SS_YINCHA.includes(dgz)) special.push("阴差阳错日");
+  if(SS_SHILING.includes(dgz)) special.push("十灵日");
+  if(SS_RIGUI.includes(dgz)) special.push("日贵格");
+  if(SS_RIDE.includes(dgz)) special.push("日德");
+  if(["丙午","戊午","壬子"].includes(dgz)) special.push("日刃");
+  return { per, special };
+}
+
+function palaceOf(bx){
+  const mg = bx.mg, yG = bx.yg[0];
+  const tai = GAN[(GAN.indexOf(mg[0]) + 1) % 10] + ZHI[(ZHI.indexOf(mg[1]) + 3) % 12];
+  const mNo = (ZHI.indexOf(bx.pillars[1].branch) - 2 + 12) % 12 + 1;
+  const hNo = ZHI.indexOf(bx.pillars[3].branch) + 1;
+  const sum = mNo + hNo;
+  const mIdx = sum <= 14 ? 14 - sum : 26 - sum;
+  const mingZ = ZHI[(mIdx + 1) % 12];
+  const startG = GAN.indexOf(WUHUDUN[yG]);
+  const ganAt = z => GAN[(startG + ((ZHI.indexOf(z) - 2 + 12) % 12)) % 10];
+  const ming = ganAt(mingZ) + mingZ;
+  const shenZ = CHONG[mingZ];
+  return { tai, ming, shen: ganAt(shenZ) + shenZ };
+}
+
+function lingOf(bx){
+  const ts = Date.UTC(bx.y, bx.m - 1, bx.d, bx.hh, bx.mi);
+  const days = bx.jie ? Math.max(0, (ts - bx.jie.ts) / 86400000) : 0;
+  const hid = HIDDEN[bx.pillars[1].branch];
+  const seg = hid.length === 1 ? [[hid[0], 15]] : hid.length === 2 ? [[hid[0], 10], [hid[1], 5]] : [[hid[0], 7], [hid[1], 5], [hid[2], 3]];
+  let acc = 0, cur = seg[0][0], part = "本气", dur = seg[0][1];
+  for(let i = 0; i < seg.length; i++){
+    acc += seg[i][1];
+    if(days < acc || i === seg.length - 1){ cur = seg[i][0]; part = ["本气","中气","余气"][i]; dur = seg[i][1]; break; }
+  }
+  return { days: Math.round(days * 10) / 10, cur, part, dur,
+    segTxt: seg.map((x, i) => x[0] + "（" + ["本气","中气","余气"][i] + x[1] + "日）").join(" · "),
+    jieTxt: bzTermText(bx.jie) };
+}
+
+function relationOf(bx){
+  const P = bx.pillars, S = P.map(p => p.stem), B = P.map(p => p.branch);
+  const out = {};
+  const push = (k, v) => { if(!out[k]) out[k] = []; if(!out[k].includes(v)) out[k].push(v); };
+  for(let i = 0; i < 4; i++) for(let j = i + 1; j < 4; j++){
+    const a = P[i].label[0] + P[j].label[0];
+    if(GANHE5[S[i]] === S[j]) push("天干合", S[i] + S[j] + "合" + GANHE_WX[S[i]] + "（" + a + "）");
+    if(GANCHONG[S[i]] === S[j]) push("天干冲", S[i] + S[j] + "相冲（" + a + "）");
+    if(HE6[B[i]] === B[j]) push("地支合", B[i] + B[j] + "合（" + a + "）");
+    if(CHONG[B[i]] === B[j]) push("地支冲", B[i] + B[j] + "相冲（" + a + "）");
+    if(HAI6[B[i]] === B[j]) push("地支害", B[i] + B[j] + "相害（" + a + "）");
+    if((B[i] === "子" && B[j] === "卯") || (B[i] === "卯" && B[j] === "子")) push("地支刑", "子卯无礼之刑（" + a + "）");
+    if(ZIXING.includes(B[i]) && B[i] === B[j]) push("地支刑", B[i] + B[i] + "自刑（" + a + "）");
+    for(const g of XING3){
+      const uniq = [...new Set(B)];
+      if(g.every(z => uniq.includes(z))) push("地支刑", g.join("") + "三刑俱全");
+    }
+  }
+  for(const g of SANHE3){ const uniq = [...new Set(B)]; if(g.slice(0, 3).every(z => uniq.includes(z))) push("三合局", g.slice(0, 3).join("") + "合" + g[3]); }
+  for(const g of SANHUI3){ const uniq = [...new Set(B)]; if(g.slice(0, 3).every(z => uniq.includes(z))) push("三会方", g.slice(0, 3).join("") + "会" + g[3]); }
+  return out;
+}
+
+function chengguOf(bx){
+  let lu = bx.lunar;
+  if(bx.hh >= 23 && lu){
+    const nd = new Date(Date.UTC(bx.y, bx.m - 1, bx.d) + 86400000);
+    lu = solarToLunar(nd.getUTCFullYear(), nd.getUTCMonth() + 1, nd.getUTCDate()) || lu;
+  }
+  const y = +(CG_YEAR[bx.yg] || 0);
+  let mo = 0;
+  if(lu){
+    let lm = lu.m;
+    if(lu.leap && lu.d > 15) lm = lm % 12 + 1;
+    mo = +(CG_MONTH[lm - 1] || 0);
+  }
+  const day = lu ? +(CG_DAY[lu.d - 1] || 0) : 0;
+  const hr = +(CG_HOUR[bx.pillars[3].branch] || 0);
+  return { y, mo, day, hr, total: Math.round((y + mo + day + hr) * 10) / 10 };
+}
+
+function finePanelHtml(bx){
+  const pal = palaceOf(bx), ling = lingOf(bx), rel = relationOf(bx), cg = chengguOf(bx), ss = shenshaOf(bx);
+  let h = '<div class="fsec"><div class="fsec-h">胎元 · 命宫 · 身宫</div><div class="fgrid">'
+    + '<div class="fcell"><span>胎元</span><b>' + esc(pal.tai) + '</b><small style="color:var(--muted);font-size:9.5px">月干进一·支进三</small></div>'
+    + '<div class="fcell"><span>命宫</span><b>' + esc(pal.ming) + '</b><small style="color:var(--muted);font-size:9.5px">月时合数起宫</small></div>'
+    + '<div class="fcell"><span>身宫</span><b>' + esc(pal.shen) + '</b><small style="color:var(--muted);font-size:9.5px">命宫对冲</small></div>'
+    + '</div></div>';
+
+  h += '<div class="fsec"><div class="fsec-h">神煞细盘</div><div class="fgrid4">';
+  bx.pillars.forEach((p, i) => {
+    h += '<div class="fcell"><span>' + p.label + ' ' + p.gz + '</span><b>' + esc(p.zhugod) + '</b>'
+      + '<div class="fss">' + (ss.per[i].length
+        ? ss.per[i].map(x => '<i class="' + (x.g ? '' : 'ji') + '">' + esc(x.n) + '</i>').join('')
+        : '<i>—</i>') + '</div></div>';
+  });
+  h += '</div>' + (ss.special.length
+    ? '<div class="ftags" style="margin-top:6px">' + ss.special.map(x => '<span class="hi">' + esc(x) + '</span>').join('') + '</div>' : '')
+    + '<div class="fnote">以日干、年干、年支、月支通行口诀排定；各派取用略有出入，仅作参考。</div></div>';
+
+  h += '<div class="fsec"><div class="fsec-h">人元司令 · 月令分用</div><div class="flist">'
+    + '<div><span class="lab">交节</span>' + esc(ling.jieTxt) + ' 后第 ' + ling.days + ' 天 · 月令 ' + bx.pillars[1].branch + '</div>'
+    + '<div><span class="lab">司令</span><b style="color:var(--gold-soft)">' + esc(ling.cur) + '</b>（' + ling.part + '，约 ' + ling.dur + ' 日）</div>'
+    + '<div><span class="lab">分用</span>' + esc(ling.segTxt) + '</div>'
+    + '</div><div class="fnote">按节后 7/5/3 日粗略分段（两藏 10/5、一藏 15），各派分日用事略有出入。</div></div>';
+
+  h += '<div class="fsec"><div class="fsec-h">干支刑冲合害</div>';
+  const rkeys = Object.keys(rel);
+  h += rkeys.length
+    ? '<div class="flist">' + rkeys.map(k => '<div><span class="lab">' + esc(k) + '</span>' + esc(rel[k].join("；")) + '</div>').join('') + '</div>'
+    : '<div class="flist" style="color:var(--muted)">四柱干支间未见明显合冲刑害。</div>';
+  h += '</div>';
+
+  h += '<div class="fsec"><div class="fsec-h">袁天罡称骨</div><div class="fgrid4">'
+    + '<div class="fcell"><span>年柱</span><b>' + cgTxt(cg.y) + '</b></div>'
+    + '<div class="fcell"><span>农历月</span><b>' + cgTxt(cg.mo) + '</b></div>'
+    + '<div class="fcell"><span>农历日</span><b>' + cgTxt(cg.day) + '</b></div>'
+    + '<div class="fcell"><span>时辰</span><b>' + cgTxt(cg.hr) + '</b></div>'
+    + '</div><div class="flist" style="margin-top:7px"><span class="lab">合计骨重</span><b style="color:var(--gold-soft);font-size:14px">' + cgTxt(cg.total) + '</b></div>'
+    + '<div class="fnote">按农历年月日时与通行称骨表折算；称骨属民俗歌诀，各版本略有出入，仅作民俗参看。</div></div>';
+
+  const yunTags = bx.yun.list.map(y => {
+    const zb = y.branch, yb = bx.yg[1], marks = [];
+    if((SS_TIANYI[bx.dayGan] || []).includes(zb)) marks.push("天乙");
+    if(SS_YIMA[yb] === zb) marks.push("驿马");
+    if(SS_TAOHUA[yb] === zb) marks.push("桃花");
+    if(SS_JIANGXING[yb] === zb) marks.push("将星");
+    if(SS_HUAGAI[yb] === zb) marks.push("华盖");
+    if(SS_WENCHANG[bx.dayGan] === zb) marks.push("文昌");
+    if(SS_LU[bx.dayGan] === zb) marks.push("禄神");
+    if(SS_YANGREN[bx.dayGan] === zb) marks.push("羊刃");
+    return '<span class="' + (y.current ? 'hi' : '') + '">' + y.gz + ' · ' + y.terrain
+      + (marks.length ? ' · ' + esc(marks.join("、")) : '') + '</span>';
+  }).join('');
+  h += '<div class="fsec"><div class="fsec-h">大运星运 · 神煞</div><div class="ftags">' + yunTags + '</div>'
+    + '<div class="fnote">星运以日主对照大运地支排十二长生，神煞以年支、日干起，当前大运高亮。</div></div>';
+  return h;
+}
+
 function relElement(dayWx, rel){
   if(rel === "比劫") return dayWx;
   if(rel === "食伤") return SHENG[dayWx];
@@ -3839,6 +4087,9 @@ function renderBazi(){
   h += '<div class="bzrow"><span class="k">自坐</span>' + bx.pillars.map(p => '<span class="v">' + p.selfTerrain + '</span>').join("") + '</div>';
   h += '<div class="bzrow"><span class="k">空亡</span>' + bx.pillars.map(p => '<span class="v">' + (p.kong.join("") || "—") + '</span>').join("") + '</div>';
   h += '</div>';
+  h += '<div class="bzfine" id="bzFine"><button type="button" class="bzfine-btn" id="bzFineBtn">'
+    + '<b>专业细盘</b><small><span style="white-space:nowrap">神煞 · 胎元命宫 · 司令</span> <span style="white-space:nowrap">· 刑冲合害 · 称骨</span></small><em>▾</em></button>'
+    + '<div class="bzfine-body" id="bzFineBody" style="display:none">' + finePanelHtml(bx) + '</div></div>';
   const wxColor = { "木":"#6fa87f", "火":"#d46252", "土":"#c9a15a", "金":"#d8c8b4", "水":"#6f9fc4" };
   h += '<div class="nmsection"><h3>五行力量</h3><div class="bzwx">';
   for(const el of ["木","火","土","金","水"]){
@@ -3916,6 +4167,12 @@ function renderBazi(){
   box.innerHTML = h;
   bindBrandCard();
   $id("saveBaziBtn").onclick = saveCurrentBazi;
+  $id("bzFineBtn").onclick = () => {
+    const fin = $id("bzFine"), body = $id("bzFineBody");
+    const open = !fin.classList.contains("open");
+    fin.classList.toggle("open", open);
+    body.style.display = open ? "" : "none";
+  };
   box.querySelectorAll(".bzyun button[data-yi]").forEach(btn => {
     btn.onclick = () => openYunModal(bx, +btn.dataset.yi);
   });
@@ -3932,6 +4189,9 @@ function renderBazi(){
     + (bzMode === "shaoweihua" && bzLiunian(bx)
       ? '\n近岁简括：' + bzLiunian(bx).rows.map(x => x.y + x.gz + "（" + x.mood + "）").join("、") + '，只作参看'
       : '')
+    + '\n胎元命宫：胎元 ' + palaceOf(bx).tai + ' · 命宫 ' + palaceOf(bx).ming + ' · 身宫 ' + palaceOf(bx).shen
+    + '｜称骨 ' + cgTxt(chengguOf(bx).total)
+    + '\n神煞：' + shenshaOf(bx).per.map((arr, i) => bx.pillars[i].label + (arr.length ? arr.map(x => x.n).join("、") : "无")).join("；")
     + '\n按节气交接自动排盘，仅供参考\n' + brandCopyText();
   $id("copyBz").onclick = () => copyText(text);
   track("query", { module: "八字排盘", detail: (nameTxt ? nameTxt + " " : "") + dateStr + " " + timeStr + " · " + (bzSex === "male" ? "男" : "女"),
