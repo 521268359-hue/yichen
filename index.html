@@ -1335,11 +1335,20 @@ header.ny-on .orn .st{filter:drop-shadow(0 0 9px rgba(238,196,126,.65))}
 @keyframes tbPop{0%{box-shadow:0 0 0 0 rgba(255,215,130,.75)}
   100%{box-shadow:0 0 0 12px rgba(255,215,130,0)}}
 
-/* 财神殿：多位财神同堂 */
-.th-pantheon{display:none;margin-top:12px}
-.ph-h{font-size:10px;letter-spacing:2px;color:#f4d49b;text-align:center;margin-bottom:7px}
-.ph-h span{display:inline-block;margin-left:6px;font-size:8.5px;letter-spacing:.5px;color:#c8a77b}
-.ph-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}
+/* 财神殿：多位财神同堂（默认一行紧凑名录条，按需展开） */
+.th-pantheon{display:none;margin-top:9px}
+.ph-h{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
+.ph-h span{font-size:9.5px;letter-spacing:1.4px;color:#f4d49b}
+.ph-more{flex:none;padding:3px 8px;border-radius:99px;cursor:pointer;font-family:inherit;
+  font-size:8.5px;color:#f6d9a2;background:rgba(120,46,26,.46);border:1px solid rgba(238,190,112,.4)}
+.ph-strip{display:flex;gap:5px;overflow-x:auto;white-space:nowrap;padding-bottom:2px;scrollbar-width:none}
+.ph-strip::-webkit-scrollbar{display:none}
+.ph-chip{flex:none;padding:4px 8px;border-radius:99px;font-size:8.5px;color:#d5b58a;
+  background:linear-gradient(180deg,rgba(118,42,26,.42),rgba(56,18,13,.5));
+  border:1px solid rgba(238,190,112,.28)}
+.ph-chip b{color:#ffe2ac;font-weight:600;margin-right:4px}
+.ph-detail{display:none;grid-template-columns:repeat(2,1fr);gap:6px;margin-top:8px}
+.th-pantheon.open .ph-detail{display:grid}
 .ph-card{padding:7px 8px;border-radius:10px;background:linear-gradient(180deg,rgba(122,42,26,.5),rgba(58,18,13,.56));
   border:1px solid rgba(238,190,112,.34)}
 .ph-card b{display:block;font-size:11px;color:#ffe2ac;letter-spacing:.8px}
@@ -1798,7 +1807,6 @@ header.ny-on .orn .st{filter:drop-shadow(0 0 9px rgba(238,196,126,.65))}
         <div class="th-meta" id="thMeta"></div>
       </div>
       <div class="th-bond" id="thBond"></div>
-      <div class="th-pantheon" id="thPantheon"></div>
       <div class="th-taisui" id="thTaisui"></div>
       <div class="th-line"></div>
       <div class="th-ops">
@@ -1811,6 +1819,7 @@ header.ny-on .orn .st{filter:drop-shadow(0 0 9px rgba(238,196,126,.65))}
         <div class="th-smoke"></div>
       </div>
       <div class="th-receipt" id="thReceipt"></div>
+      <div class="th-pantheon" id="thPantheon"></div>
       <div class="th-bar"><b>功 德 榜<span id="thBarName"></span></b>
         <div class="th-tools"><span id="thLeft" style="font-size:9px;color:#b5926d"></span>
           <button type="button" class="th-mini" id="thDanmuToggle">收起弹幕</button></div>
@@ -8282,7 +8291,7 @@ const TEMPLE_HALLS = [
    d:"寻声赴感 · 救苦救难 · 消灾解厄", b:"十一月十一 · 太乙救苦天尊圣诞", yi:"祈消灾解厄 · 身心安宁",
    img:"hall-jiuku", x:78, y:29, tone:"bowl", c:"#cfe3d6"},
   {k:"caishen", n:"财神殿", hall:"玄坛宝殿 · 财神殿", s:"五路财神 · 文武诸真",
-   d:"赵公明 · 关圣帝君 · 比干 · 范蠡 · 五路财神同堂", b:"三月十五 · 赵公明圣诞", yi:"开市求财 · 事业兴旺",
+   d:"赵公明统帅五路 · 文武诸真同堂", b:"三月十五 · 赵公明圣诞", yi:"开市求财 · 事业兴旺",
    img:"hall-caishen", x:50, y:40, tone:"zhong", c:"#e8b860",
    pant:[
      ["赵公明","中路正财神 · 玄坛真君","统帅五路，招财进宝，镇宅纳福"],
@@ -8428,7 +8437,7 @@ const TM_BOND_LEVELS = [[0,"初结香缘"],[10,"诚心敬奉"],[30,"香火渐盛
 const TM_BOND_DAY_MAX = 20;
 
 function templeImgUrl(name){
-  const v = "?v=20270101u";
+  const v = "?v=20270101v";
   return STATIC_HOST ? ("https://521268359-hue.github.io/yichen/img/" + name + ".webp" + v) : ("img/" + name + ".webp" + v);
 }
 function templeHall(k){ return TEMPLE_HALLS.find(x => x.k === k) || TEMPLE_HALLS[3]; }
@@ -8643,8 +8652,13 @@ function tmRenderPantheon(h){
     box.innerHTML = ""; box.style.display = "none"; return;
   }
   box.style.display = "block";
-  box.innerHTML = '<div class="ph-h">诸 位 财 神 同 堂 <span>五路 · 文武 · 共祀纳福</span></div>'
-    + '<div class="ph-grid">' + h.pant.map(p =>
+  box.classList.remove("open");
+  box.innerHTML = '<div class="ph-h"><span>诸 位 财 神 同 堂 · 五路文武</span>'
+    + '<button type="button" class="ph-more">展开名录 ▾</button></div>'
+    + '<div class="ph-strip">' + h.pant.map(p =>
+      '<span class="ph-chip"><b>' + esc(p[0]) + '</b>' + esc(String(p[1]).split("·")[0].trim()) + '</span>'
+    ).join("") + '</div>'
+    + '<div class="ph-detail">' + h.pant.map(p =>
       '<div class="ph-card"><b>' + esc(p[0]) + '</b><small>' + esc(p[1]) + '</small><i>' + esc(p[2]) + '</i></div>'
     ).join("") + '</div>';
 }
@@ -8924,6 +8938,15 @@ function tmInitEvents(){
   const lm = $id("templeLeave");
   if(lm) lm.onclick = e => { if(e.target === lm) tmLeaveClose(); };
   const ls = $id("tlSubmit"); if(ls) ls.onclick = tmLeaveSubmit;
+  const ph = $id("thPantheon");
+  if(ph && !ph._phBound){
+    ph._phBound = true;
+    ph.addEventListener("click", e => {
+      const more = e.target.closest(".ph-more"); if(!more) return;
+      const open = ph.classList.toggle("open");
+      more.textContent = open ? "收起名录 ▴" : "展开名录 ▾";
+    });
+  }
   const pick = $id("tlPick");
   if(pick) pick.querySelectorAll("button").forEach(b => b.onclick = () => {
     pick.querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b));
@@ -8943,6 +8966,7 @@ else tmInitEvents();
 /*__ORACLE_JS_END__*/
 </script>
 
+<!-- 入场弹窗 -->
 <!-- 入场弹窗 -->
 <!-- 入场弹窗 -->
 <!-- 入场弹窗 -->
