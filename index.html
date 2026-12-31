@@ -658,6 +658,15 @@ body.on-home .homebar{display:none}
 #p-home .hspec{padding:9px 12px}
 #p-home .hmini{margin-top:7px;padding:9px 12px}
 #p-home .hcontact{margin-top:12px}
+/* 顶部并排横卡：空间布局勘验 + 特殊业务（绿圈位置） */
+.htop{display:flex;gap:9px;align-items:stretch}
+.htop>button{flex:1;min-width:0;padding:10px 10px;gap:8px}
+.htop .mi{width:32px;height:32px;border-radius:9px}
+.htop .t{min-width:0;flex:1}
+.htop .t h4{font-size:14px;letter-spacing:.5px;white-space:nowrap}
+.htop .t p{font-size:9.5px;line-height:1.4;margin-top:3px}
+.htop .ar{position:absolute;right:7px;bottom:6px;margin-left:0;font-size:12px;line-height:1}
+.htop .sf-badge2,.htop .sf-badge{right:10px}
 #p-home .foot{padding:6px 12px 2px}
 
 /* 空间布局勘验报告 */
@@ -702,10 +711,15 @@ body.on-home .homebar{display:none}
 <!--__HOME_MODULES_START__-->
 <!--__HOME_MODULES_START__-->
 <section class="page on" id="p-home">
-  <div class="hsect" style="margin-top:4px"><h3>空间布局 · 二十四山</h3><span class="l"></span><em>AI 勘验</em></div>
-  <button type="button" class="hspace" data-act="space"><span class="sf-badge2">AI</span>
-    <span class="mi"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 11l9-7 9 7M5 10v10h14V10M9 20v-6h6v6"/><path d="M12 3v2M4 5l1.5 1.5M20 5l-1.5 1.5"/></svg></span>
-    <span class="t"><h4>空间布局勘验</h4><p>一图定方位 · 看看宅中何处不妥</p></span><span class="ar">›</span></button>
+  <div class="hsect" style="margin-top:4px"><h3>空间布局 · 二十四山</h3><span class="l"></span><em>AI 勘验 · 师傅亲办</em></div>
+  <div class="htop">
+    <button type="button" class="hspace" data-act="space"><span class="sf-badge2">AI</span>
+      <span class="mi"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 11l9-7 9 7M5 10v10h14V10M9 20v-6h6v6"/><path d="M12 3v2M4 5l1.5 1.5M20 5l-1.5 1.5"/></svg></span>
+      <span class="t"><h4>空间布局勘验</h4><p>一图定方位 · 看宅中不妥</p></span><span class="ar">›</span></button>
+    <button type="button" class="hspec" data-act="spec" data-client-only="1"><span class="sf-badge">秘</span>
+      <span class="mi"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 2l4 4-4 4-4-4zM12 14l4 4-4 4-4-4zM2 12l4-4 4 4-4 4zM14 12l4-4 4 4-4 4z"/></svg></span>
+      <span class="t"><h4>特殊业务</h4><p>情缘 / 解厄 / 堪舆 · 一事一议</p></span><span class="ar">›</span></button>
+  </div>
 
   <div class="hsect"><h3>起卦择吉</h3><span class="l"></span><em>点选即用</em></div>
   <div class="mgrid">
@@ -727,12 +741,9 @@ body.on-home .homebar{display:none}
   
   
 
-  <!-- 客户版：师傅亲办 -->
+  <!-- 客户版：访客留言（特殊业务已置顶） -->
   <div data-client-only="1">
-    <div class="hsect"><h3>师傅亲办</h3><span class="l"></span></div>
-    <button type="button" class="hspec" data-act="spec"><span class="sf-badge">秘</span>
-      <span class="mi"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 2l4 4-4 4-4-4zM12 14l4 4-4 4-4-4zM2 12l4-4 4 4-4 4zM14 12l4-4 4 4-4 4z"/></svg></span>
-      <span class="t"><h4>特殊业务</h4><p>师傅亲办 · 情缘 / 解厄 / 堪舆 · 一事一议</p></span><span class="ar">›</span></button>
+    <div class="hsect"><h3>访客留言</h3><span class="l"></span><em>可匿名</em></div>
     <button type="button" class="hmini" data-act="msg"><span class="mi"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg></span>
       <span><b>访客留言</b><small>可匿名 · 可留联系方式 · 师傅可回复</small></span><span class="ar">›</span></button>
   </div>
@@ -783,6 +794,9 @@ body.on-home .homebar{display:none}
   </div>
   <div class="foot">照片仅用于本次勘验；结果仅供参考，具体以实地勘验为准。</div>
 </section>
+<!--__HOME_MODULES_END__-->
+<!--__HOME_MODULES_END__-->
+<!--__HOME_MODULES_END__-->
 <!--__HOME_MODULES_END__-->
 <!--__HOME_MODULES_END__-->
 <!--__HOME_MODULES_END__-->
