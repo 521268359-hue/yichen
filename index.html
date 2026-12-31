@@ -510,6 +510,156 @@
   .logrep + .logdel{margin-left:0}
   .lreply{margin-top:6px;font-size:12px;color:#ffdca6;line-height:1.65;padding:5px 8px;background:rgba(185,68,56,.16);border-left:2px solid var(--red-soft);border-radius:4px;word-break:break-all}
   .lreply i{font-style:normal;color:var(--muted);font-size:10.5px;margin-left:4px}
+/*__HOME_CSS_START__*/
+/* ===== 主页模块化布局（方案A） ===== */
+body{padding-bottom:24px}
+body.client-mode{padding-bottom:24px}
+body:not(.client-mode){padding-bottom:24px}
+body.hand-only{padding-bottom:92px}
+nav{display:none}
+.homebar{display:flex;align-items:center;gap:8px;margin:0 0 12px}
+.homeback{border:1px solid var(--line);background:rgba(42,33,29,.75);color:var(--gold-soft);
+  border-radius:20px;padding:5px 13px;font-size:12px;font-family:inherit;letter-spacing:1px;cursor:pointer}
+.homeback:active{opacity:.75}
+.homebar .hbt{font-family:"Songti SC","STSong",serif;font-size:14px;color:var(--muted);letter-spacing:1px}
+body.on-home .homebar{display:none}
+.hsect{display:flex;align-items:center;gap:8px;margin:14px 0 9px}
+.hsect h3{font-family:"Songti SC","STSong",serif;font-size:15px;color:var(--gold-soft);letter-spacing:2px;font-weight:600;white-space:nowrap}
+.hsect .l{flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent)}
+.hsect em{font-style:normal;font-size:10px;color:var(--muted);letter-spacing:1px}
+.mgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mod{background:linear-gradient(160deg,rgba(42,33,29,.75),rgba(30,24,22,.96));border:1px solid var(--line);
+  border-radius:12px;padding:12px;position:relative;min-height:96px;text-align:left;color:var(--ink);
+  font-family:inherit;cursor:pointer;display:block;width:100%;box-shadow:0 4px 14px rgba(0,0,0,.16)}
+.mod::before{content:"";position:absolute;inset:4px;border:1px solid rgba(212,168,94,.07);border-radius:9px;pointer-events:none}
+.mod:active{transform:scale(.985)}
+.mod .mi{width:32px;height:32px;border-radius:9px;background:rgba(212,168,94,.11);border:1px solid rgba(212,168,94,.3);
+  color:#efd6a2;display:flex;align-items:center;justify-content:center;margin-bottom:7px}
+.mod h4{font-family:"Songti SC","STSong",serif;font-size:15px;color:var(--gold-soft);letter-spacing:1px;font-weight:600;margin:0}
+.mod p{font-size:10.5px;color:var(--muted);margin:3px 0 0;line-height:1.45}
+.mod .ar{position:absolute;right:11px;top:12px;color:rgba(212,168,94,.5);font-size:14px}
+.mod.hot{background:linear-gradient(155deg,rgba(185,68,56,.26),rgba(30,24,22,.96));border-color:var(--line-red)}
+.mod.hot .mi{background:rgba(220,107,88,.16);border-color:rgba(220,107,88,.45);color:#ffd9b0}
+.mod.blue{background:linear-gradient(155deg,rgba(39,64,95,.35),rgba(30,24,22,.96));border-color:rgba(120,160,205,.32)}
+.mod.blue .mi{background:rgba(70,110,155,.18);border-color:rgba(140,180,225,.35);color:#d8e9ff}
+.mod.red{background:linear-gradient(155deg,rgba(199,48,31,.28),rgba(30,24,22,.96));border-color:rgba(220,107,88,.4)}
+.mod.red .mi{background:rgba(220,107,88,.16);border-color:rgba(220,107,88,.45);color:#ffd9b0}
+.mod.purple{background:linear-gradient(155deg,rgba(92,68,128,.32),rgba(30,24,22,.96));border-color:rgba(168,138,220,.3)}
+.mod.purple .mi{background:rgba(130,100,185,.18);border-color:rgba(180,150,230,.38);color:#e3d4ff}
+.mod.wide{grid-column:1/3;min-height:74px;display:flex;align-items:center;gap:12px;padding:11px 13px}
+.mod.wide .mi{margin:0;flex:none;width:38px;height:38px;border-radius:10px}
+.mod.wide .t h4{font-size:16px}
+.mod.wide .t p{font-size:10.5px;margin-top:3px}
+.mod.wide .ar{top:50%;transform:translateY(-50%)}
+.hspace{position:relative;background:linear-gradient(135deg,rgba(192,39,29,.68),rgba(110,44,86,.42) 55%,rgba(42,24,20,.97));
+  border:1.5px solid #e8c88a;border-radius:13px;padding:11px 13px;display:flex;align-items:center;gap:12px;
+  box-shadow:0 8px 22px rgba(160,40,30,.22);color:#ffeccd;font-family:inherit;text-align:left;cursor:pointer;width:100%}
+.hspace::before{content:"";position:absolute;inset:4px;border:1px solid rgba(255,231,176,.2);border-radius:10px;pointer-events:none}
+.hspace:active{transform:scale(.985)}
+.hspace .sf-badge2{position:absolute;top:-9px;right:12px;width:32px;height:20px;border-radius:10px;
+  background:linear-gradient(135deg,#ffe7b0,#d9a44e);color:#6d1410;font-size:9.5px;font-weight:800;
+  display:flex;align-items:center;justify-content:center;border:1px solid #fff3d6;letter-spacing:1px}
+.hspace .mi{width:38px;height:38px;border-radius:10px;background:rgba(255,225,165,.15);border:1px solid rgba(255,225,165,.45);
+  color:#ffe7b8;display:flex;align-items:center;justify-content:center;flex:none}
+.hspace .t h4{font-family:"Songti SC","STSong",serif;font-size:15.5px;color:#ffeccd;letter-spacing:1.5px;font-weight:600;margin:0}
+.hspace .t p{font-size:10px;color:#f2d3b0;margin-top:3px}
+.hspace .ar{margin-left:auto;color:#f7ddab;font-size:15px}
+.hspec{position:relative;background:linear-gradient(135deg,rgba(192,39,29,.62),rgba(120,22,16,.45) 58%,rgba(42,24,20,.96));
+  border:1.5px solid #e8c88a;border-radius:13px;padding:11px 13px;display:flex;align-items:center;gap:12px;
+  box-shadow:0 6px 20px rgba(150,30,20,.22);color:#ffeccd;font-family:inherit;text-align:left;cursor:pointer;width:100%}
+.hspec::before{content:"";position:absolute;inset:4px;border:1px solid rgba(255,231,176,.22);border-radius:10px;pointer-events:none}
+.hspec:active{transform:scale(.985)}
+.hspec .sf-badge{position:absolute;top:-9px;right:12px;width:24px;height:24px;border-radius:50%;
+  background:linear-gradient(135deg,#ffe7b0,#d9a44e);color:#6d1410;font-family:"Songti SC","STSong",serif;
+  font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;border:1px solid #fff3d6}
+.hspec .mi{width:38px;height:38px;border-radius:10px;background:rgba(255,225,165,.15);border:1px solid rgba(255,225,165,.45);
+  color:#ffe7b8;display:flex;align-items:center;justify-content:center;flex:none}
+.hspec .t h4{font-family:"Songti SC","STSong",serif;font-size:15.5px;color:#ffeccd;letter-spacing:1.5px;font-weight:600;margin:0}
+.hspec .t p{font-size:10px;color:#f2d3b0;margin-top:3px}
+.hspec .ar{margin-left:auto;color:#f7ddab;font-size:15px}
+.hmini{background:linear-gradient(160deg,rgba(42,33,29,.75),rgba(30,24,22,.96));border:1px solid var(--line);
+  border-radius:12px;padding:10px 13px;display:flex;align-items:center;gap:10px;color:var(--ink);
+  font-family:inherit;text-align:left;cursor:pointer;width:100%;margin-top:8px}
+.hmini .mi{width:32px;height:32px;border-radius:9px;background:rgba(220,107,88,.16);border:1px solid rgba(220,107,88,.4);
+  color:#ffd9b0;display:flex;align-items:center;justify-content:center;flex:none}
+.hmini b{font-family:"Songti SC","STSong",serif;font-size:13.5px;color:var(--gold-soft);letter-spacing:1px;font-weight:600}
+.hmini small{display:block;font-size:9.5px;color:var(--muted);margin-top:2px}
+.hmini .ar{margin-left:auto;color:rgba(212,168,94,.5)}
+.hcontact{width:100%;background:linear-gradient(135deg,#c65444,#a0382d);border:1px solid rgba(239,214,162,.45);
+  border-radius:10px;padding:12px;color:#f9e9cf;font-family:"Songti SC","STSong",serif;font-size:14px;letter-spacing:3px;
+  text-align:center;cursor:pointer;margin-top:16px;box-shadow:0 4px 16px rgba(160,56,45,.24)}
+.hlogout{background:linear-gradient(135deg,#3a2b22,#241b17);border-color:var(--line);color:var(--gold-soft);font-size:12px;letter-spacing:2px}
+.hduo{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.hduo .mod{min-height:66px;display:flex;align-items:center;gap:10px;padding:9px 11px}
+.hduo .mod .mi{margin:0;flex:none;width:29px;height:29px}
+.hduo .mod h4{font-size:13.5px;white-space:nowrap}
+.hduo .mod p{font-size:9.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hduo .mod .t{flex:1;min-width:0}
+
+/* ===== 星隅塔罗 ===== */
+#p-tarot{position:relative;overflow:hidden;border-radius:14px;padding:0 0 14px;min-height:660px}
+#starCanvas{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.tarot-in{position:relative;z-index:1;padding:16px 14px 0}
+.tarot-hd{text-align:center;margin-bottom:10px}
+.tarot-hd .th-decoration{color:#e9d5a8;letter-spacing:8px;font-size:12px;opacity:.85}
+.tarot-hd h2{font-family:"Songti SC","STSong",serif;font-size:22px;letter-spacing:4px;margin:6px 0 4px;
+  color:#f7e7c2;text-shadow:0 0 18px rgba(190,165,235,.45)}
+.tarot-hd p{font-size:11px;color:#cbbfe0;letter-spacing:1.5px;margin:0}
+.tarot-bar{display:flex;align-items:center;justify-content:center;gap:8px;margin:10px 0 14px}
+.tbtn{border:1px solid rgba(233,213,168,.45);background:rgba(28,24,48,.72);color:#f7e7c2;
+  border-radius:20px;padding:7px 15px;font-size:12px;font-family:inherit;letter-spacing:1px;cursor:pointer}
+.tbtn:active{opacity:.8}
+.tbtn.on{background:rgba(212,168,94,.24);border-color:#e9d5a8}
+.tarot-deck{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:12px 0 14px}
+.tcard{perspective:800px;height:210px;cursor:pointer}
+.tcard-in{position:relative;width:100%;height:100%;transition:transform .65s cubic-bezier(.2,.7,.2,1);transform-style:preserve-3d}
+.tcard.flipped .tcard-in{transform:rotateY(180deg)}
+.tface{position:absolute;inset:0;backface-visibility:hidden;border-radius:11px;overflow:hidden;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8px;text-align:center}
+.tback{background:linear-gradient(155deg,#2a2150,#17132e 60%,#2c1c3c);border:1px solid rgba(233,213,168,.55);
+  box-shadow:0 6px 18px rgba(0,0,0,.45),inset 0 0 22px rgba(160,130,220,.14)}
+.tback .tstar{font-size:30px;color:#e9d5a8;text-shadow:0 0 14px rgba(233,213,168,.6)}
+.tback small{display:block;font-size:10px;color:#cbbfe0;letter-spacing:2px;margin-top:8px}
+.tfront{transform:rotateY(180deg);background:linear-gradient(160deg,#241d3f,#151228 70%,#2b1e3a);
+  border:1px solid rgba(233,213,168,.65);box-shadow:0 6px 18px rgba(0,0,0,.45)}
+.tfront .tsym{font-size:27px;line-height:1.1;color:#f7e7c2;text-shadow:0 0 14px rgba(233,213,168,.5)}
+.tfront .tpos{font-size:9.5px;color:#cbbfe0;letter-spacing:1px;margin-top:5px}
+.tfront .tname{font-family:"Songti SC","STSong",serif;font-size:14px;color:#f7e7c2;letter-spacing:1px;margin-top:4px}
+.tfront .tkey{font-size:10px;color:#e2d0a8;margin-top:5px;line-height:1.45}
+.tfront.rev .tsym{transform:rotate(180deg)}
+.tpos-lbl{text-align:center;font-size:10.5px;color:#cbbfe0;letter-spacing:2px;margin:-4px 0 6px}
+.tarot-read{background:rgba(20,17,36,.78);border:1px solid rgba(212,168,94,.28);border-radius:11px;padding:12px 13px;margin-top:6px}
+.tarot-read h3{font-family:"Songti SC","STSong",serif;font-size:14px;color:#f7e7c2;letter-spacing:1px;margin:0 0 8px}
+.trow{display:flex;gap:9px;padding:7px 0;border-bottom:1px dashed rgba(212,168,94,.18);font-size:11.5px;line-height:1.6}
+.trow:last-child{border-bottom:0}
+.trow b{color:#e9d5a8;flex:none;width:34px}
+.trow span{color:#e6dccb}
+.trow em{font-style:normal;color:#cbbfe0;font-size:10px}
+.tarot-tip{font-size:10.5px;color:#b7a9cb;text-align:center;margin-top:10px;line-height:1.6}
+.tcard.shuffle{animation:tshake .28s linear infinite}
+@keyframes tshake{0%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-6px) rotate(2deg)}100%{transform:translateY(0) rotate(-2deg)}}
+
+/* ===== 空间布局框架 ===== */
+.space-up{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.space-thumb{width:84px;height:84px;border:1px solid var(--line);border-radius:9px;overflow:hidden;position:relative;background:#171210}
+.space-thumb img{width:100%;height:100%;object-fit:cover}
+.space-thumb i{position:absolute;top:2px;right:4px;font-style:normal;color:#fff;background:rgba(0,0,0,.6);
+  border-radius:50%;width:18px;height:18px;line-height:18px;text-align:center;font-size:12px;cursor:pointer}
+.space-hint{font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px}
+
+/* 主页一屏紧凑化 */
+#p-home .hsect{margin:9px 0 6px}
+#p-home .hsect:first-child{margin-top:4px}
+#p-home .mgrid{gap:8px}
+#p-home .mod{min-height:82px;padding:9px 11px}
+#p-home .mod .mi{width:30px;height:30px;margin-bottom:5px}
+#p-home .mod.wide{min-height:68px}
+#p-home .hspace{padding:9px 12px}
+#p-home .hspec{padding:9px 12px}
+#p-home .hmini{margin-top:7px;padding:9px 12px}
+#p-home .hcontact{margin-top:12px}
+#p-home .foot{padding:6px 12px 2px}
+/*__HOME_CSS_END__*/
 </style>
 </head>
 <body class="client-mode">
@@ -517,15 +667,106 @@
   <header>
     <div class="orn"><span class="ln"></span><span class="st"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1l2.4 8.6L23 12l-8.6 2.4L12 23l-2.4-8.6L1 12l8.6-2.4z"/></svg></span><span class="ln r"></span></div>
     <div class="brand" id="brandTitle">烨辰启明星系统<span class="seal">启明</span></div>
-    <div class="sub">号码 · 时间 · 驿马 · 吉日 · 姓名 · 八字 · 解梦</div>
+    <div class="sub">号码 · 时间 · 驿马 · 吉日 · 姓名 · 八字 · 解梦 · 塔罗</div>
   </header>
+
+<!--__HOME_MODULES_START__-->
+<!--__HOME_MODULES_START__-->
+<section class="page on" id="p-home">
+  <div class="hsect" style="margin-top:4px"><h3>空间布局 · 二十四山</h3><span class="l"></span><em>AI 勘验</em></div>
+  <button type="button" class="hspace" data-act="space"><span class="sf-badge2">AI</span>
+    <span class="mi"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 11l9-7 9 7M5 10v10h14V10M9 20v-6h6v6"/><path d="M12 3v2M4 5l1.5 1.5M20 5l-1.5 1.5"/></svg></span>
+    <span class="t"><h4>空间布局勘验</h4><p>一图定方位 · 看看宅中何处不妥</p></span><span class="ar">›</span></button>
+
+  <div class="hsect"><h3>起卦择吉</h3><span class="l"></span><em>点选即用</em></div>
+  <div class="mgrid">
+    <button type="button" class="mod hot" data-page="p-number"><span class="ar">›</span><span class="mi"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M7 10h4M7 14h8M15 10h2"/></svg></span><h4>号码吉凶</h4><p>手机号 · 车牌选号</p></button>
+    <button type="button" class="mod" data-page="p-time"><span class="ar">›</span><span class="mi"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><h4>时间起卦</h4><p>起心动念 乾坤定局</p></button>
+    <button type="button" class="mod" data-page="p-yima"><span class="ar">›</span><span class="mi"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 17l3-8h12l3 8M3 17h18M6 17v2M18 17v2M9 9V6h6v3M12 6V3"/></svg></span><h4>驿马出行</h4><p>出行方位 · 驿马择吉</p></button>
+    <button type="button" class="mod" data-page="p-day"><span class="ar">›</span><span class="mi"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><h4>吉日速查</h4><p>嫁娶 · 出行 · 开市</p></button>
+  </div>
+
+  <div class="hsect"><h3>命理详批</h3><span class="l"></span></div>
+  <div class="mgrid">
+    <button type="button" class="mod" data-page="p-name"><span class="ar">›</span><span class="mi"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 4h14v16H5z"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span><h4>姓名评分</h4><p>五格三才合参</p></button>
+    <button type="button" class="mod" data-page="p-bazi"><span class="ar">›</span><span class="mi"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="8"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4M12 8a4 4 0 100 8 4 4 0 000-8z"/></svg></span><h4>八字排盘</h4><p>大运流年 · 点击可查</p></button>
+    <button type="button" class="mod blue" data-page="p-dream"><span class="ar">›</span><span class="mi"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3a7 7 0 00-4 12.7V19h8v-3.3A7 7 0 0012 3zM9 22h6"/></svg></span><h4>周公解梦</h4><p>懿投稿 · 可留言</p></button>
+    <button type="button" class="mod purple" data-page="p-tarot"><span class="ar">›</span><span class="mi"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 2l2.1 6.4L21 10l-5.4 3.6L17 20l-5-3.6L7 20l1.4-6.4L3 10l6.9-1.6z"/></svg></span><h4>星隅塔罗</h4><p>星空音乐 · 塔罗占卜</p></button>
+  </div>
+
+  <!-- 师傅专享（仅师傅版显示） -->
+  
+  
+
+  <!-- 客户版：师傅亲办 -->
+  <div data-client-only="1">
+    <div class="hsect"><h3>师傅亲办</h3><span class="l"></span></div>
+    <button type="button" class="hspec" data-act="spec"><span class="sf-badge">秘</span>
+      <span class="mi"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 2l4 4-4 4-4-4zM12 14l4 4-4 4-4-4zM2 12l4-4 4 4-4 4zM14 12l4-4 4 4-4 4z"/></svg></span>
+      <span class="t"><h4>特殊业务</h4><p>师傅亲办 · 情缘 / 解厄 / 堪舆 · 一事一议</p></span><span class="ar">›</span></button>
+    <button type="button" class="hmini" data-act="msg"><span class="mi"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg></span>
+      <span><b>访客留言</b><small>可匿名 · 可留联系方式 · 师傅可回复</small></span><span class="ar">›</span></button>
+  </div>
+
+  <!-- 师傅版：业务与留言 + 后台管理 -->
+  
+
+  <button type="button" class="hcontact" data-act="contact" data-client-only="1">联 系 师 傅</button>
+  
+  <div class="foot">以上测算结果仅供参考 · 具体以人工研判为准</div>
+</section>
+
+<!-- 星隅塔罗 -->
+<section class="page" id="p-tarot">
+  <canvas id="starCanvas"></canvas>
+  <div class="tarot-in">
+    <div class="tarot-hd"><div class="th-decoration">✦ ✧ ✦</div><h2>星隅塔罗</h2><p>星光之下 · 静心问卜</p></div>
+    <div class="tarot-bar">
+      <button type="button" class="tbtn" id="tarotMusicBtn">♪ 星空音乐：关</button>
+      <button type="button" class="tbtn" id="tarotDrawBtn">静心洗牌 · 起阵</button>
+    </div>
+    <div class="tpos-lbl">过 去　·　现 在　·　未 来</div>
+    <div class="tarot-deck" id="tarotDeck"></div>
+    <div class="tarot-read" id="tarotRead"></div>
+    <div class="tarot-tip">大阿卡纳三牌阵 · 静心默念所问之事后起阵<br/>结果仅供参考，具体以人为研判为准</div>
+  </div>
+</section>
+
+<!-- 空间布局 -->
+<section class="page" id="p-space">
+  <div class="card">
+    <h2>空间布局勘验</h2>
+    <label>上传空间照片（最多 2 张，自动压缩）</label>
+    <input type="file" id="spaceFiles" accept="image/*" multiple />
+    <div class="space-up" id="spaceThumbs"></div>
+    <label>参照方式</label>
+    <div class="seg" id="spaceRefSeg">
+      <button type="button" class="on" data-sref="door">大门朝向</button>
+      <button type="button" data-sref="room">房间坐向</button>
+    </div>
+    <label>方位输入 · 二十四山</label>
+    <select id="spaceShan"><option value="">请选择二十四山</option></select>
+    <label>或输入罗盘度数（0°～360°，自动对应山向）</label>
+    <input type="number" id="spaceDeg" min="0" max="360" step="1" placeholder="例如 135" />
+    <div class="space-hint" id="spaceHint">选定山向或输入度数后，将显示对应的二十四山与方位。</div>
+    <button type="button" class="btn" id="spaceSubmit">生成二十四山勘验</button>
+    <div class="result" id="spaceResult"></div>
+  </div>
+  <div class="foot">照片仅用于本次勘验；结果仅供参考，具体以实地勘验为准。</div>
+</section>
+<!--__HOME_MODULES_END__-->
+<!--__HOME_MODULES_END__-->
+<!--__HOME_MODULES_END__-->
+<!--__HOME_MODULES_END__-->
+<!--__HOME_MODULES_END__-->
+<!--__HOME_MODULES_END__-->
 
   
 
-  <!-- 号码起卦 -->
-  <section class="page on" id="p-number">
+  <!-- 号码吉凶 -->
+  <section class="page" id="p-number">
     <div class="card">
-      <h2>号码起卦</h2>
+      <h2>号码吉凶</h2>
       <div class="seg">
         <button class="on" data-ntype="mobile">手机号码</button>
         <button data-ntype="plate">车牌号码</button>
@@ -788,7 +1029,7 @@
 
 <nav>
   
-  <button class="on" data-page="p-number"><span class="ic"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M7 10h4M7 14h8M15 10h2"/></svg></span>号码起卦</button>
+  <button data-page="p-number"><span class="ic"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M7 10h4M7 14h8M15 10h2"/></svg></span>号码吉凶</button>
   <button data-page="p-time"><span class="ic"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>时间起卦</button>
   <button data-page="p-yima"><span class="ic"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 17l3-8h12l3 8M3 17h18M6 17v2M18 17v2M9 9V6h6v3M12 6V3"/></svg></span>驿马出行</button>
   <button data-page="p-day"><span class="ic"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span>吉日速查</button>
@@ -804,7 +1045,7 @@ if(CLIENT_VIEW){
   const nr = document.querySelector('[data-page="p-rule"]'); if(nr) nr.remove();
   const pr = document.getElementById("p-rule"); if(pr) pr.remove();
   const sub = document.querySelector("header .sub");
-  if(sub) sub.textContent = "号码 · 时间 · 驿马 · 吉日 · 姓名 · 八字 · 解梦";
+  if(sub) sub.textContent = "号码 · 时间 · 驿马 · 吉日 · 姓名 · 八字 · 解梦 · 塔罗";
 }
 const HAND_ONLY = false, HAND_PAGE_ID = "";
 /* ================= 六十四卦数据（由 tools/inject_data.mjs 注入） ================= */
@@ -1283,7 +1524,7 @@ function renderNumber(){
   box.innerHTML = h;
   bindBrandCard();
   track("query", {
-    module: "号码起卦",
+    module: "号码吉凶",
     detail: (ntype === "plate" ? "车牌 " : "号码 ") + r.digits
       + " · " + (nSex === "female" ? "女·看官鬼" : "男·看妻财")
       + " · " + (ntype === "plate" ? "挂牌日 " : "选号日 ") + (dv || "今日"),
@@ -2560,12 +2801,7 @@ function openContactSheet(topic){
   if(cb) cb.onclick = () => copyText(br.wechat || "", "微信号已复制，请打开微信添加师傅", true);
 }
 function initClientContact(){
-  if(!CLIENT_VIEW || document.querySelector(".cta-fab")) return;
-  const b = document.createElement("button");
-  b.type = "button"; b.className = "cta-fab"; b.setAttribute("aria-label", "联系师傅详批");
-  b.innerHTML = "<b>预约详批</b><small>联系师傅</small>";
-  b.onclick = openContactSheet;
-  document.body.appendChild(b);
+  /* 联系师傅入口已移至主页模块，不再显示悬浮按钮 */
 }
 /* 特殊业务（客户端左下角悬浮入口 + 项目弹层） */
 const SPECIAL_BIZ = [
@@ -2634,12 +2870,7 @@ function openSpecSheet(){
   track("view", { module: "特殊业务", detail: "打开弹层" });
 }
 function initSpecialEntry(){
-  if(!CLIENT_VIEW || document.querySelector(".spec-fab")) return;
-  const b = document.createElement("button");
-  b.type = "button"; b.className = "spec-fab"; b.id = "specFab"; b.setAttribute("aria-label", "特殊业务");
-  b.innerHTML = '<span class="sf-badge">秘</span><b>特殊业务</b><small>师傅亲办</small>';
-  b.onclick = openSpecSheet;
-  document.body.appendChild(b);
+  /* 特殊业务入口已移至主页模块 */
 }
 function brandCopyText(){
   const br = RULES.brand || {};
@@ -3729,13 +3960,14 @@ function applyClientMode(){
   if(CLIENT_VIEW) return;
   const navRule = document.querySelector('[data-page="p-rule"]');
   if(navRule) navRule.style.display = clientMode ? "none" : "";
-  if(clientMode && $id("p-rule") && $id("p-rule").classList.contains("on")) switchPage("p-number");
+  if(clientMode && $id("p-rule") && $id("p-rule").classList.contains("on")) switchPage("p-home");
 }
 function switchPage(id){
   if(HAND_ONLY && id !== HAND_PAGE_ID) return;
   const prev = currentPage();
   document.querySelectorAll(".page").forEach(p => p.classList.toggle("on", p.id === id));
   document.querySelectorAll("nav button").forEach(b => b.classList.toggle("on", b.dataset.page === id));
+  if(typeof onPageSwitch === "function") onPageSwitch(id, prev);
   if(!booting && id !== prev){
     track("view", { page: id });
     if(id === "p-time") openTimeRuleNotice();
@@ -4140,18 +4372,6 @@ function openGuestMsg(){
 }
 function initDreamMsg(){
   if(typeof HAND_ONLY !== "undefined" && HAND_ONLY) return;
-  if(document.querySelector(".dream-fab")) return;
-  const b1 = document.createElement("button");
-  b1.type = "button"; b1.className = "corner-fab dream-fab"; b1.setAttribute("aria-label", "解梦");
-  b1.innerHTML = '<b>解梦</b><small>懿投稿</small>';
-  b1.onclick = () => { document.body.classList.add("dream-on"); switchPage("p-dream"); renderMsgMine("dmMine"); renderMsgWall("dmWall"); };
-  document.querySelectorAll("nav button").forEach(x => x.addEventListener("click", () => document.body.classList.remove("dream-on")));
-  document.body.appendChild(b1);
-  const b2 = document.createElement("button");
-  b2.type = "button"; b2.className = "corner-fab msg-fab"; b2.setAttribute("aria-label", "访客留言");
-  b2.innerHTML = '<b>留言</b><small>可匿名</small>';
-  b2.onclick = openGuestMsg;
-  document.body.appendChild(b2);
   initDreamPage();
 }
 
@@ -4160,7 +4380,345 @@ function initDreamMsg(){
     const b = t && t.closest ? t.closest(".advbtn") : null;
     if(b){ openContactSheet(b.getAttribute("data-topic") || ""); }
   }, {passive:true});
+/*__HOME_JS_START__*/
+/* ===== 主页模块化 / 星隅塔罗 / 空间布局框架 ===== */
+(function(){
+  const H2N = ["子","癸","丑","艮","寅","甲","卯","乙","辰","巽","巳","丙","午","丁","未","坤","申","庚","酉","辛","戌","乾","亥","壬"];
+  const SHAN_INFO = {
+    "子":"正北 · 352.5°–7.5°","癸":"北偏东 · 7.5°–22.5°","丑":"东北偏北 · 22.5°–37.5°","艮":"东北 · 37.5°–52.5°",
+    "寅":"东北偏东 · 52.5°–67.5°","甲":"东偏北 · 67.5°–82.5°","卯":"正东 · 82.5°–97.5°","乙":"东偏南 · 97.5°–112.5°",
+    "辰":"东南偏东 · 112.5°–127.5°","巽":"东南 · 127.5°–142.5°","巳":"东南偏南 · 142.5°–157.5°","丙":"南偏东 · 157.5°–172.5°",
+    "午":"正南 · 172.5°–187.5°","丁":"南偏西 · 187.5°–202.5°","未":"西南偏南 · 202.5°–217.5°","坤":"西南 · 217.5°–232.5°",
+    "申":"西南偏西 · 232.5°–247.5°","庚":"西偏南 · 247.5°–262.5°","酉":"正西 · 262.5°–277.5°","辛":"西偏北 · 277.5°–292.5°",
+    "戌":"西北偏西 · 292.5°–307.5°","乾":"西北 · 307.5°–322.5°","亥":"西北偏北 · 322.5°–337.5°","壬":"北偏西 · 337.5°–352.5°"
+  };
+  const TAROT = [
+    ["0","愚者","✧","新的起点 · 自在","冒进 · 犹豫","心念初动，前路未定，宜先看清脚下。"],
+    ["I","魔术师","✦","创造 · 主动","涣散 · 虚浮","资源已备，关键在于是否专注落地。"],
+    ["II","女祭司","☽","直觉 · 沉静","忽视感受 · 秘密","答案未在表面，静下来才听得见。"],
+    ["III","皇后","❀","丰盛 · 滋养","停滞 · 过度付出","生长需要时间，也需留一分给自己。"],
+    ["IV","皇帝","♜","秩序 · 掌控","僵化 · 强势","格局要稳，但边界不宜过紧。"],
+    ["V","教皇","✝","传承 · 依循","拘泥 · 盲从","旧法可参，却未必尽合当下。"],
+    ["VI","恋人","⚭","联结 · 抉择","摇摆 · 失衡","心意与选择需一致，不宜两头顾。"],
+    ["VII","战车","⚔","进取 · 定向","失控 · 急躁","有方向才有速度，急进反易偏航。"],
+    ["VIII","力量","✹","柔韧 · 自持","疲惫 · 勉强","真正的力在收放之间，非硬撑。"],
+    ["IX","隐者","☾","内省 · 独处","闭塞 · 逃避","暂离纷扰，是为了看清而非躲开。"],
+    ["X","命运之轮","☸","转机 · 顺势","阻滞 · 反复","时势有起落，顺势者省力。"],
+    ["XI","正义","⚖","权衡 · 清明","偏颇 · 迟疑","利害须并看，判断宜留余地。"],
+    ["XII","倒吊人","⌛","换视角 · 暂缓","无谓耗损 · 执念","换个角度看，暂缓未必是退。"],
+    ["XIII","死神","☠","结束 · 更替","滞留 · 怕变","一章合上，才有下一章的纸页。"],
+    ["XIV","节制","⚗","调和 · 分寸","失衡 · 过激","快慢、取舍之间，贵在适中。"],
+    ["XV","恶魔","⛓","牵绊 · 执著","松脱 · 觉醒","看清所缚之物，力量便已回来。"],
+    ["XVI","高塔","⚡","骤变 · 破局","延宕 · 内耗","旧构若已不稳，变动反是出口。"],
+    ["XVII","星星","★","希望 · 复原","信心微茫","微光虽小，方向已然明朗。"],
+    ["XVIII","月亮","☽","朦胧 · 潜意识","迷雾渐散","所见未必全貌，不必急于定论。"],
+    ["XIX","太阳","☉","明朗 · 顺遂","光弱 · 过望","心意坦荡，事自见明朗。"],
+    ["XX","审判","✺","回望 · 唤新","自责 · 迟滞","过往可鉴，不必反复自困。"],
+    ["XXI","世界","◎","圆满 · 完成","收尾未竟","一段路走完，便有新的边界可开。"]
+  ];
+
+  let homeInitDone = false;
+  let starRaf = 0, starOn = false, starCvs = null, starCtx = null, starPts = [], starW = 0, starH = 0, starMeteors = [];
+  let musicAC = null, musicGain = null, musicTimer = null, musicOn = false, chordIdx = 0;
+  const CHORDS = [[146.83,220.00,261.63,329.63],[130.81,196.00,246.94,293.66],[110.00,164.81,220.00,261.63],[174.61,220.00,261.63,349.23]];
+  const CHIME = [523.25,587.33,659.25,783.99,880.00,1046.50];
+
+  function degToShan(deg){
+    const d = ((Number(deg) % 360) + 360) % 360;
+    return H2N[Math.floor(((d + 7.5) % 360) / 15)];
+  }
+  function escHtml(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c])); }
+
+  /* ---- 星空背景 ---- */
+  function resizeStars(){
+    if(!starCvs || !starCtx) return;
+    const el = document.getElementById("p-tarot");
+    if(!el) return;
+    starW = el.clientWidth; starH = Math.max(el.clientHeight, 620);
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    starCvs.width = starW * dpr; starCvs.height = starH * dpr;
+    starCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    let sd = 20261231;
+    const rnd = () => { sd = (sd * 1664525 + 1013904223) >>> 0; return sd / 4294967296; };
+    starPts = [];
+    for(let i = 0; i < 150; i++){
+      starPts.push({ x: rnd() * starW, y: rnd() * starH, r: 0.6 + rnd() * 1.7,
+        ph: rnd() * Math.PI * 2, sp: 0.4 + rnd() * 1.5, a: 0.5 + rnd() * 0.5 });
+    }
+    starMeteors = [];
+  }
+  function drawStars(ts){
+    if(!starOn || !starCtx) return;
+    const g = starCtx.createLinearGradient(0, 0, 0, starH);
+    g.addColorStop(0, "#0d1028"); g.addColorStop(.5, "#171331"); g.addColorStop(1, "#120e22");
+    starCtx.fillStyle = g; starCtx.fillRect(0, 0, starW, starH);
+    let neb = starCtx.createRadialGradient(starW * .25, starH * .18, 10, starW * .25, starH * .18, starW * .7);
+    neb.addColorStop(0, "rgba(110,80,180,.24)"); neb.addColorStop(1, "rgba(110,80,180,0)");
+    starCtx.fillStyle = neb; starCtx.fillRect(0, 0, starW, starH);
+    neb = starCtx.createRadialGradient(starW * .8, starH * .62, 10, starW * .8, starH * .62, starW * .65);
+    neb.addColorStop(0, "rgba(190,110,130,.13)"); neb.addColorStop(1, "rgba(190,110,130,0)");
+    starCtx.fillStyle = neb; starCtx.fillRect(0, 0, starW, starH);
+    const t = ts / 1000;
+    for(const p of starPts){
+      const tw = p.a * (0.55 + 0.45 * Math.sin(t * p.sp + p.ph));
+      starCtx.beginPath(); starCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      starCtx.fillStyle = "rgba(247,236,212," + tw.toFixed(3) + ")"; starCtx.fill();
+    }
+    if(Math.random() < 0.012 && starMeteors.length < 2){
+      starMeteors.push({ x: Math.random() * starW * .8 + 20, y: Math.random() * starH * .35 + 10, life: 1, len: 55 + Math.random() * 45 });
+    }
+    starMeteors = starMeteors.filter(m => m.life > 0);
+    for(const m of starMeteors){
+      const grad = starCtx.createLinearGradient(m.x, m.y, m.x - m.len, m.y + m.len * .55);
+      grad.addColorStop(0, "rgba(255,240,205," + (m.life * .85).toFixed(3) + ")");
+      grad.addColorStop(1, "rgba(255,240,205,0)");
+      starCtx.strokeStyle = grad; starCtx.lineWidth = 1.3;
+      starCtx.beginPath(); starCtx.moveTo(m.x, m.y); starCtx.lineTo(m.x - m.len, m.y + m.len * .55); starCtx.stroke();
+      m.x += 3.2; m.y += 1.8; m.life -= 0.018;
+    }
+    starRaf = requestAnimationFrame(drawStars);
+  }
+  function startStars(){
+    starCvs = document.getElementById("starCanvas");
+    if(!starCvs) return;
+    starCtx = starCvs.getContext("2d");
+    starOn = true; resizeStars();
+    cancelAnimationFrame(starRaf);
+    starRaf = requestAnimationFrame(drawStars);
+  }
+  function stopStars(){
+    starOn = false; cancelAnimationFrame(starRaf); starRaf = 0;
+  }
+
+  /* ---- 星空音乐（Web Audio 合成，无外部音频文件） ---- */
+  function padChord(){
+    if(!musicOn || !musicAC || !musicGain) return;
+    const now = musicAC.currentTime, freqs = CHORDS[chordIdx % CHORDS.length]; chordIdx++;
+    freqs.forEach((f, i) => {
+      const o = musicAC.createOscillator(), g = musicAC.createGain();
+      o.type = i % 2 ? "sine" : "triangle"; o.frequency.value = f;
+      g.gain.setValueAtTime(0.0001, now);
+      g.gain.linearRampToValueAtTime(0.055 / (i * .35 + 1), now + 1.6);
+      g.gain.linearRampToValueAtTime(0.0001, now + 6.4);
+      o.connect(g); g.connect(musicGain); o.start(now); o.stop(now + 6.6);
+    });
+  }
+  function starChime(){
+    if(!musicOn || !musicAC || !musicGain) return;
+    if(Math.random() < 0.35) return;
+    const now = musicAC.currentTime, f = CHIME[Math.floor(Math.random() * CHIME.length)];
+    const o = musicAC.createOscillator(), g = musicAC.createGain();
+    o.type = "sine"; o.frequency.value = f;
+    g.gain.setValueAtTime(0.0001, now);
+    g.gain.linearRampToValueAtTime(0.028, now + 0.03);
+    g.gain.exponentialRampToValueAtTime(0.0001, now + 2.2);
+    o.connect(g); g.connect(musicGain); o.start(now); o.stop(now + 2.3);
+  }
+  function startMusic(){
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if(!AC) return false;
+    if(!musicAC){
+      musicAC = new AC(); musicGain = musicAC.createGain(); musicGain.gain.value = 0;
+      const lp = musicAC.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 2200;
+      musicGain.connect(lp); lp.connect(musicAC.destination);
+    }
+    musicAC.resume();
+    musicOn = true;
+    musicGain.gain.setTargetAtTime(0.85, musicAC.currentTime, 0.5);
+    padChord();
+    clearInterval(musicTimer);
+    musicTimer = setInterval(() => { padChord(); }, 5600);
+    setInterval(starChime, 900);
+    return true;
+  }
+  function stopMusic(){
+    musicOn = false; clearInterval(musicTimer); musicTimer = null;
+    if(musicAC && musicGain) musicGain.gain.setTargetAtTime(0.0001, musicAC.currentTime, 0.25);
+  }
+  function syncMusicBtn(){
+    const b = document.getElementById("tarotMusicBtn");
+    if(b){ b.textContent = musicOn ? "♪ 星空音乐：开" : "♪ 星空音乐：关"; b.classList.toggle("on", musicOn); }
+  }
+
+  /* ---- 塔罗三牌阵 ---- */
+  function initTarot(){
+    const deck = document.getElementById("tarotDeck"), read = document.getElementById("tarotRead");
+    const drawBtn = document.getElementById("tarotDrawBtn"), musicBtn = document.getElementById("tarotMusicBtn");
+    if(!deck || !read) return;
+    let drawn = null, shuffling = false;
+    function blankCards(){
+      deck.innerHTML = "";
+      for(let i = 0; i < 3; i++){
+        const d = document.createElement("div"); d.className = "tcard";
+        d.innerHTML = '<div class="tcard-in"><div class="tface tback"><div class="tstar">✦</div><small>星隅塔罗</small></div></div>';
+        deck.appendChild(d);
+      }
+    }
+    blankCards();
+    read.innerHTML = '<h3>静心起阵</h3><div class="trow"><span>默念所问之事，点「静心洗牌 · 起阵」抽出过去、现在、未来三张牌；再点牌面可翻看。</span></div>';
+    musicBtn.onclick = () => { if(musicOn) stopMusic(); else startMusic(); syncMusicBtn(); };
+    function renderRead(){
+      if(!drawn) return;
+      let h = "<h3>牌阵浅读</h3>";
+      drawn.forEach((x, i) => {
+        const t = TAROT[x.idx];
+        h += '<div class="trow"><b>' + ["过去","现在","未来"][i] + "</b><span><strong>" + escHtml(t[1]) + " · " + (x.rev ? "逆位" : "正位") +
+          "</strong>（" + escHtml(x.rev ? t[4] : t[3]) + "）<br/><em>" + escHtml(t[5]) + "</em></span></div>";
+      });
+      read.innerHTML = h;
+    }
+    function flipCard(i){
+      const card = deck.children[i], x = drawn && drawn[i];
+      if(!card || !x || card.classList.contains("flipped")) return;
+      const t = TAROT[x.idx];
+      const front = document.createElement("div");
+      front.className = "tface tfront" + (x.rev ? " rev" : "");
+      front.innerHTML = '<div class="tsym">' + escHtml(t[2]) + '</div><div class="tpos">' + (x.rev ? "逆位" : "正位") +
+        '</div><div class="tname">' + escHtml(t[1]) + '</div><div class="tkey">' + escHtml(x.rev ? t[4] : t[3]) + "</div>";
+      card.querySelector(".tcard-in").appendChild(front);
+      card.classList.add("flipped");
+      card.onclick = null;
+      if(deck.querySelectorAll(".tcard.flipped").length === 3) renderRead();
+    }
+    drawBtn.onclick = () => {
+      if(shuffling) return;
+      shuffling = true; drawn = null; blankCards(); read.innerHTML = '<h3>洗牌中…</h3>';
+      const cards = deck.querySelectorAll(".tcard");
+      cards.forEach(c => c.classList.add("shuffle"));
+      setTimeout(() => {
+        cards.forEach(c => c.classList.remove("shuffle"));
+        const idxs = TAROT.map((_, i) => i);
+        for(let i = idxs.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [idxs[i], idxs[j]] = [idxs[j], idxs[i]]; }
+        drawn = idxs.slice(0, 3).map(idx => ({ idx, rev: Math.random() < 0.35 }));
+        cards.forEach((c, i) => { c.onclick = () => flipCard(i); });
+        drawBtn.textContent = "重新洗牌 · 起阵";
+        shuffling = false;
+        read.innerHTML = '<h3>请依次翻开三张牌</h3><div class="trow"><span>点击上方牌背，依次揭晓过去、现在、未来。</span></div>';
+      }, 650);
+    };
+    window.__tarotDraw = () => drawBtn.click();
+    window.__tarotFlipAll = () => { [0,1,2].forEach(i => flipCard(i)); };
+  }
+
+  /* ---- 空间布局框架 ---- */
+  function initSpace(){
+    const sel = document.getElementById("spaceShan"), deg = document.getElementById("spaceDeg");
+    const hint = document.getElementById("spaceHint"), files = document.getElementById("spaceFiles");
+    const thumbs = document.getElementById("spaceThumbs"), submit = document.getElementById("spaceSubmit");
+    const result = document.getElementById("spaceResult"), seg = document.getElementById("spaceRefSeg");
+    if(!sel || !submit) return;
+    H2N.forEach(s => { const o = document.createElement("option"); o.value = s; o.textContent = s + " · " + SHAN_INFO[s]; sel.appendChild(o); });
+    let sref = "door", imgs = [];
+    seg.querySelectorAll("button").forEach(b => b.onclick = () => {
+      sref = b.dataset.sref; seg.querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b));
+      updateHint();
+    });
+    function updateHint(){
+      const s = sel.value || (deg.value !== "" && !isNaN(Number(deg.value)) ? degToShan(deg.value) : "");
+      hint.textContent = s ? "当前参照：" + (sref === "door" ? "大门朝向" : "房间坐向") + " · " + s + "（" + SHAN_INFO[s] + "）" :
+        "选定山向或输入度数后，将显示对应的二十四山与方位。";
+    }
+    sel.onchange = () => { if(sel.value) deg.value = ""; updateHint(); };
+    deg.oninput = () => { if(deg.value !== "") sel.value = degToShan(deg.value); updateHint(); };
+    files.onchange = () => {
+      const list = Array.from(files.files || []).slice(0, 2);
+      imgs = []; thumbs.innerHTML = "";
+      let done = 0;
+      if(!list.length){ updateHint(); return; }
+      list.forEach(f => {
+        const rd = new FileReader();
+        rd.onload = () => {
+          const im = new Image();
+          im.onload = () => {
+            const scale = Math.min(1, 1024 / Math.max(im.width, im.height));
+            const cv = document.createElement("canvas");
+            cv.width = Math.round(im.width * scale); cv.height = Math.round(im.height * scale);
+            cv.getContext("2d").drawImage(im, 0, 0, cv.width, cv.height);
+            imgs.push(cv.toDataURL("image/jpeg", 0.8));
+            const box = document.createElement("div"); box.className = "space-thumb";
+            box.innerHTML = '<img src="' + cv.toDataURL("image/jpeg", 0.6) + '" alt="照片预览"/><i data-del="1">×</i>';
+            box.querySelector("i").onclick = () => { box.remove(); imgs = imgs.filter(x => x !== imgs[0]); };
+            thumbs.appendChild(box);
+            if(++done === list.length) updateHint();
+          };
+          im.src = rd.result;
+        };
+        rd.readAsDataURL(f);
+      });
+    };
+    submit.onclick = () => {
+      const s = sel.value || (deg.value !== "" ? degToShan(deg.value) : "");
+      if(!imgs.length){ result.innerHTML = '<div class="note">请先上传 1～2 张空间照片。</div>'; return; }
+      if(!s){ result.innerHTML = '<div class="note">请先选择二十四山，或输入罗盘度数。</div>'; return; }
+      // 预留后端接口：SPACE_API 配置后改为 POST 图片与山向并渲染报告
+      result.innerHTML = '<div class="note">已记录：' + escHtml(sref === "door" ? "大门朝向" : "房间坐向") + ' · ' + escHtml(s) +
+        '（' + imgs.length + ' 张照片）。<br/>二十四山勘验服务即将开放，如需先行研判，可直接联系师傅。</div>' +
+        '<button type="button" class="btn ghost" id="spaceContact">联系师傅</button>';
+      const c = document.getElementById("spaceContact");
+      if(c) c.onclick = () => openContactSheet("空间布局勘验");
+    };
+  }
+
+  /* ---- 主页入口与返回 ---- */
+  function initHomeModules(){
+    if(homeInitDone) return;
+    homeInitDone = true;
+    /* 角标入口已收进主页模块，移除旧悬浮按钮 */
+    document.querySelectorAll(".corner-fab, .spec-fab, .cta-fab").forEach(x => x.remove());
+    /* 返回主页条 */
+    const wrap = document.querySelector(".wrap");
+    if(wrap && !document.querySelector(".homebar")){
+      const bar = document.createElement("div"); bar.className = "homebar";
+      bar.innerHTML = '<button type="button" class="homeback">‹ 返回主页</button><span class="hbt"></span>';
+      wrap.insertBefore(bar, wrap.firstChild);
+      bar.querySelector(".homeback").onclick = () => switchPage("p-home");
+    }
+    /* 模块卡点击：页面跳转 */
+    document.querySelectorAll("[data-page]").forEach(b => {
+      b.onclick = () => switchPage(b.dataset.page);
+    });
+    /* 动作类入口 */
+    document.addEventListener("click", e => {
+      const t = e.target && e.target.closest ? e.target.closest("[data-act]") : null;
+      if(!t) return;
+      const act = t.getAttribute("data-act");
+      if(act === "space") switchPage("p-space");
+      else if(act === "spec") openSpecSheet();
+      else if(act === "msg") openGuestMsg();
+      else if(act === "contact") openContactSheet("");
+      else if(act === "logout" && typeof masterLogout === "function") masterLogout();
+    });
+    /* 客户版隐藏师傅专用入口（运行时兜底，构建时也会静态移除） */
+    document.querySelectorAll("[data-client-only]").forEach(el => { el.style.display = CLIENT_VIEW ? "" : "none"; });
+    document.querySelectorAll("[data-master-only]").forEach(el => { el.style.display = CLIENT_VIEW ? "none" : ""; });
+    initTarot(); initSpace();
+    window.__tarotMusicOn = () => musicOn;
+    window.__starOn = () => starOn;
+  }
+
+  /* 页面切换钩子：主页状态、返回条与星空音乐/动画生命周期 */
+  window.onPageSwitch = function(id, prev){
+    if(id !== prev) window.scrollTo(0, 0);
+    document.body.classList.toggle("on-home", id === "p-home");
+    document.body.classList.remove("dream-on");
+    const bar = document.querySelector(".homebar .hbt"), card = document.getElementById(id);
+    if(bar){
+      const h2 = card && card.querySelector("h2");
+      bar.textContent = id === "p-home" ? "" : (h2 ? h2.textContent.trim() : "");
+    }
+    if(prev === "p-tarot" && id !== "p-tarot"){ stopStars(); stopMusic(); syncMusicBtn(); }
+    if(id === "p-tarot"){ startStars(); syncMusicBtn(); }
+    if(id === "p-dream"){
+      if(typeof renderMsgMine === "function") renderMsgMine("dmMine");
+      if(typeof renderMsgWall === "function") renderMsgWall("dmWall");
+    }
+  };
+  window.initHomeModules = initHomeModules;
+  window.stopTarotMedia = () => { stopStars(); stopMusic(); syncMusicBtn(); };
+})();
+/*__HOME_JS_END__*/
   initMatter(); initTime(); initYima(); initDates(); applyClientMode(); renderBrandFoot(); initAdminEntry(); initClientContact(); initSpecialEntry(); initName(); initBazi(); initDreamMsg();
+  document.body.classList.add("on-home"); initHomeModules();
 
 /* 支持通过链接直接查询：index.html?q=13800138000 或 ?t=plate&q=粤B12345 或 ?t=yima&s=1983-05-20&d=2026-12-30 */
 try{
