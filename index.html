@@ -1600,7 +1600,9 @@ header.ny-on .orn .st{filter:drop-shadow(0 0 9px rgba(238,196,126,.65))}
   let cur = "", endAt = 0, autoTimer = null, tickTimer = null;
   function url(kind){
     const base = /github\.io$/i.test(location.hostname) ? STATIC_AUDIO : "audio/";
-    return base + kind + ".mp3" + VER;
+    let sc = "";
+    try{ const v = new URLSearchParams(location.search).get("sharecode"); if(v) sc = "&sharecode=" + encodeURIComponent(v); }catch(e){}
+    return base + kind + ".mp3" + VER + sc;
   }
   items.forEach(it=>{
     const dl = it.querySelector(".sl-dl");
@@ -9159,6 +9161,7 @@ else tmInitEvents();
 /*__ORACLE_JS_END__*/
 </script>
 
+<!-- 入场弹窗 -->
 <!-- 入场弹窗 -->
 <!-- 入场弹窗 -->
 <!-- 入场弹窗 -->
