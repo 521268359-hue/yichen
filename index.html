@@ -7740,11 +7740,11 @@ function playTempleBowl(){
   master.connect(lp); lp.connect(AC.destination);
   const base = 220.00;
   const parts = [
-    [1.000, 0.052, 4.4],
-    [2.756, 0.019, 3.2],
-    [5.404, 0.008, 2.1],
-    [0.500, 0.020, 4.9],
-    [1.503, 0.011, 3.7]
+    [1.000, 0.052, 5.8],
+    [2.756, 0.019, 4.2],
+    [5.404, 0.008, 2.8],
+    [0.500, 0.020, 6.4],
+    [1.503, 0.011, 4.9]
   ];
   parts.forEach((p, i) => {
     const t = now + i * 0.004;
@@ -8437,7 +8437,7 @@ const TM_BOND_LEVELS = [[0,"初结香缘"],[10,"诚心敬奉"],[30,"香火渐盛
 const TM_BOND_DAY_MAX = 20;
 
 function templeImgUrl(name){
-  const v = "?v=20270101v";
+  const v = "?v=20270101w";
   return STATIC_HOST ? ("https://521268359-hue.github.io/yichen/img/" + name + ".webp" + v) : ("img/" + name + ".webp" + v);
 }
 function templeHall(k){ return TEMPLE_HALLS.find(x => x.k === k) || TEMPLE_HALLS[3]; }
@@ -8870,7 +8870,11 @@ function tmRitual(kind){
     tmAddBond("incense");
   } else if(kind === "bow"){
     const hero = $id("thHero");
-    if(hero){ hero.style.filter = "brightness(1.22)"; setTimeout(() => hero.style.filter = "", 650); }
+    if(hero){
+      hero.style.transition = "none";
+      hero.style.filter = "brightness(1.24)";
+      setTimeout(() => { hero.style.transition = "filter 0.9s ease-out"; hero.style.filter = ""; }, 1000);
+    }
     tmReceipt("诚心叩拜 · 功德 +1 · " + h.s + " 慈悲鉴察");
     tmAddBond("bow");
   } else {
@@ -8966,6 +8970,7 @@ else tmInitEvents();
 /*__ORACLE_JS_END__*/
 </script>
 
+<!-- 入场弹窗 -->
 <!-- 入场弹窗 -->
 <!-- 入场弹窗 -->
 <!-- 入场弹窗 -->
