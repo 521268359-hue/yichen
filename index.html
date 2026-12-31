@@ -5251,17 +5251,29 @@ function adminStrHash(s){
   return x;
 }
 function initAdminEntry(){
-  if(!CLIENT_VIEW) return;
   const t = $id("brandTitle");
   if(!t) return;
   t.style.cursor = "pointer";
-  t.title = "管理员入口";
+  t.title = "返回主界面";
   t.setAttribute("role", "link");
   t.tabIndex = 0;
-  t.addEventListener("click", openAdminEntry);
-  t.addEventListener("keydown", e => {
-    if(e.key === "Enter" || e.key === " "){ e.preventDefault(); openAdminEntry(); }
-  });
+  let taps = 0, tapTimer = null;
+  t.onclick = () => {
+    /* 师傅端保留连点 5 次唤出管理员入口；单击始终回主界面 */
+    if(!CLIENT_VIEW){
+      taps++; clearTimeout(tapTimer);
+      tapTimer = setTimeout(() => { taps = 0; }, 1200);
+      if(taps >= 5){ taps = 0; openAdminEntry(); return; }
+    }
+    const wm = $id("templeWelcome"); if(wm) wm.style.display = "none";
+    const lm = $id("templeLeave"); if(lm) lm.style.display = "none";
+    const am = $id("adMask"); if(am) am.remove();
+    switchPage("p-home");
+    try{ window.scrollTo(0, 0); }catch(e){}
+  };
+  t.onkeydown = e => {
+    if(e.key === "Enter" || e.key === " "){ e.preventDefault(); t.click(); }
+  };
 }
 function openAdminEntry(){
   if(adminMask){ const p = $id("adPass"); if(p) p.focus(); return; }
@@ -8995,6 +9007,7 @@ else tmInitEvents();
 /*__ORACLE_JS_END__*/
 </script>
 
+<!-- 入场弹窗 -->
 <!-- 入场弹窗 -->
 <!-- 入场弹窗 -->
 <!-- 入场弹窗 -->
