@@ -5188,6 +5188,8 @@ $id("ylMonth").onchange = () => { refreshLunarDays(); renderYima(); };
 $id("ylDay").onchange = renderYima;
 
 /* ===== 会员注册 · 我的记录 · 浮动限时体验 ===== */
+const LIVE_URL = "https://a9bd64f8d3fb2761e.app.workbuddy.host/?sharecode=4ABFZJZJOC";
+const QR_SVG = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 41 41" width="168" height="168" shape-rendering="crispEdges"><rect width="41" height="41" fill="#fff"/><path d="M2 2h7v1h-7zM10 2h2v1h-2zM14 2h6v1h-6zM21 2h2v1h-2zM28 2h1v1h-1zM30 2h1v1h-1zM32 2h7v1h-7zM2 3h1v1h-1zM8 3h1v1h-1zM14 3h3v1h-3zM19 3h3v1h-3zM24 3h5v1h-5zM30 3h1v1h-1zM32 3h1v1h-1zM38 3h1v1h-1zM2 4h1v1h-1zM4 4h3v1h-3zM8 4h1v1h-1zM11 4h1v1h-1zM15 4h3v1h-3zM19 4h2v1h-2zM23 4h1v1h-1zM26 4h1v1h-1zM29 4h2v1h-2zM32 4h1v1h-1zM34 4h3v1h-3zM38 4h1v1h-1zM2 5h1v1h-1zM4 5h3v1h-3zM8 5h1v1h-1zM10 5h1v1h-1zM12 5h3v1h-3zM18 5h1v1h-1zM20 5h1v1h-1zM24 5h1v1h-1zM27 5h3v1h-3zM32 5h1v1h-1zM34 5h3v1h-3zM38 5h1v1h-1zM2 6h1v1h-1zM4 6h3v1h-3zM8 6h1v1h-1zM10 6h1v1h-1zM13 6h1v1h-1zM15 6h2v1h-2zM19 6h2v1h-2zM25 6h1v1h-1zM27 6h3v1h-3zM32 6h1v1h-1zM34 6h3v1h-3zM38 6h1v1h-1zM2 7h1v1h-1zM8 7h1v1h-1zM10 7h1v1h-1zM12 7h3v1h-3zM16 7h1v1h-1zM19 7h1v1h-1zM21 7h2v1h-2zM28 7h1v1h-1zM32 7h1v1h-1zM38 7h1v1h-1zM2 8h7v1h-7zM10 8h1v1h-1zM12 8h1v1h-1zM14 8h1v1h-1zM16 8h1v1h-1zM18 8h1v1h-1zM20 8h1v1h-1zM22 8h1v1h-1zM24 8h1v1h-1zM26 8h1v1h-1zM28 8h1v1h-1zM30 8h1v1h-1zM32 8h7v1h-7zM10 9h3v1h-3zM14 9h3v1h-3zM18 9h1v1h-1zM21 9h1v1h-1zM23 9h1v1h-1zM25 9h1v1h-1zM2 10h1v1h-1zM6 10h1v1h-1zM8 10h3v1h-3zM12 10h1v1h-1zM14 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM21 10h2v1h-2zM26 10h2v1h-2zM31 10h5v1h-5zM38 10h1v1h-1zM3 11h4v1h-4zM10 11h2v1h-2zM14 11h1v1h-1zM20 11h2v1h-2zM23 11h2v1h-2zM26 11h3v1h-3zM30 11h1v1h-1zM34 11h4v1h-4zM7 12h7v1h-7zM17 12h1v1h-1zM21 12h1v1h-1zM25 12h2v1h-2zM28 12h4v1h-4zM33 12h1v1h-1zM2 13h1v1h-1zM4 13h2v1h-2zM11 13h1v1h-1zM15 13h5v1h-5zM21 13h4v1h-4zM29 13h1v1h-1zM33 13h1v1h-1zM35 13h3v1h-3zM3 14h3v1h-3zM8 14h2v1h-2zM11 14h1v1h-1zM14 14h1v1h-1zM19 14h1v1h-1zM23 14h2v1h-2zM28 14h1v1h-1zM32 14h2v1h-2zM35 14h4v1h-4zM2 15h2v1h-2zM5 15h1v1h-1zM9 15h1v1h-1zM11 15h1v1h-1zM15 15h1v1h-1zM17 15h2v1h-2zM23 15h1v1h-1zM25 15h3v1h-3zM29 15h3v1h-3zM34 15h2v1h-2zM3 16h1v1h-1zM5 16h1v1h-1zM7 16h5v1h-5zM13 16h2v1h-2zM16 16h4v1h-4zM22 16h1v1h-1zM25 16h1v1h-1zM27 16h5v1h-5zM33 16h5v1h-5zM2 17h5v1h-5zM9 17h2v1h-2zM12 17h1v1h-1zM17 17h6v1h-6zM24 17h1v1h-1zM26 17h1v1h-1zM29 17h1v1h-1zM32 17h3v1h-3zM36 17h2v1h-2zM7 18h3v1h-3zM13 18h2v1h-2zM16 18h2v1h-2zM20 18h1v1h-1zM24 18h1v1h-1zM26 18h2v1h-2zM30 18h4v1h-4zM35 18h4v1h-4zM2 19h3v1h-3zM6 19h1v1h-1zM9 19h1v1h-1zM13 19h1v1h-1zM16 19h1v1h-1zM18 19h1v1h-1zM21 19h2v1h-2zM27 19h1v1h-1zM29 19h1v1h-1zM34 19h4v1h-4zM2 20h1v1h-1zM5 20h2v1h-2zM8 20h1v1h-1zM11 20h2v1h-2zM18 20h3v1h-3zM22 20h6v1h-6zM29 20h1v1h-1zM31 20h2v1h-2zM34 20h1v1h-1zM2 21h3v1h-3zM6 21h1v1h-1zM9 21h2v1h-2zM16 21h1v1h-1zM19 21h2v1h-2zM23 21h1v1h-1zM26 21h1v1h-1zM28 21h2v1h-2zM36 21h2v1h-2zM2 22h1v1h-1zM4 22h1v1h-1zM6 22h1v1h-1zM8 22h3v1h-3zM12 22h2v1h-2zM17 22h1v1h-1zM19 22h1v1h-1zM21 22h5v1h-5zM29 22h5v1h-5zM35 22h2v1h-2zM2 23h1v1h-1zM4 23h1v1h-1zM10 23h3v1h-3zM14 23h2v1h-2zM17 23h4v1h-4zM24 23h3v1h-3zM28 23h2v1h-2zM33 23h2v1h-2zM37 23h1v1h-1zM2 24h5v1h-5zM8 24h3v1h-3zM12 24h1v1h-1zM14 24h1v1h-1zM17 24h2v1h-2zM20 24h1v1h-1zM22 24h6v1h-6zM29 24h2v1h-2zM32 24h5v1h-5zM3 25h5v1h-5zM10 25h1v1h-1zM12 25h1v1h-1zM15 25h2v1h-2zM21 25h3v1h-3zM26 25h1v1h-1zM32 25h3v1h-3zM36 25h1v1h-1zM38 25h1v1h-1zM2 26h1v1h-1zM5 26h5v1h-5zM11 26h1v1h-1zM14 26h5v1h-5zM21 26h2v1h-2zM26 26h2v1h-2zM30 26h3v1h-3zM35 26h2v1h-2zM38 26h1v1h-1zM2 27h1v1h-1zM6 27h2v1h-2zM13 27h1v1h-1zM15 27h2v1h-2zM20 27h2v1h-2zM24 27h1v1h-1zM27 27h3v1h-3zM34 27h1v1h-1zM4 28h6v1h-6zM12 28h2v1h-2zM16 28h2v1h-2zM19 28h3v1h-3zM23 28h3v1h-3zM27 28h3v1h-3zM31 28h1v1h-1zM33 28h1v1h-1zM4 29h1v1h-1zM12 29h4v1h-4zM17 29h3v1h-3zM21 29h4v1h-4zM29 29h1v1h-1zM31 29h2v1h-2zM36 29h3v1h-3zM2 30h2v1h-2zM6 30h4v1h-4zM14 30h1v1h-1zM16 30h1v1h-1zM19 30h1v1h-1zM23 30h3v1h-3zM30 30h5v1h-5zM36 30h1v1h-1zM38 30h1v1h-1zM10 31h3v1h-3zM14 31h1v1h-1zM16 31h2v1h-2zM20 31h1v1h-1zM23 31h4v1h-4zM28 31h3v1h-3zM34 31h1v1h-1zM37 31h1v1h-1zM2 32h7v1h-7zM10 32h1v1h-1zM12 32h1v1h-1zM14 32h4v1h-4zM19 32h1v1h-1zM25 32h1v1h-1zM27 32h1v1h-1zM30 32h1v1h-1zM32 32h1v1h-1zM34 32h1v1h-1zM2 33h1v1h-1zM8 33h1v1h-1zM14 33h9v1h-9zM24 33h1v1h-1zM29 33h2v1h-2zM34 33h3v1h-3zM38 33h1v1h-1zM2 34h1v1h-1zM4 34h3v1h-3zM8 34h1v1h-1zM10 34h6v1h-6zM17 34h1v1h-1zM20 34h1v1h-1zM24 34h1v1h-1zM26 34h2v1h-2zM30 34h8v1h-8zM2 35h1v1h-1zM4 35h3v1h-3zM8 35h1v1h-1zM12 35h3v1h-3zM18 35h1v1h-1zM21 35h2v1h-2zM27 35h1v1h-1zM31 35h3v1h-3zM36 35h1v1h-1zM38 35h1v1h-1zM2 36h1v1h-1zM4 36h3v1h-3zM8 36h1v1h-1zM11 36h3v1h-3zM15 36h1v1h-1zM18 36h3v1h-3zM22 36h4v1h-4zM27 36h1v1h-1zM30 36h3v1h-3zM35 36h2v1h-2zM2 37h1v1h-1zM8 37h1v1h-1zM12 37h3v1h-3zM19 37h1v1h-1zM23 37h2v1h-2zM29 37h1v1h-1zM34 37h1v1h-1zM36 37h2v1h-2zM2 38h7v1h-7zM10 38h10v1h-10zM21 38h3v1h-3zM25 38h1v1h-1zM28 38h2v1h-2zM32 38h2v1h-2zM36 38h3v1h-3z" fill="#1b1422"/></svg>';
 const STATIC_HOST = location.protocol === "file:" || /github\.io$/i.test(location.hostname);
 const AUTH = { phone:"", name:"", birth:"", limited: STATIC_HOST };
 let MY_DATA = [], MY_FILTER = "", STY_KIND = "服装穿搭", STY_DAYS = 3, STY_LAST = null;
@@ -5254,19 +5256,41 @@ function openAuthModal(mode, cb){
     const old0 = $id("authMask"); if(old0) old0.remove();
     const d0 = document.createElement("div");
     d0.className = "csmask"; d0.id = "authMask";
-    d0.innerHTML = '<div class="csbox notibox" role="dialog" aria-modal="true" aria-label="限时体验说明">'
+    d0.innerHTML = '<div class="csbox notibox" role="dialog" aria-modal="true" aria-label="在线入口指引">'
       + '<button class="csx" id="authX" type="button" aria-label="关闭">×</button>'
       + '<div class="csseal">启明</div>'
-      + '<div class="cst">限时体验 · 穿搭配色</div>'
-      + '<div class="css" style="margin-top:12px;line-height:1.9;letter-spacing:.5px;font-size:12.5px">'
-      + '当前为静态展示入口，暂不支持手机号注册与个人记录留存。<br/>请向师傅获取带服务的入口完成注册，即可解锁并永久回看。</div>'
-      + '<button type="button" class="hcontact" id="authStaticOk" style="margin-top:16px">知 道 了</button></div>';
+      + '<div class="cst">扫码进入在线服务入口</div>'
+      + '<div class="css" style="margin-top:10px;line-height:1.8;letter-spacing:.4px;font-size:12px">'
+      + '当前为静态展示入口，全部测算可直接体验；<br/>注册留存、个人记录与空间 AI 勘验请扫码进入在线版。</div>'
+      + '<div style="margin:14px auto 8px;padding:9px;background:#fff;border-radius:12px;width:186px;'
+      + 'box-shadow:0 4px 18px rgba(0,0,0,.18);line-height:0">'
+      + QR_SVG + '</div>'
+      + '<div style="font-size:11px;color:#e7d3a8;letter-spacing:1px">微信长按识别 · 或截图扫码进入</div>'
+      + '<div class="actions" style="margin-top:14px;justify-content:center">'
+      + '<button type="button" class="btn" id="authStaticCopy">复制在线入口</button>'
+      + '<button type="button" class="btn ghost" id="authStaticOk">稍后再说</button></div>'
+      + '<div style="margin-top:10px;font-size:10.5px;opacity:.72">扫不开也可联系师傅获取在线入口链接</div>'
+      + '</div>';
     document.body.appendChild(d0);
     const close0 = () => d0.remove();
     d0.querySelector("#authX").onclick = close0;
     d0.querySelector("#authStaticOk").onclick = close0;
+    d0.querySelector("#authStaticCopy").onclick = function(){
+      const txt = LIVE_URL;
+      const done = () => { this.textContent = "已复制 · 发给微信可打开"; };
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(txt).then(done).catch(() => fallbackCopy(txt, done));
+      } else fallbackCopy(txt, done);
+    };
     d0.onclick = e => { if(e.target === d0) close0(); };
     return;
+  }
+  function fallbackCopy(txt, done){
+    const ta = document.createElement("textarea");
+    ta.value = txt; ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand("copy"); done(); } catch(err) {}
+    ta.remove();
   }
   const old = $id("authMask"); if(old) old.remove();
   let cur = mode === "login" ? "login" : "register";
@@ -5397,7 +5421,14 @@ function genStyle(){
 }
 function loadMyRecords(){
   const head = $id("myHead"), btns = $id("myBtns"), list = $id("myList"), chips = $id("myChips");
-  if(STATIC_HOST){ head.textContent = "当前为静态入口，无法读取个人记录；请从带服务的动态入口登录。"; btns.innerHTML = ""; list.innerHTML = ""; chips.style.display = "none"; return; }
+  if(STATIC_HOST){
+    head.textContent = "当前为静态展示入口，个人记录需在在线版查看";
+    btns.innerHTML = '<button class="btn sm" id="myStaticQr">查看在线入口二维码</button>';
+    list.innerHTML = '<div class="logempty">扫码进入在线版，即可注册并永久回看自己的测算记录；也可联系师傅索取在线入口。</div>';
+    chips.style.display = "none";
+    $id("myStaticQr").onclick = () => openAuthModal("register");
+    return;
+  }
   if(!AUTH.phone){
     head.textContent = "请先使用手机号注册或登录，测算记录将自动留存于本账号。";
     btns.innerHTML = '<button class="btn sm" id="myLoginBtn">手机号注册 / 登录</button>';
