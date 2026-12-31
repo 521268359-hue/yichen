@@ -467,6 +467,7 @@
     padding-bottom:7px;border:1px solid rgba(255,255,255,.18);box-shadow:inset 0 -22px 26px rgba(0,0,0,.18)}
   .swatch b{font-size:11px;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.7)}
   .swatch small{font-size:9px;color:#fff;opacity:.92;text-shadow:0 1px 3px rgba(0,0,0,.7)}
+  .swatch.lt b,.swatch.lt small{color:#2a211a;text-shadow:none}
   .stysec{background:#191312;border:1px solid var(--line);border-radius:9px;padding:9px 11px;margin-bottom:8px;
     font-size:12px;color:#d8d0bf;line-height:1.65}
   .stysec h4{margin:0 0 4px;font-size:12px;color:var(--gold-soft)}
@@ -1202,7 +1203,7 @@ header.ny-on .orn .st{filter:drop-shadow(0 0 9px rgba(238,196,126,.65))}
     <button type="button" class="back" data-back>‹ 返回</button>
     <div class="card">
       <h2>限时体验 · 穿搭配色</h2>
-      <div class="note">依每日干支（日干为主、日支为辅）给出未来 1–3 天的配色与穿搭／美甲建议，供日常参考；结果自动存入「我的 · 历史记录」。</div>
+      <div class="note">「烟霞柔彩」新中式低饱和色系：依每日干支（日干阴阳为主、日支为辅）给出未来 1–3 天配色与穿搭／美甲建议，结果自动存入「我的 · 历史记录」。</div>
       <div class="autabs" id="styTabs">
         <button type="button" class="on" data-kind="服装穿搭">服装穿搭</button>
         <button type="button" data-kind="美甲配色">美甲配色</button>
@@ -4295,13 +4296,30 @@ $id("ylDay").onchange = renderYima;
 const STATIC_HOST = location.protocol === "file:" || /github\.io$/i.test(location.hostname);
 const AUTH = { phone:"", name:"", birth:"", limited:false };
 let MY_DATA = [], MY_FILTER = "", STY_KIND = "服装穿搭", STY_DAYS = 3, STY_LAST = null;
-const WX_COLOR = {
-  木: { main:"#2f6b4f", mainN:"墨青绿", sub:"#9bbc8a", subN:"浅豆绿", acc:"#d9b86a", accN:"暖金" },
-  火: { main:"#a32c20", mainN:"朱砂红", sub:"#e0a07a", subN:"杏橘色", acc:"#f0d08a", accN:"浅金" },
-  土: { main:"#8c6a3f", mainN:"驼棕色", sub:"#e2d1b3", subN:"米杏色", acc:"#c9a24a", accN:"琥珀金" },
-  金: { main:"#b9c0c6", mainN:"月白银", sub:"#f3f1ea", subN:"象牙白", acc:"#c9a24a", accN:"香槟金" },
-  水: { main:"#233b54", mainN:"藏青蓝", sub:"#8fa9bf", subN:"雾蓝色", acc:"#d8dee6", accN:"银灰色" }
+/* 烟霞柔彩 · 新中式低饱和色板（日干阴阳分深浅） */
+const STY_MAIN = {
+  "甲": { hex:"#5f7d66", name:"松烟绿" }, "乙": { hex:"#90a894", name:"艾叶青" },
+  "丙": { hex:"#b66659", name:"绛霞红" }, "丁": { hex:"#d69c8c", name:"杏桃粉" },
+  "戊": { hex:"#8f7457", name:"檀茶棕" }, "己": { hex:"#bba184", name:"燕麦棕" },
+  "庚": { hex:"#9faab4", name:"月影灰" }, "辛": { hex:"#c7ced4", name:"素银白" },
+  "壬": { hex:"#4f6780", name:"黛蓝灰" }, "癸": { hex:"#92a9bd", name:"雾水蓝" }
 };
+const STY_SUB = {
+  木: { hex:"#d5dfd2", name:"艾草米" }, 火: { hex:"#efd8c8", name:"杏酪" },
+  土: { hex:"#e8decb", name:"燕麦米" }, 金: { hex:"#e4e8ea", name:"云银白" },
+  水: { hex:"#d0dce5", name:"天青雾" }
+};
+const STY_ACC = {
+  木: { hex:"#8aa58d", name:"苔绿" },  火: { hex:"#d3a297", name:"藕粉" },
+  土: { hex:"#c2ad8e", name:"茶褐" },  金: { hex:"#c9cdd2", name:"银灰" },
+  水: { hex:"#7f97ad", name:"烟蓝" }
+};
+const STY_WX_NAME = { 木:"松烟绿", 火:"绛霞红", 土:"檀茶棕", 金:"月影灰", 水:"黛蓝灰" };
+function styDarkText(hex){
+  const n = parseInt(String(hex).replace("#", ""), 16);
+  if(isNaN(n)) return false;
+  return (0.299 * ((n >> 16) & 255) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255)) > 175;
+}
 function apiJson(url, opt){
   return fetch(url, opt).then(r => r.json().then(d => ({ status:r.status, data:d })))
     .catch(() => ({ status:0, data:{ ok:false, error:"网络不可用" } }));
@@ -4407,19 +4425,19 @@ function dayStyleOf(ymd, kind){
   const p = ymd.split("-").map(Number);
   const gz = dayGanzhi(new Date(p[0], p[1] - 1, p[2]));
   const gw = GAN_WX[gz[0]] || "木", bw = BRANCH_ELEMENT[gz[1]] || "土";
+  const yy = GAN_YY[gz[0]] === 1 ? "阳" : "阴";
   const b2 = (bw === gw) ? (SHENG[bw] || "火") : bw;
   const sw = SHENG[gw] || "火";
-  const c1 = WX_COLOR[gw] || WX_COLOR.木, c2 = WX_COLOR[b2] || WX_COLOR.土;
-  const swc = WX_COLOR[sw] || WX_COLOR.金;
-  const c3 = Object.assign({}, swc, { acc: swc.main, accN: swc.mainN });
+  const m1 = STY_MAIN[gz[0]] || STY_MAIN.甲, s2 = STY_SUB[b2] || STY_SUB.土, a3 = STY_ACC[sw] || STY_ACC.木;
+  const c1 = { main:m1.hex, mainN:m1.name }, c2 = { sub:s2.hex, subN:s2.name }, c3 = { acc:a3.hex, accN:a3.name };
   const avoid = Array.from(new Set([KE[gw], KE[bw]].filter(Boolean))).slice(0, 2)
-    .map(w => w + "（" + ((WX_COLOR[w] || {}).mainN || "—") + "）").join("、") || "无明显慎用色";
+    .map(w => w + "（" + (STY_WX_NAME[w] || "—") + "）").join("、") || "无明显慎用色";
   const detail = kind === "美甲配色"
-    ? "底色取" + c2.subN + "（" + b2 + "），无名指或中指以" + c1.mainN + "（" + gw + "）跳色，"
+    ? "底色取" + c2.subN + "（" + b2 + "），无名指或中指以" + c1.mainN + "（" + yy + gw + "）跳色，"
       + c3.accN + "细线或贴片点缀；通勤宜低饱和，重要场合可加" + c1.mainN + "法式边。慎用色：" + avoid + "。"
-    : "主色取" + c1.mainN + "（" + gw + "），辅助色" + c2.subN + "（" + b2 + "），点缀色" + c3.accN + "（" + sw + "）。"
+    : "主色取" + c1.mainN + "（" + yy + gw + "），辅助色" + c2.subN + "（" + b2 + "），点缀色" + c3.accN + "（" + sw + "）。"
       + "通勤：主色外套或下装＋辅助色内搭，点缀色用于围巾、包袋；重要场合：主色成套更稳重，辅助色提亮。慎用色：" + avoid + "。";
-  return { ymd, gz, gw, bw, b2, sw, c1, c2, c3, avoid, detail };
+  return { ymd, gz, gw, bw, yy, b2, sw, c1, c2, c3, avoid, detail };
 }
 function enterStyle(kind){
   STY_KIND = kind;
@@ -4443,16 +4461,16 @@ function genStyle(){
   for(let i = 0; i < days; i++) rows.push(dayStyleOf(shiftYmd(start, i), STY_KIND));
   const cards = rows.map(d =>
     '<div class="styday"><div class="sdh"><b>' + esc(dateCn(d.ymd)) + '</b>'
-    + '<span class="gz">' + esc(d.gz) + '日</span><small>日干' + esc(d.gw) + ' · 日支' + esc(d.bw) + '</small></div>'
+    +     '<span class="gz">' + esc(d.gz) + '日</span><small>日干' + esc(d.yy + d.gw) + ' · 日支' + esc(d.bw) + '</small></div>'
     + '<div class="swrow">'
-    + '<div class="swatch" style="background:' + d.c1.main + '"><b>主色</b><small>' + esc(d.c1.mainN) + '</small></div>'
-    + '<div class="swatch" style="background:' + d.c2.sub + '"><b>辅助</b><small style="color:#2a211a;text-shadow:none">' + esc(d.c2.subN) + '</small></div>'
-    + '<div class="swatch" style="background:' + d.c3.acc + '"><b>点缀</b><small style="color:#2a211a;text-shadow:none">' + esc(d.c3.accN) + '</small></div>'
+    + '<div class="swatch' + (styDarkText(d.c1.main) ? ' lt' : '') + '" style="background:' + d.c1.main + '"><b>主色</b><small>' + esc(d.c1.mainN) + '</small></div>'
+    + '<div class="swatch' + (styDarkText(d.c2.sub) ? ' lt' : '') + '" style="background:' + d.c2.sub + '"><b>辅助</b><small>' + esc(d.c2.subN) + '</small></div>'
+    + '<div class="swatch' + (styDarkText(d.c3.acc) ? ' lt' : '') + '" style="background:' + d.c3.acc + '"><b>点缀</b><small>' + esc(d.c3.accN) + '</small></div>'
     + '</div>'
     + '<div class="sdtxt">' + esc(d.detail) + '</div></div>'
   ).join("");
-  const html = '<div class="stysec"><h4>' + esc(STY_KIND) + ' · ' + days + ' 天日干支配色</h4>'
-    + esc(start) + ' 起 · 日干定主色、日支承辅助、所生色作点缀，逐日更新。以上为传统五行色彩文化视角的搭配参考，具体以个人喜好与场合为准。</div>'
+  const html = '<div class="stysec"><h4>烟霞柔彩 · ' + esc(STY_KIND) + ' · ' + days + ' 天日干支配色</h4>'
+    + esc(start) + ' 起 · 日干阴阳定主色深浅、日支承辅助、所生色作点缀，逐日更新。以上为传统五行色彩文化视角的搭配参考，具体以个人喜好与场合为准。</div>'
     + cards + '<div class="note" id="stySaved">正在存入我的历史记录…</div>';
   $id("styResult").innerHTML = html;
   const colors = rows.map(d => d.gz + " " + d.c1.mainN + "·" + d.c2.subN + "·" + d.c3.accN).join(" | ");
