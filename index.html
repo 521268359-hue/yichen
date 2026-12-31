@@ -1329,7 +1329,7 @@ header.ny-on .orn .st{filter:drop-shadow(0 0 9px rgba(238,196,126,.65))}
       </div>
       <div id="myList"></div>
     </div>
-    <div class="foot">资料仅本人与师傅可见 · 请妥善保管账号密码</div>
+    <div class="foot">仅个人可见 · 请妥善保管账号密码</div>
   </section>
 
   <div class="brandfoot" id="brandFoot"></div>
@@ -4492,7 +4492,7 @@ function openAuthModal(mode, cb){
     + '<div class="aufield"><label>密码（至少 6 位）</label><input id="auPwd" type="password" placeholder="请设置登录密码" /></div>'
     + '<div class="auerr" id="auErr"></div>'
     + '<div class="pwbtns" style="margin-top:10px"><button class="btn sm" id="auSubmit" type="button">注册并解锁</button></div>'
-    + '<div class="nmtxt" style="margin-top:10px;font-size:10px">手机号由本人填写并留存，不自动读取本机号码；密码加密保存，记录仅本人与师傅可见。</div>'
+    + '<div class="nmtxt" style="margin-top:10px;font-size:10px">手机号由本人填写并留存，不自动读取本机号码；密码加密保存，记录仅个人可见。</div>'
     + '</div>';
   document.body.appendChild(d);
   const switchMode = m => {
@@ -4611,7 +4611,7 @@ function loadMyRecords(){
     $id("myLoginBtn").onclick = () => openAuthModal("register", loadMyRecords);
     return;
   }
-  head.textContent = "账号 " + maskPhone(AUTH.phone) + (AUTH.name ? " · " + esc(AUTH.name) : "") + " · 记录仅本人与师傅可见";
+  head.textContent = "账号 " + maskPhone(AUTH.phone) + (AUTH.name ? " · " + esc(AUTH.name) : "") + " · 仅个人可见";
   btns.innerHTML = '<button class="btn ghost sm" id="myRefresh">刷新</button><button class="btn ghost sm" id="myLogout">退出登录</button>';
   chips.style.display = "";
   list.innerHTML = '<div class="logempty">读取中…</div>';
@@ -4629,11 +4629,16 @@ function loadMyRecords(){
   };
 }
 function renderMyRecords(){
-  const items = MY_DATA.filter(it => !MY_FILTER || it.type === MY_FILTER);
+  const items = MY_DATA.filter(it => {
+    if(it.type === "view") return false;
+    const d = String(it.detail || "").trim();
+    if(!d || /^p-[a-z]+$/.test(d)) return false;
+    return !MY_FILTER || it.type === MY_FILTER;
+  });
   const list = $id("myList");
-  const typeName = { query:"测算", view:"浏览", msg:"留言", space:"堪舆勘验", style:"穿搭配色" };
+  const typeName = { query:"测算", msg:"留言", space:"堪舆勘验", style:"穿搭配色" };
   document.querySelectorAll("#myChips button").forEach(b => b.classList.toggle("on", b.dataset.mt === MY_FILTER));
-  if(!items.length){ list.innerHTML = '<div class="logempty">还没有这类记录，去测一卦或试试限时穿搭配色吧</div>'; return; }
+  if(!items.length){ list.innerHTML = '<div class="logempty">' + (MY_FILTER ? "还没有这类记录" : "还没有测算记录，去测一卦或试试限时穿搭配色吧") + '</div>'; return; }
   list.innerHTML = items.map(it =>
     '<div class="myitem"><div class="mh"><span class="tag ' + (it.type === "style" ? "good" : "warn") + '">' + (typeName[it.type] || "记录") + '</span>'
     + '<b>' + esc(it.module || it.page || "页面浏览") + '</b><span>' + esc(it.ts || "") + '</span></div>'
