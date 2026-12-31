@@ -778,6 +778,10 @@ body.on-home .homebar{display:none}
 .sp-item-r{font-size:10.5px;color:var(--gold);margin-top:4px}
 .sp-item-d{font-size:11.5px;color:#dccdb9;line-height:1.65;margin-top:4px}
 .sp-note{padding:9px 12px;font-size:10.5px;color:var(--muted);line-height:1.65;border-top:1px solid rgba(208,166,96,.12)}
+.sp-layer{padding:8px 12px 5px;font-size:11.5px;font-weight:600;letter-spacing:1px;color:#f0c677;
+  background:rgba(212,168,94,.08);border-top:1px solid rgba(208,166,96,.2)}
+.sp-prio{padding:7px 12px;font-size:11px;color:#ffe0a8;line-height:1.6;background:rgba(185,68,56,.1);
+  border-top:1px solid rgba(208,166,96,.12)}
 
 /* 师傅端空间勘验研判 */
 .sprevbox{max-height:86vh;overflow:auto;text-align:left}
@@ -5250,8 +5254,10 @@ function initDreamMsg(){
     }
     function renderSpaceReport(text){
       const lines = String(text || "").split(/\n+/).map(x => x.trim()).filter(Boolean);
-      let h = '<div class="sp-rep"><div class="sp-rep-h">二十四山勘验记录</div>';
+      let h = '<div class="sp-rep"><div class="sp-rep-h">空间堪舆勘验记录</div>';
       lines.forEach(ln => {
+        if(/^【[一二三四]层/.test(ln)){ h += '<div class="sp-layer">' + escHtml(ln.replace(/[【】]/g, "")) + '</div>'; return; }
+        if(/^调整优先级/.test(ln)){ h += '<div class="sp-prio">' + escHtml(ln) + '</div>'; return; }
         if(/^未入镜|^以上为/.test(ln)){ h += '<div class="sp-note">' + escHtml(ln) + '</div>'; return; }
         const m = ln.match(/【位置】([^｜\n]*)｜?\s*【对应山向】([^｜\n]*)｜?\s*【依据】([^｜\n]*)｜?\s*【把握程度】(.+)$/);
         if(m){
