@@ -5838,6 +5838,7 @@ function initDreamMsg(){
     };
     refresh();
     setInterval(refresh, 60000);
+    window.__calendarBadgeOf = calendarBadgeOf;
     window.__clearNewYear = () => { b.remove(); w.remove(); hd.classList.remove("ny-on");
       if(st && st.dataset.nyOrig) st.innerHTML = st.dataset.nyOrig; };
   }
