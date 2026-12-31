@@ -28,10 +28,18 @@
   .brand{font-family:"Songti SC","STSong",serif;font-size:25px;letter-spacing:4px;color:var(--gold-soft);
     font-weight:600;text-shadow:0 0 20px rgba(212,168,94,.22)}
   .sub{font-size:11px;color:#c2b29c;letter-spacing:2px;margin-top:6px}
-  .seal{display:inline-block;background:linear-gradient(135deg,#c85040,#a3352a);
-    border:1px solid rgba(239,214,162,.65);color:#fbe9c8;font-family:"Songti SC","STSong",serif;
-    font-size:11px;padding:2px 6px;border-radius:3px;margin-left:8px;vertical-align:middle;letter-spacing:2px;
-    box-shadow:0 0 0 2px rgba(185,68,56,.16)}
+  .seal{display:inline-block;background:rgba(160,60,48,.36);
+    border:1px solid rgba(239,214,162,.34);color:rgba(251,233,200,.72);font-family:"Songti SC","STSong",serif;
+    font-size:10px;padding:1px 5px;border-radius:3px;margin-left:7px;vertical-align:middle;letter-spacing:2px;
+    opacity:.62}
+  #myCenterBtn{position:absolute;top:16px;right:0;z-index:3;display:inline-flex;align-items:center;gap:4px;
+    cursor:pointer;font-family:inherit;font-size:11px;letter-spacing:.5px;padding:4px 9px;border-radius:14px;
+    background:rgba(40,30,26,.82);border:1px solid rgba(212,168,94,.62);color:#f0d9ae;line-height:1.3;
+    box-shadow:0 2px 10px rgba(0,0,0,.25);transition:.2s}
+  #myCenterBtn:hover{border-color:var(--gold);background:rgba(62,44,34,.95)}
+  #myCenterBtn svg{flex:none}
+  #myCenterBtn .cdot{width:5px;height:5px;border-radius:50%;background:#79b98a;display:none}
+  #myCenterBtn.on .cdot{display:inline-block}
   .card{background:linear-gradient(180deg,rgba(42,33,29,.55),rgba(30,24,22,.94));
     border:1px solid var(--line);border-radius:12px;padding:18px;margin-bottom:14px;position:relative}
   .card::before{content:"";position:absolute;inset:4px;border:1px solid rgba(212,168,94,.08);
@@ -505,6 +513,28 @@
   .myitem .mh{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:11px;color:var(--muted)}
   .myitem .mh b{color:var(--gold-soft);font-size:12.5px}
   .myitem .md{margin-top:5px;line-height:1.6;word-break:break-all}
+  .pcard-h{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .pcard-h h2{margin:0}
+  .pcard-h em{font-style:normal;font-size:11px;color:var(--gold-soft)}
+  .pbazi{background:#191312;border:1px solid var(--line);border-radius:9px;padding:9px 11px;margin-bottom:7px}
+  .pbazi .ph{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--gold-soft);flex-wrap:wrap}
+  .pbazi .ph small{font-size:10px;color:var(--muted);margin-left:auto}
+  .pbazi .pd{font-size:11px;color:var(--muted);margin-top:4px;line-height:1.55}
+  .mcbtns{display:flex;gap:6px;flex-wrap:wrap;margin-top:7px}
+  .mcbtn{border:1px solid var(--line);background:var(--card2);color:var(--gold-soft);border-radius:6px;
+    padding:3px 9px;font-size:11px;cursor:pointer;font-family:inherit}
+  .mcbtn.del{color:#d99080;border-color:rgba(185,68,56,.38)}
+  .mc-colorchips{display:flex;gap:8px;flex-wrap:wrap;margin:9px 0 4px}
+  .mc-colorchips button{width:26px;height:26px;border-radius:50%;border:2px solid rgba(255,255,255,.22);
+    cursor:pointer;padding:0}
+  .mc-colorchips button.on{border-color:var(--gold-soft);box-shadow:0 0 0 2px rgba(212,168,94,.32)}
+  .mc-res{margin-top:10px}
+  .mc-res .myitem{margin-bottom:6px}
+  .mc-tag{display:inline-block;font-size:10px;padding:1px 7px;border-radius:10px;border:1px solid rgba(212,168,94,.45);
+    color:var(--gold-soft);background:rgba(212,168,94,.12)}
+  .mc-tag.good{border-color:rgba(130,185,145,.55);color:#b8dfc0;background:rgba(100,160,115,.12)}
+  .mc-tag.warn{border-color:rgba(220,150,100,.55);color:#f0c399;background:rgba(200,130,80,.12)}
+  .mc-tag.bad{border-color:rgba(220,107,88,.55);color:#f0a89b;background:rgba(185,68,56,.14)}
   /* 管理员入口（客户端共用） */
   .admask{position:fixed;inset:0;background:rgba(8,6,6,.8);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;z-index:99;padding:20px}
   .adbox{width:100%;max-width:330px;background:linear-gradient(180deg,#2a211d,#191312);border:1px solid var(--gold);border-radius:14px;padding:22px 20px 18px;text-align:center;box-shadow:0 18px 50px rgba(0,0,0,.6)}
@@ -810,12 +840,16 @@ header.ny-on::after{content:"";position:absolute;inset:0;z-index:0;pointer-event
     radial-gradient(1.2px 1.2px at 92% 56%,rgba(235,192,120,.35),transparent)}
 header.ny-on .orn,header.ny-on .brand,header.ny-on .sub{position:relative;z-index:1}
 header.ny-on .orn .st{filter:drop-shadow(0 0 9px rgba(238,196,126,.65))}
-.ny-badge{position:absolute;top:18px;left:0;z-index:2;pointer-events:none;padding:3px 11px;border-radius:14px;
+.ny-badge{position:absolute;top:16px;left:0;z-index:2;pointer-events:none;padding:3px 11px;border-radius:14px;
   background:linear-gradient(135deg,#a32c20,#7e1e16);border:1px solid rgba(226,186,118,.85);
   color:#ffe8c2;font-size:10.5px;letter-spacing:1px;font-family:"Songti SC","STSong",serif;
   box-shadow:0 0 12px rgba(185,68,56,.25);line-height:1.5}
-.ny-wish{position:absolute;top:22px;right:0;z-index:2;pointer-events:none;color:rgba(224,186,126,.8);
-  font-family:"Songti SC","STSong",serif;font-size:10px;letter-spacing:1.5px;line-height:1.5}
+.ny-badge.jie{background:linear-gradient(135deg,#3a5d75,#273d50);border-color:rgba(158,202,228,.7);
+  color:#e3f2fc;box-shadow:0 0 10px rgba(90,150,190,.2)}
+.ny-badge.lunar{background:rgba(40,31,26,.78);border-color:rgba(212,168,94,.48);color:#e9d3ad;
+  box-shadow:none;font-size:10px;padding:3px 10px}
+.ny-wish{position:relative;display:block;margin-top:2px;text-align:center;z-index:2;pointer-events:none;
+  color:rgba(224,186,126,.8);font-family:"Songti SC","STSong",serif;font-size:10px;letter-spacing:1.5px;line-height:1.5}
 /*__HOME_CSS_END__*/
 </style>
 </head>
@@ -824,6 +858,7 @@ header.ny-on .orn .st{filter:drop-shadow(0 0 9px rgba(238,196,126,.65))}
   <header>
     <div class="orn"><span class="ln"></span><span class="st"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1l2.4 8.6L23 12l-8.6 2.4L12 23l-2.4-8.6L1 12l8.6-2.4z"/></svg></span><span class="ln r"></span></div>
     <div class="brand" id="brandTitle">烨辰启明星系统<span class="seal">启明</span></div>
+    <button type="button" id="myCenterBtn" aria-label="个人中心"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c0-3.6 3.1-5.8 7-5.8s7 2.2 7 5.8"/></svg><span>个人中心</span><i class="cdot"></i></button>
   </header>
 
 <!--__HOME_MODULES_START__-->
@@ -1252,13 +1287,39 @@ header.ny-on .orn .st{filter:drop-shadow(0 0 9px rgba(238,196,126,.65))}
     <div class="foot">以上为传统五行色彩文化视角的搭配参考 · 具体以个人喜好与实际场合为准</div>
   </section>
 
-  <!-- 我的 · 历史记录 -->
+  <!-- 个人中心 -->
   <section class="page" id="p-my">
     <button type="button" class="back" data-back>‹ 返回</button>
     <div class="card">
-      <h2>我的 · 历史记录</h2>
+      <h2>个人中心</h2>
       <div id="myHead" class="note">请先使用手机号注册或登录，测算记录将自动留存于本账号。</div>
       <div id="myBtns" class="actions" style="margin-top:4px"></div>
+    </div>
+    <div class="card">
+      <div class="pcard-h"><h2>我的八字排盘</h2><em id="myBaziCount">0 / 10</em></div>
+      <div class="note" style="margin:8px 0">在「八字排盘」测算后点「保存到我的档案」，可保存 10 个以内；自选色穿搭会直接调用这里保存的喜用神。</div>
+      <div id="myBaziList"></div>
+      <div class="actions" style="margin-top:8px"><button type="button" class="btn sm" id="myBaziSave">＋ 保存当前排盘（最多 10 个）</button></div>
+    </div>
+    <div class="card">
+      <h2>手机号综合对比</h2>
+      <div class="note" style="margin:8px 0">按号码本身吉凶对比 1～2 个手机号，并列展示本卦、等级、数理五行与差异结论；只填 1 个也可单独详看。</div>
+      <input id="mcNum1" inputmode="numeric" maxlength="11" placeholder="手机号 A（11 位）" />
+      <input id="mcNum2" inputmode="numeric" maxlength="11" placeholder="手机号 B（选填，11 位）" style="margin-top:7px" />
+      <div class="actions" style="margin-top:10px"><button type="button" class="btn sm" id="mcNumGo">输入 1～2 个号码对比</button></div>
+      <div id="mcNumRes" class="mc-res"></div>
+    </div>
+    <div class="card">
+      <h2>自选色穿搭建议</h2>
+      <div class="note" style="margin:8px 0">输入想穿的颜色或点选色卡，结合本人已保存八字喜用＋当日干支，给出适配度、主辅点缀、场合与调整建议。</div>
+      <select id="mcColorBazi" style="margin-bottom:7px"><option value="">请先保存一个八字排盘</option></select>
+      <input id="mcColor" placeholder="输入颜色，如 雾霭蓝 / 焦糖棕 / #4f6780" />
+      <div class="mc-colorchips" id="mcColorChips"></div>
+      <div class="actions" style="margin-top:4px"><button type="button" class="btn sm" id="mcColorGo">生成穿搭建议</button></div>
+      <div id="mcColorRes" class="mc-res"></div>
+    </div>
+    <div class="card">
+      <h2>我的 · 历史记录</h2>
       <div class="admchips" id="myChips" style="display:none">
         <button type="button" class="on" data-mt="">全部</button>
         <button type="button" data-mt="query">测算</button>
@@ -1268,7 +1329,7 @@ header.ny-on .orn .st{filter:drop-shadow(0 0 9px rgba(238,196,126,.65))}
       </div>
       <div id="myList"></div>
     </div>
-    <div class="foot">记录仅本人与师傅可见 · 请妥善保管账号密码</div>
+    <div class="foot">资料仅本人与师傅可见 · 请妥善保管账号密码</div>
   </section>
 
   <div class="brandfoot" id="brandFoot"></div>
@@ -3416,7 +3477,7 @@ function renderName(){
 }
 
 /* ================= 八字排盘（子平派 / 邵伟华派） ================= */
-let bzSex = "male", bzCal = "solar", bzMode = "shaoweihua";
+let bzSex = "male", bzCal = "solar", bzMode = "shaoweihua", LAST_BAZI = null;
 const GAN_WX = { "甲":"木","乙":"木","丙":"火","丁":"火","戊":"土","己":"土","庚":"金","辛":"金","壬":"水","癸":"水" };
 const GAN_YY = { "甲":1,"乙":0,"丙":1,"丁":0,"戊":1,"己":0,"庚":1,"辛":0,"壬":1,"癸":0 };
 const HIDDEN = { "子":["癸"], "丑":["己","癸","辛"], "寅":["甲","丙","戊"], "卯":["乙"], "辰":["戊","乙","癸"],
@@ -3840,10 +3901,21 @@ function renderBazi(){
     }
   }
 
-  h += '<div class="actions"><button class="btn ghost sm" id="copyBz">复制八字排盘</button></div>';
+  LAST_BAZI = {
+    name: nameTxt, date: dateStr, time: timeStr, sex: bzSex,
+    cal: bzCal === "solar" ? "公历" : "农历", mode: bzMode === "ziping" ? "子平派" : "邵伟华派",
+    pillars: bx.pillars.map(p => p.stem + p.branch).join(" "),
+    dayGan: bx.dayGan + bx.dayWx,
+    favor: (bzMode === "ziping" ? bx.ziping.favor : bx.shao.favor).join("、"),
+    avoid: (bzMode === "ziping" ? bx.ziping.avoid : bx.shao.avoid).join("、"),
+    summary: bzMode === "ziping" ? bx.ziping.ge : (bx.strength + " · 喜用 " + (bx.shao.favor.join("、") || "—")),
+  };
+  h += '<div class="actions"><button class="btn ghost sm" id="copyBz">复制八字排盘</button>'
+    + '<button class="btn sm" id="saveBaziBtn">保存到我的档案</button></div>';
   h += brandCard();
   box.innerHTML = h;
   bindBrandCard();
+  $id("saveBaziBtn").onclick = saveCurrentBazi;
   box.querySelectorAll(".bzyun button[data-yi]").forEach(btn => {
     btn.onclick = () => openYunModal(bx, +btn.dataset.yi);
   });
@@ -4270,7 +4342,7 @@ function switchPage(id){
     if(fab0) fab0.style.display = "none";
     if(lp0) lp0.style.display = "none";
   } else if(typeof syncAuthUI === "function") syncAuthUI();
-  if(id === "p-my") loadMyRecords();
+  if(id === "p-my"){ loadMyRecords(); if(typeof loadMyBazi === "function") loadMyBazi(); }
 }
 
 document.querySelectorAll("nav button").forEach(b => b.onclick = () => switchPage(b.dataset.page));
@@ -4359,6 +4431,8 @@ function apiPost(url, body){
 function maskPhone(p){ return String(p || "").replace(/(\d{3})\d{4}(\d{4})/, "$1****$2"); }
 function syncAuthUI(){
   const on = !!AUTH.phone;
+  const cb = $id("myCenterBtn");
+  if(cb) cb.classList.toggle("on", on);
   const sub = $id("myEntrySub");
   if(sub) sub.textContent = on ? (maskPhone(AUTH.phone) + " · 点击查看我的历史记录") : "手机号注册 · 留存自己的测算与报告";
   const lk = on ? "已解锁" : "需注册";
@@ -4583,6 +4657,10 @@ $id("limMy").onclick = () => {
   else switchPage("p-my");
 };
 $id("myEntryBtn").onclick = () => switchPage("p-my");
+$id("myCenterBtn").onclick = () => {
+  if(AUTH.phone) switchPage("p-my");
+  else openAuthModal("register", () => switchPage("p-my"));
+};
 document.querySelectorAll("[data-back]").forEach(b => b.onclick = () => switchPage("p-home"));
 document.querySelectorAll("#styTabs button").forEach(b => b.onclick = () => {
   STY_KIND = b.dataset.kind;
@@ -4597,6 +4675,255 @@ document.querySelectorAll("#styDays button").forEach(b => b.onclick = () => {
 });
 $id("styGen").onclick = genStyle;
 document.querySelectorAll("#myChips button").forEach(b => b.onclick = () => { MY_FILTER = b.dataset.mt; renderMyRecords(); });
+
+/* ===== 个人中心 · 我的八字排盘（最多 10 个） ===== */
+let MY_BAZI = [];
+function myTip(msg){
+  let t = $id("myTipBar");
+  if(!t){ t = document.createElement("div"); t.id = "myTipBar"; t.className = "note"; t.style.marginTop = "8px"; $id("p-my").appendChild(t); }
+  t.textContent = msg; t.style.display = "";
+  clearTimeout(window.__myTipTimer);
+  window.__myTipTimer = setTimeout(() => { t.style.display = "none"; }, 3600);
+}
+function loadMyBazi(){
+  const list = $id("myBaziList"), cnt = $id("myBaziCount"), sel = $id("mcColorBazi");
+  if(STATIC_HOST || !AUTH.phone){
+    MY_BAZI = []; cnt.textContent = "0 / 10";
+    list.innerHTML = '<div class="note">注册并登录后，可在这里保存和回看自己的八字排盘。</div>';
+    if(sel){ sel.innerHTML = '<option value="">请先保存一个八字排盘</option>'; }
+    return;
+  }
+  apiJson("/api/my/bazi").then(({ data:d }) => {
+    MY_BAZI = (d && d.items) || [];
+    cnt.textContent = MY_BAZI.length + " / 10";
+    if(!MY_BAZI.length){
+      list.innerHTML = '<div class="note">尚未保存排盘。到「八字排盘」测算后点「保存到我的档案」即可留存。</div>';
+    } else {
+      list.innerHTML = MY_BAZI.map(x =>
+        '<div class="pbazi"><div class="ph"><b>' + esc(x.name || "未命名") + '</b><span>' + esc(x.sex) + ' · ' + esc(x.date) + ' ' + esc(x.time) + '</span>'
+        + '<small>' + esc(x.ts || "") + '</small></div>'
+        + '<div class="pd">四柱：' + esc(x.pillars) + '　日主：' + esc(x.dayGan) + '<br/>喜用：' + esc(x.favor || "—")
+        + '　忌：' + esc(x.avoid || "—") + '　·　' + esc(x.summary || "") + '</div>'
+        + '<div class="mcbtns"><button type="button" class="mcbtn" data-bzview="' + esc(x.id) + '">查看完整盘</button>'
+        + '<button type="button" class="mcbtn del" data-bzdel="' + esc(x.id) + '">删除</button></div></div>'
+      ).join("");
+      list.querySelectorAll("[data-bzview]").forEach(b => b.onclick = () => viewMyBazi(b.dataset.bzview));
+      list.querySelectorAll("[data-bzdel]").forEach(b => b.onclick = () => delMyBazi(b.dataset.bzdel));
+    }
+    if(sel){
+      sel.innerHTML = MY_BAZI.length
+        ? MY_BAZI.map((x, i) => '<option value="' + esc(x.id) + '">' + (i === 0 ? "最近 · " : "") + esc(x.name || "排盘") + '（' + esc(x.date) + ' · 喜用 ' + esc(x.favor || "—") + '）</option>').join("")
+        : '<option value="">请先保存一个八字排盘</option>';
+    }
+  });
+}
+function saveCurrentBazi(){
+  if(!LAST_BAZI){ myTip("请先到「八字排盘」测算一次，再点保存到我的档案"); switchPage("p-bazi"); return; }
+  if(!AUTH.phone){ openAuthModal("register", () => saveCurrentBazi()); return; }
+  const payload = Object.assign({}, LAST_BAZI, { cal:"公历" });
+  apiPost("/api/my/bazi", payload).then(({ status, data:d }) => {
+    if(d && d.ok){ loadMyBazi(); myTip("✓ 已保存到「我的八字排盘」（" + d.count + " / 10）"); }
+    else if(status === 409) myTip("最多保存 10 个排盘，请先删除一个再保存。");
+    else myTip("保存失败，请稍后重试。");
+  });
+}
+function viewMyBazi(id){
+  const x = MY_BAZI.find(v => v.id === id);
+  if(!x) return;
+  const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(x.date);
+  if(!m) return;
+  bzSex = x.sex === "女" ? "female" : "male";
+  bzCal = "solar"; bzMode = x.mode === "子平派" ? "ziping" : "shaoweihua";
+  document.querySelectorAll("[data-bzsex]").forEach(b => b.classList.toggle("on", b.dataset.bzsex === bzSex));
+  document.querySelectorAll("[data-bzcal]").forEach(b => b.classList.toggle("on", b.dataset.bzcal === bzCal));
+  document.querySelectorAll("[data-bzmode]").forEach(b => b.classList.toggle("on", b.dataset.bzmode === bzMode));
+  $id("bzSolarBox").style.display = ""; $id("bzLunarBox").style.display = "none";
+  $id("bzName").value = x.name || "";
+  $id("bzInput").value = x.date + "T" + (x.time || "12:00");
+  renderBazi();
+  switchPage("p-bazi");
+}
+function delMyBazi(id){
+  if(!confirm("确定删除这个已保存的八字排盘吗？")) return;
+  apiPost("/api/my/bazi/delete", { id }).then(({ data:d }) => {
+    if(d && d.ok){ loadMyBazi(); myTip("已删除，当前 " + d.count + " / 10"); }
+    else myTip("删除失败，请稍后重试。");
+  });
+}
+$id("myBaziSave").onclick = saveCurrentBazi;
+
+/* ===== 个人中心 · 手机号综合对比（1～2 个，号码本身吉凶） ===== */
+function mcNumInfo(raw){
+  const r = calcGua(raw);
+  if(r.err) return { err:r.err };
+  const lr = loveReading(r, "male", null);
+  const adv = wuxingAdvice(r.ben);
+  const base = { "吉":76, "中吉":68, "小耗":52, "凶":38 }[r.jd.level] || 60;
+  const good = NUM_GOOD_HEX.indexOf(r.ben.n) >= 0 || NUM_GOOD_HEX.indexOf(r.bian.n) >= 0;
+  const bonus = Math.max(-8, Math.min(10, lr.st.score || 0));
+  const score = Math.max(30, Math.min(98, base + bonus + (good ? 8 : 0)));
+  const grade = score >= 82 ? "吉" : score >= 70 ? "中吉" : score >= 55 ? "平" : "欠佳";
+  return { digits:r.digits, r, lr, adv, good, score, grade,
+           gua:r.ben.n + "（" + r.ben.p + "宫·" + r.ben.e + "）",
+           st:lr.st.level.name + "（" + lr.st.score + "）",
+           wx:adv.els.join("、") };
+}
+function mcNumCard(tag, x){
+  const cls = x.score >= 82 ? "good" : x.score >= 70 ? "good" : x.score >= 55 ? "warn" : "bad";
+  return '<div class="myitem"><div class="mh"><span class="mc-tag ' + cls + '">' + x.score + ' 分 · ' + x.grade + '</span>'
+    + '<b>号码 ' + tag + '：' + esc(maskPhone(x.digits)) + '</b></div>'
+    + '<div class="md">本卦：' + esc(x.gua) + '　体用：' + esc(x.r.rel + "（" + x.r.jd.level + "）") + '<br/>'
+    + '数理五行：' + esc(x.wx) + '　用神旺衰：' + esc(x.st) + '<br/>'
+    + '好项：' + (x.good ? '本卦/变卦入好卦名单；' : '') + esc(x.r.jd.text)
+    + (x.score < 70 ? '<br/><span style="color:#e8b39e">留意：可再比对其他号段，或联系师傅按个人喜用细核。</span>' : '')
+    + '</div></div>';
+}
+function compareMyNumbers(){
+  const box = $id("mcNumRes");
+  const a = mcNumInfo($id("mcNum1").value.trim()), bRaw = $id("mcNum2").value.trim();
+  if(a.err){ box.innerHTML = '<div class="note">' + esc(a.err) + '</div>'; return; }
+  if(bRaw && !/^\d{11}$/.test(bRaw)){ box.innerHTML = '<div class="note">手机号 B 请输入完整的 11 位数字。</div>'; return; }
+  let h = mcNumCard("A", a);
+  let summary = "号码 A：" + a.score + " 分（" + a.grade + " · " + a.gua + "）";
+  let b = null;
+  if(bRaw){
+    b = mcNumInfo(bRaw);
+    if(b.err){ box.innerHTML = '<div class="note">' + esc(b.err) + '</div>'; return; }
+    h += mcNumCard("B", b);
+    const diff = Math.abs(a.score - b.score);
+    const better = a.score >= b.score ? "A" : "B";
+    const w = a.score >= b.score ? a : b;
+    const why = w.good ? "落入好卦名单" : (w.r.rel + "·" + w.r.jd.level + "，用神" + w.st.split("（")[0]);
+    summary = diff <= 3
+      ? "两号总分相近（A " + a.score + " / B " + b.score + "），体用与旺衰难分轩轾，可按尾数喜好与记忆度定。"
+      : ("号码 " + better + " 较优，高 " + diff + " 分（" + w.score + " 分·" + w.grade + "）：" + why + "；另一个可作备用。" + (Math.min(a.score, b.score) < 70 ? " 若拟换号，建议请师傅结合八字喜用再核号段。" : ""));
+  }
+  h += '<div class="note" style="margin-top:4px">差异结论：' + esc(summary) + '</div>';
+  box.innerHTML = h;
+  apiPost("/api/my/save", {
+    module:"手机号综合对比", detail:summary,
+    gua:"A " + a.gua + (b ? " | B " + b.gua : ""),
+    rel:"A " + a.grade + (b ? " | B " + b.grade : ""),
+    ys:"号码本身吉凶"
+  });
+}
+$id("mcNumGo").onclick = compareMyNumbers;
+
+/* ===== 个人中心 · 自选色穿搭建议（本人八字喜用＋当日干支） ===== */
+const MC_SWATCH = [
+  { name:"雾霭蓝", hex:"#4f6780" }, { name:"松烟绿", hex:"#5f7d66" },
+  { name:"绛霞红", hex:"#b66659" }, { name:"檀茶棕", hex:"#8f7457" },
+  { name:"月影灰", hex:"#9faab4" }, { name:"杏桃粉", hex:"#d69c8c" },
+  { name:"燕麦棕", hex:"#bba184" }, { name:"黛蓝灰", hex:"#3d4d5e" }
+];
+const MC_KW = {
+  木:["绿","青","翠","碧","苔","松","草","橄榄","艾","豆绿"],
+  火:["红","粉","橙","绛","霞","杏","桃","珊瑚","紫","朱","赤","橘","焦糖"],
+  土:["黄","棕","咖","驼","米","土","茶","麦","姜","沙","焦糖"],
+  金:["白","银","灰","铂","象牙","素","月影","珠"],
+  水:["蓝","靛","黛","黑","玄","湖","海","雾","天青","藏青","墨"]
+};
+const MC_OCC = {
+  木:"适合会友、文创、通勤与需要亲和力的场合，清爽而不张扬。",
+  火:"适合社交、喜庆与需要展现热情的场合；正式谈判可降饱和度。",
+  土:"适合商务、面谈与需要稳重可托的场合，耐看且压得住场。",
+  金:"适合正式会面、签约与需要利落分寸感的场合，简洁得体。",
+  水:"适合洽谈、静思、夜间与需要沉静气场的场合，含蓄有度。"
+};
+function mcColorElement(input){
+  const s = String(input || "").trim().toLowerCase();
+  if(!s) return { el:"", hex:"" };
+  const hm = /^#?([0-9a-f]{6}|[0-9a-f]{3})$/i.exec(s);
+  if(hm){
+    let h = hm[1];
+    if(h.length === 3) h = h.split("").map(c => c + c).join("");
+    const r = parseInt(h.slice(0,2),16)/255, g = parseInt(h.slice(2,4),16)/255, b = parseInt(h.slice(4,6),16)/255;
+    const mx = Math.max(r,g,b), mn = Math.min(r,g,b), d = mx - mn, l = (mx + mn)/2;
+    let hue = 0;
+    if(d){
+      if(mx === r) hue = ((g - b)/d) % 6;
+      else if(mx === g) hue = (b - r)/d + 2;
+      else hue = (r - g)/d + 4;
+      hue = (hue * 60 + 360) % 360;
+    }
+    const sat = mx ? d / mx : 0;
+    let el;
+    if(sat < .16) el = l > .78 ? "金" : l < .24 ? "水" : "金";
+    else if(hue < 18 || hue >= 330) el = "火";
+    else if(hue < 45) el = "土";
+    else if(hue < 75) el = "土";
+    else if(hue < 165) el = "木";
+    else if(hue < 255) el = "水";
+    else el = "火";
+    return { el, hex:"#" + h.toUpperCase() };
+  }
+  let best = "", bestScore = 0;
+  for(const el of Object.keys(MC_KW)){
+    let sc = 0;
+    for(const k of MC_KW[el]) if(s.indexOf(k) >= 0) sc += k.length + 1;
+    if(sc > bestScore){ bestScore = sc; best = el; }
+  }
+  return { el:best, hex:"" };
+}
+$id("mcColorChips").innerHTML = MC_SWATCH.map(c =>
+  '<button type="button" title="' + c.name + '" data-mccolor="' + c.name + '" style="background:' + c.hex + '"></button>'
+).join("");
+document.querySelectorAll("#mcColorChips button").forEach(b => b.onclick = () => {
+  $id("mcColor").value = b.dataset.mccolor;
+  document.querySelectorAll("#mcColorChips button").forEach(x => x.classList.toggle("on", x === b));
+});
+function genMyColorAdvice(){
+  const box = $id("mcColorRes"), raw = $id("mcColor").value.trim();
+  if(!AUTH.phone){ openAuthModal("register", () => genMyColorAdvice()); return; }
+  if(!raw){ box.innerHTML = '<div class="note">请先输入想穿的颜色名称或色值（如 雾霭蓝、#4f6780）。</div>'; return; }
+  const sel = $id("mcColorBazi"), pick = MY_BAZI.find(x => x.id === sel.value) || MY_BAZI[0];
+  if(!pick){ box.innerHTML = '<div class="note">还没有保存八字排盘。请先在「八字排盘」测算并点「保存到我的档案」，才能结合本人喜用给建议。</div>'; return; }
+  const ce = mcColorElement(raw);
+  if(!ce.el){ box.innerHTML = '<div class="note">未能识别这个颜色，试试「雾霭蓝 / 松烟绿 / 焦糖棕」或 #4f6780 这类标准色值。</div>'; return; }
+  const favor = String(pick.favor || "").split(/[、,\s]+/).filter(Boolean);
+  const avoid = String(pick.avoid || "").split(/[、,\s]+/).filter(Boolean);
+  const now = new Date(), y = now.getFullYear(), m = now.getMonth() + 1, d = now.getDate();
+  const gz = dayGanzhiYmd(y, m, d), dayGan = gz[0], dayEl = GAN_WX[dayGan] || "土";
+  let score = 62;
+  if(favor.includes(ce.el)) score += 20;
+  if(avoid.includes(ce.el)) score -= 18;
+  if(ce.el === dayEl) score += 6;
+  else if(WU_SHENG[dayEl] === ce.el) score += 2;
+  else if(WU_SHENG[ce.el] === dayEl) score -= 3;
+  score = Math.max(28, Math.min(96, score));
+  const tag = score >= 82 ? "很适配" : score >= 68 ? "可用" : score >= 52 ? "需调整" : "慎用";
+  const cls = score >= 82 ? "good" : score >= 68 ? "good" : score >= 52 ? "warn" : "bad";
+  const mainEl = favor[0] || dayEl, accEl = favor[1] || WU_SHENG[mainEl] || "金";
+  const sub = STY_SUB[mainEl] || STY_SUB.土, acc = STY_ACC[accEl] || STY_ACC.金;
+  const mainName = score >= 68 ? raw : ((STY_MAIN[mainEl] && STY_MAIN[mainEl].name) || sub.name);
+  const avoidNames = avoid.map(e => (STY_MAIN[e] && STY_MAIN[e].name) || e).join("、") || "过浓的忌神色";
+  const adjust = score >= 82
+    ? "可作为当日主色大面积穿着，与辅助色、点缀色按 7:2:1 分配即可。"
+    : score >= 68
+      ? "可作主色或大面积单品，配中性辅助色压住即可，避免整身过满。"
+      : score >= 52
+        ? "建议降为内搭或下装，主色改用「" + mainName + "」，把所选色控制在两成以内。"
+        : "不宜作主色，建议仅作小面积点缀（围巾、配饰、美甲），主色换「" + mainName + "」更贴合本人喜用。";
+  const detail = "【自选色穿搭建议】想穿：" + raw + "（属" + ce.el + "）· 适配 " + score + "% · " + tag
+    + "\n本人：" + (pick.name || "已存排盘") + " " + pick.date + "，喜用 " + (favor.join("、") || "—") + "，忌 " + (avoid.join("、") || "—")
+    + "\n今日：" + gz + "日（日干" + dayGan + "属" + dayEl + "）"
+    + "\n主辅点缀：主色 " + mainName + " / 辅助 " + sub.name + " / 点缀 " + acc.name
+    + "\n场合：" + MC_OCC[ce.el]
+    + "\n调整：" + adjust + " 慎用：" + avoidNames;
+  box.innerHTML = '<div class="myitem"><div class="mh"><span class="mc-tag ' + cls + '">适配 ' + score + '% · ' + tag + '</span>'
+    + '<b>' + esc(raw) + '（属' + ce.el + '）</b><span>' + esc(gz + "日") + '</span></div>'
+    + '<div class="md">结合「' + esc(pick.name || "已存排盘") + '」喜用 ' + esc(favor.join("、") || "—") + ' 与今日 ' + esc(gz)
+    + '（日干' + dayGan + '属' + dayEl + '）：' + esc(MC_OCC[ce.el]) + '<br/>'
+    + '搭配建议：主色 ' + esc(mainName) + '　辅助 ' + esc(sub.name) + '　点缀 ' + esc(acc.name) + '<br/>'
+    + '调整：' + esc(adjust) + '<br/>慎用色：' + esc(avoidNames) + '</div></div>'
+    + '<div class="note" style="margin-top:4px">✓ 已存入「我的 · 历史记录」，可随时回看。</div>';
+  apiPost("/api/my/save", {
+    module:"自选色穿搭建议", detail,
+    gua:raw + "（属" + ce.el + "）" + (ce.hex ? " " + ce.hex : ""),
+    rel:tag, ys:"喜用 " + (favor.join("、") || "—")
+  });
+}
+$id("mcColorGo").onclick = genMyColorAdvice;
 initAuth();
 
 /* 师傅端专用逻辑不随客户版下发 */
@@ -5436,31 +5763,83 @@ function initDreamMsg(){
     window.__starOn = () => starOn;
   }
 
-  /* 2027 元旦轻量氛围：顶部小徽章 + 祝语 + 烟花星芒，节后可一键撤除 */
+  /* 顶部日历联动：节日 ＞ 节气 ＞ 农历日历，徽章与祝语按当天自动更新 */
+  const GFEST = {
+    "1-1":"元旦","2-14":"情人节","3-8":"妇女节","5-1":"劳动节","5-4":"青年节",
+    "6-1":"儿童节","7-1":"建党节","8-1":"建军节","9-10":"教师节","10-1":"国庆节",
+    "12-24":"平安夜","12-25":"圣诞节"
+  };
+  const LFEST = {
+    "1-1":"春节","1-15":"元宵节","2-2":"龙抬头","5-5":"端午节","7-7":"七夕",
+    "7-15":"中元节","8-15":"中秋节","9-9":"重阳节","12-8":"腊八节"
+  };
+  const FEST_WISH = {
+    "元旦":"新岁启运 · 万象更新","春节":"新春纳福 · 岁岁安康","元宵节":"灯火可亲 · 团圆顺遂",
+    "龙抬头":"春回抬头 · 诸事顺遂","端午节":"端阳清和 · 顺遂安康","七夕":"星河相会 · 情意绵长",
+    "中元节":"慎终追远 · 平安顺遂","中秋节":"月满人和 · 诸事圆融","重阳节":"登高望远 · 安康长伴",
+    "腊八节":"腊八纳福 · 岁暖家和","除夕":"辞旧迎新 · 阖家安康","国庆节":"山河锦绣 · 家国同庆",
+    "情人节":"良辰相伴 · 心意相通","劳动节":"耕耘有获 · 顺遂安康","儿童节":"童心常驻 · 喜乐无忧",
+    "教师节":"师恩润物 · 顺遂安康","圣诞节":"佳节安好 · 喜乐相伴","平安夜":"平安喜乐 · 岁岁安宁"
+  };
+  const JQ_WISH = [
+    "小寒 · 冬末渐寒","大寒 · 岁暮待春","立春 · 万物始生","雨水 · 润物无声",
+    "惊蛰 · 春雷启蛰","春分 · 昼夜均和","清明 · 风清景明","谷雨 · 雨生百谷",
+    "立夏 · 暑气初升","小满 · 盈而未满","芒种 · 忙中有获","夏至 · 日长气盛",
+    "小暑 · 温风渐至","大暑 · 盛夏需静","立秋 · 凉风有信","处暑 · 暑气渐收",
+    "白露 · 秋意微凉","秋分 · 昼夜平和","寒露 · 露重秋深","霜降 · 霜华敛气",
+    "立冬 · 水始成冰","小雪 · 轻雪初临","大雪 · 仲冬蓄藏","冬至 · 一阳来复"
+  ];
+  function calendarBadgeOf(dt){
+    const y = dt.getFullYear(), m = dt.getMonth() + 1, d = dt.getDate();
+    const lu = solarToLunar(y, m, d);
+    let fest = GFEST[m + "-" + d] || "";
+    if(!fest && lu){
+      fest = LFEST[lu.m + "-" + lu.d] || "";
+      if(!fest && lu.m === 12 && !lu.leap){
+        const rec = (CALDATA.lunar || {})[String(lu.y)];
+        if(rec && lu.d === rec.m[11]) fest = "除夕";
+      }
+    }
+    if(fest) return { kind:"fest", short:fest, text:y + " · " + fest, wish:FEST_WISH[fest] || "佳节安好 · 顺遂如意" };
+    for(let i = 0; i < 24; i++){
+      const j = jqAt(y, i);
+      if(j && j.m === m && j.d === d){
+        return { kind:"jie", short:j.name, text:j.name, wish:JQ_WISH[i] || ("节气 · " + j.name) };
+      }
+    }
+    const luTxt = lu ? ("农历" + lu.label + lunarDayName(lu.d)) : (m + "月" + d + "日");
+    return { kind:"lunar", short:luTxt, text:luTxt, wish:dayGanzhiYmd(y, m, d) + "日 · 平日" };
+  }
   function initNewYear(){
     const hd = document.querySelector("header");
     if(!hd || hd.querySelector(".ny-badge")) return;
-    const b = document.createElement("div"); b.className = "ny-badge"; b.dataset.ny = "2027";
-    b.textContent = "2027 · 元旦";
-    const w = document.createElement("div"); w.className = "ny-wish"; w.dataset.ny = "2027";
-    w.textContent = "新岁启运 · 万象更新";
+    const b = document.createElement("div"); b.className = "ny-badge";
+    const w = document.createElement("div"); w.className = "ny-wish";
     hd.appendChild(b); hd.appendChild(w);
     const st = hd.querySelector(".orn .st");
-    if(st && !st.dataset.nyOrig){
-      st.dataset.nyOrig = st.innerHTML;
-      st.innerHTML = '<svg width="18" height="18" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">'
-        + '<g stroke="#efd6a2" stroke-width="1.6" stroke-linecap="round">'
-        + '<path d="M20 5v8M20 27v8M5 20h8M27 20h8M9.4 9.4l5.7 5.7M24.9 24.9l5.7 5.7M30.6 9.4l-5.7 5.7M15.1 24.9l-5.7 5.7"/>'
-        + '</g><g fill="#f0a06e"><circle cx="20" cy="5.5" r="1.1"/><circle cx="34.5" cy="20" r="1.1"/>'
-        + '<circle cx="20" cy="34.5" r="1.1"/><circle cx="5.5" cy="20" r="1.1"/></g>'
-        + '<circle cx="20" cy="20" r="2.2" fill="#ffe8c2"/></svg>';
-    }
-    hd.classList.add("ny-on");
-    window.__clearNewYear = () => {
-      hd.querySelectorAll('[data-ny="2027"]').forEach(e => e.remove());
-      hd.classList.remove("ny-on");
-      if(st && st.dataset.nyOrig){ st.innerHTML = st.dataset.nyOrig; delete st.dataset.nyOrig; }
+    if(st && !st.dataset.nyOrig) st.dataset.nyOrig = st.innerHTML;
+    const FIREWORK = '<svg width="18" height="18" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">'
+      + '<g stroke="#efd6a2" stroke-width="1.6" stroke-linecap="round">'
+      + '<path d="M20 5v8M20 27v8M5 20h8M27 20h8M9.4 9.4l5.7 5.7M24.9 24.9l5.7 5.7M30.6 9.4l-5.7 5.7M15.1 24.9l-5.7 5.7"/>'
+      + '</g><g fill="#f0a06e"><circle cx="20" cy="5.5" r="1.1"/><circle cx="34.5" cy="20" r="1.1"/>'
+      + '<circle cx="20" cy="34.5" r="1.1"/><circle cx="5.5" cy="20" r="1.1"/></g>'
+      + '<circle cx="20" cy="20" r="2.2" fill="#ffe8c2"/></svg>';
+    let lastKey = "";
+    const refresh = () => {
+      const info = calendarBadgeOf(new Date());
+      const key = info.kind + "|" + info.text + "|" + info.wish;
+      if(key === lastKey) return;
+      lastKey = key;
+      b.className = "ny-badge" + (info.kind === "fest" ? "" : " " + info.kind);
+      b.textContent = info.text;
+      w.textContent = info.wish;
+      hd.classList.toggle("ny-on", info.kind === "fest");
+      if(st) st.innerHTML = info.kind === "fest" ? FIREWORK : (st.dataset.nyOrig || st.innerHTML);
     };
+    refresh();
+    setInterval(refresh, 60000);
+    window.__clearNewYear = () => { b.remove(); w.remove(); hd.classList.remove("ny-on");
+      if(st && st.dataset.nyOrig) st.innerHTML = st.dataset.nyOrig; };
   }
 
   /* 页面切换钩子：主页状态、返回条与星空音乐/动画生命周期 */
