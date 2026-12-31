@@ -297,7 +297,7 @@
   .calmhint{font-size:12px;color:var(--muted);letter-spacing:1px;margin-top:11px;min-height:16px}
   .calmbox .pwbtns{margin-top:14px}
   .pwbtns .btn.ready{box-shadow:0 0 0 3px rgba(212,168,94,.16)}
-  /* 特殊业务悬浮入口（左下角） */
+  /* 特殊业务入口（主页顶部置顶卡） */
   .spec-fab{position:fixed;left:14px;bottom:calc(76px + env(safe-area-inset-bottom));z-index:41;
     border:1.5px solid #f2d79c;background:linear-gradient(140deg,#c0271d 0%,#8c1a13 55%,#5a100c 100%);
     color:#ffeccd;border-radius:16px;padding:9px 14px 8px;display:flex;flex-direction:column;align-items:center;
@@ -846,6 +846,7 @@ header.ny-on .orn .st{filter:drop-shadow(0 0 9px rgba(238,196,126,.65))}
   </div>
   <div class="foot">照片仅用于本次勘验；结果仅供参考，具体以实地勘验为准。</div>
 </section>
+<!--__HOME_MODULES_END__-->
 <!--__HOME_MODULES_END__-->
 <!--__HOME_MODULES_END__-->
 <!--__HOME_MODULES_END__-->
@@ -2908,7 +2909,7 @@ function openContactSheet(topic){
 function initClientContact(){
   /* 联系师傅入口已移至主页模块，不再显示悬浮按钮 */
 }
-/* 特殊业务（客户端左下角悬浮入口 + 项目弹层） */
+/* 特殊业务（主页置顶卡 + 项目弹层） */
 const SPECIAL_BIZ = [
   { cat: "情缘婚姻", items: [
     { n: "斩桃花 · 化外缘", d: "断第三者纠缠，收心回归" },
