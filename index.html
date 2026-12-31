@@ -911,6 +911,133 @@ header.ny-on .orn .st{filter:drop-shadow(0 0 9px rgba(238,196,126,.65))}
 .ny-wish{position:relative;display:block;margin-top:2px;text-align:center;z-index:2;pointer-events:none;
   color:rgba(224,186,126,.8);font-family:"Songti SC","STSong",serif;font-size:10px;letter-spacing:1.5px;line-height:1.5}
 /*__HOME_CSS_END__*/
+
+
+
+/*__ORACLE_CSS_START__*/
+/* ===== 起卦起局 · 圆盘与术数模块 ===== */
+#p-oracle{min-height:600px;text-align:center;background:radial-gradient(circle at 50% 32%,rgba(163,44,32,.16),transparent 62%)}
+.orc-hd{padding:6px 0 2px}
+.orc-hd h2{font-family:"Songti SC","STSong",serif;font-size:21px;letter-spacing:5px;color:var(--gold-soft);margin:0 0 4px}
+.orc-hd p{font-size:11px;color:var(--muted);letter-spacing:2px;margin:0}
+.orc-bar{display:flex;justify-content:center;gap:8px;margin:10px 0 4px}
+.orc-bar button{border:1px solid rgba(208,166,96,.35);background:rgba(28,20,19,.8);color:#e4cfa4;
+  border-radius:18px;padding:5px 12px;font-family:inherit;font-size:11px;cursor:pointer}
+.orc-bar button.on{background:rgba(163,44,32,.22);border-color:rgba(226,186,118,.65);color:#ffe8c2}
+.orc-wheel{position:relative;width:304px;height:304px;margin:8px auto 6px;max-width:100%}
+.orc-ring{position:absolute;inset:0;animation:orcSpin 80s linear infinite;opacity:.72}
+@keyframes orcSpin{to{transform:rotate(360deg)}}
+.orc-core{position:absolute;left:50%;top:50%;width:92px;height:92px;transform:translate(-50%,-50%);
+  border-radius:50%;border:1px solid rgba(226,186,118,.6);background:radial-gradient(circle,#3b1b16,#1b1211);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 0 26px rgba(185,68,56,.24)}
+.orc-core b{font-family:"Songti SC",serif;font-size:15px;letter-spacing:2px;color:#ffe8c2}
+.orc-core small{font-size:9px;color:#d8b98a;letter-spacing:1px;margin-top:2px}
+.orc-node{position:absolute;left:50%;top:50%;width:86px;height:86px;margin:-43px 0 0 -43px;
+  transform:rotate(var(--a)) translateY(-108px) rotate(calc(-1 * var(--a)));cursor:pointer;
+  border-radius:50%;border:1px solid rgba(226,186,118,.5);background:radial-gradient(circle at 35% 30%,#35201c,#1c1312);
+  color:#f3dfb6;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+  box-shadow:0 4px 16px rgba(0,0,0,.4);transition:transform .25s,box-shadow .25s,border-color .25s}
+.orc-node:active,.orc-node:hover{border-color:#ffe4b8;box-shadow:0 0 18px rgba(226,186,118,.4)}
+.orc-node i{font-style:normal;font-size:19px;line-height:1;color:#e9c48a}
+.orc-node span{font-size:10.5px;letter-spacing:.5px;white-space:nowrap}
+.orc-list{display:grid;grid-template-columns:repeat(2,1fr);gap:7px;margin:10px 0 4px;text-align:left}
+.orc-list button{display:flex;align-items:center;gap:8px;padding:9px 10px;border-radius:10px;cursor:pointer;font-family:inherit;
+  background:var(--card2);border:1px solid var(--line);color:#e8dcc6;text-align:left}
+.orc-list button b{color:var(--gold-soft);font-size:12.5px;font-family:"Songti SC",serif;display:block}
+.orc-list button small{display:block;font-size:9.5px;color:var(--muted)}
+.orc-list button em{font-style:normal;font-size:17px;color:#e9c48a}
+.orc-foot{font-size:10px;color:var(--muted);line-height:1.65;margin-top:8px}
+/* 通用术数结果样式 */
+.artabs{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 10px}
+.artabs button{border:1px solid var(--line);background:var(--card2);color:#d8d0bf;border-radius:16px;
+  padding:5px 11px;font-family:inherit;font-size:11px;cursor:pointer}
+.artabs button.on{background:rgba(163,44,32,.22);border-color:rgba(226,186,118,.6);color:#ffe8c2}
+.arres{margin-top:10px}
+.arcell{background:#191312;border:1px solid var(--line);border-radius:9px;padding:10px 11px;margin-top:8px;line-height:1.7;font-size:12px;color:#d8d0bf}
+.arcell h3{font-family:"Songti SC",serif;font-size:14px;color:var(--gold-soft);margin:0 0 6px;letter-spacing:1px}
+.arcell .lab{color:var(--muted);font-size:10.5px;margin-right:4px}
+.arcell b{color:var(--gold-soft)}
+.gua-draw{font-family:"Courier New",monospace;font-size:15px;letter-spacing:3px;color:#f2d6a0;line-height:1.45;white-space:pre}
+.gua-three{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}
+.gua-three .gc{background:#191312;border:1px solid var(--line);border-radius:8px;padding:8px 5px;text-align:center}
+.gua-three .gc span{display:block;font-size:10px;color:var(--muted);margin-bottom:4px}
+.gua-three .gc b{display:block;font-family:"Songti SC",serif;font-size:13px;color:var(--gold-soft)}
+.gua-three .gc .gua-draw{font-size:11px;letter-spacing:0;margin-top:4px}
+.gua-three .gc small{display:block;font-size:9.5px;color:#c4b9a4;margin-top:4px;line-height:1.45}
+/* 金口诀四位 */
+.jkfour{display:grid;gap:6px;margin-top:8px}
+.jkrow{display:grid;grid-template-columns:52px 1fr;gap:8px;align-items:center;background:#191312;
+  border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:12px}
+.jkrow .jkl{font-size:10.5px;color:var(--muted);text-align:center;border-right:1px dashed rgba(208,166,96,.2)}
+.jkrow .jkl b{display:block;font-family:"Songti SC",serif;font-size:14px;color:var(--gold-soft)}
+.jkrow .jkv b{font-size:15px;color:#ffe4b8;margin-right:6px;font-family:"Songti SC",serif}
+.jkrow .jkv small{color:var(--muted);font-size:10.5px}
+/* 奇门九宫 */
+.qmgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-top:8px;background:#120d0c;
+  padding:5px;border-radius:10px;border:1px solid rgba(208,166,96,.28)}
+.qmcell{background:#1c1412;border:1px solid var(--line);border-radius:7px;padding:6px 4px;min-height:96px;
+  font-size:9.5px;line-height:1.5;color:#d8d0bf;text-align:center;position:relative}
+.qmcell.hi{border-color:rgba(226,186,118,.65);background:rgba(163,44,32,.14)}
+.qmcell .qmg{position:absolute;right:5px;top:4px;font-size:9px;color:var(--muted)}
+.qmcell .qmline{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.qmcell .qmline b{color:#f0cfa0;font-weight:600}
+.qmcell .qmline i{font-style:normal;color:#d7a99c}
+/* 紫微十二宫 */
+.zwgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:8px;background:#120d0c;
+  padding:5px;border-radius:10px;border:1px solid rgba(208,166,96,.28)}
+.zwcell{background:#1c1412;border:1px solid var(--line);border-radius:6px;padding:5px 3px;min-height:112px;
+  font-size:9px;line-height:1.5;color:#d8d0bf;overflow:hidden}
+.zwcell.hi{border-color:rgba(226,186,118,.65);background:rgba(163,44,32,.14)}
+.zwcell .zwtop{font-size:9px;color:var(--muted);border-bottom:1px dashed rgba(208,166,96,.18);padding-bottom:2px;margin-bottom:3px}
+.zwcell .zwmain{color:#ffe4b8;font-family:"Songti SC",serif;font-size:10.5px;line-height:1.4}
+.zwcell .zwsub{color:#c4b9a4;font-size:8.5px;margin-top:2px;line-height:1.4}
+.zwcell .zwsi{display:inline-block;color:#e0a99c;margin-left:2px}
+/* 观音香谱 */
+.xp-three{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:8px 0}
+.xp-stick{background:#191312;border:1px solid var(--line);border-radius:9px;padding:9px 6px;text-align:center}
+.xp-stick span{display:block;font-size:10.5px;color:var(--muted);margin-bottom:6px}
+.xp-stick .xpbody{position:relative;height:74px;margin:0 auto 6px;width:12px;background:linear-gradient(#d9a867,#8e5a2b);
+  border-radius:3px;box-shadow:0 0 8px rgba(226,186,118,.25);transition:height .3s}
+.xp-stick .xp-glow{position:absolute;left:-3px;top:-6px;width:18px;height:10px;border-radius:50%;
+  background:radial-gradient(circle,#ffdf9b,#e06b3a 60%,transparent);box-shadow:0 0 10px #ef8c4a}
+.xp-stick .seg{display:flex;gap:3px;justify-content:center}
+.xp-stick .seg button{flex:1;border:1px solid var(--line);background:var(--card2);color:#d8d0bf;
+  border-radius:6px;padding:3px 0;font-family:inherit;font-size:10px;cursor:pointer}
+.xp-stick .seg button.on{background:rgba(163,44,32,.24);border-color:rgba(226,186,118,.6);color:#ffe8c2}
+.xplist{display:grid;grid-template-columns:repeat(2,1fr);gap:5px;margin-top:8px}
+.xplist button{border:1px solid var(--line);background:#191312;color:#e4cfa4;border-radius:7px;
+  padding:6px 8px;font-family:inherit;font-size:11px;text-align:left;cursor:pointer}
+.xplist button.on{background:rgba(163,44,32,.2);border-color:rgba(226,186,118,.55)}
+/* 塔罗升级：牌阵选择、抽牌动作与星座提醒 */
+.tarot-set{display:flex;align-items:center;justify-content:center;gap:5px 8px;flex-wrap:wrap;margin:0 0 10px}
+.tarot-set label{font-size:10.5px;color:#cbbfe0;letter-spacing:.5px;white-space:nowrap}
+.tarot-set select{background:rgba(28,24,48,.9);color:#f7e7c2;border:1px solid rgba(233,213,168,.45);
+  border-radius:14px;padding:4px 8px;font-family:inherit;font-size:11px;max-width:126px}
+.tarot-deck{grid-template-columns:repeat(3,1fr)}
+.tarot-deck.n4,.tarot-deck.n7,.tarot-deck.n10{grid-template-columns:repeat(4,1fr)}
+.tarot-deck.n5,.tarot-deck.n6,.tarot-deck.n8,.tarot-deck.n9{grid-template-columns:repeat(3,1fr)}
+.tarot-deck.n4 .tcard,.tarot-deck.n5 .tcard,.tarot-deck.n6 .tcard,.tarot-deck.n7 .tcard,.tarot-deck.n8 .tcard,.tarot-deck.n9 .tcard,.tarot-deck.n10 .tcard{height:168px}
+.tcard{position:relative;opacity:0;transform:translateY(-90px) scale(.84) rotate(-8deg);animation:tdeal .55s cubic-bezier(.2,.75,.25,1) forwards}
+@keyframes tdeal{to{opacity:1;transform:translateY(0) scale(1) rotate(0)}}
+.tcard .tpos-tag{position:absolute;left:5px;top:5px;z-index:3;font-size:8.5px;color:#f7e7c2;
+  background:rgba(20,17,36,.86);border:1px solid rgba(233,213,168,.45);border-radius:8px;padding:1px 5px}
+.tface.waite{background:linear-gradient(160deg,#2c2348,#161328 72%,#2e203c);padding:5px 4px 4px}
+.tface.waite .wsvg{width:100%;height:calc(100% - 30px);max-height:132px;border:1px solid rgba(233,213,168,.42);
+  border-radius:5px;background:#efe4c8;overflow:hidden}
+.tface.waite .wname{font-family:"Songti SC",serif;font-size:10.5px;color:#f7e7c2;margin-top:3px;letter-spacing:.5px}
+.tface.waite .wrev{font-size:8.5px;color:#e0a99c;letter-spacing:.5px}
+.tfront.rev .wsvg{transform:rotate(180deg)}
+.tback .tstar{background:radial-gradient(circle,#2a2150,#17132e);border-radius:50%;width:52px;height:52px;
+  display:flex;align-items:center;justify-content:center;border:1px solid rgba(233,213,168,.4)}
+.astro-box{margin-top:10px;background:rgba(20,17,36,.78);border:1px solid rgba(212,168,94,.28);
+  border-radius:11px;padding:10px 12px;font-size:11px;line-height:1.6;color:#e6dccb}
+.astro-box h4{font-family:"Songti SC",serif;font-size:12.5px;color:#f7e7c2;margin:0 0 6px;letter-spacing:1px}
+.astro-box select{background:rgba(28,24,48,.9);color:#f7e7c2;border:1px solid rgba(233,213,168,.45);
+  border-radius:12px;padding:3px 8px;font-family:inherit;font-size:11px;margin-left:6px}
+.astro-box .arow{display:flex;gap:6px;align-items:flex-start;margin-top:5px}
+.astro-box .arow b{color:#e9d5a8;flex:none}
+
+/*__ORACLE_CSS_END__*/
 </style>
 </head>
 <body class="client-mode">
@@ -946,7 +1073,7 @@ header.ny-on .orn .st{filter:drop-shadow(0 0 9px rgba(238,196,126,.65))}
   <div class="topdiv"><span class="td-ln"></span><span class="td-gem">✦</span><span class="td-ln r"></span></div>
   <div class="mgrid">
     <button type="button" class="mod hot" data-page="p-number"><span class="ar">›</span><span class="mi"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="2.6"/><circle cx="12" cy="11" r="3.2"/><rect x="10.9" y="9.9" width="2.2" height="2.2" rx=".3"/><path d="M10 18h4"/></svg></span><h4>号码吉凶</h4><p>手机号 · 车牌选号</p></button>
-    <button type="button" class="mod" data-page="p-time"><span class="ar">›</span><span class="mi"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M6.2 9.8h11.6l-1.2 10a1.4 1.4 0 01-1.4 1.2H8.8a1.4 1.4 0 01-1.4-1.2z"/><path d="M5.6 9.8h12.8"/><path d="M9.2 9.8L8.2 4.2M12 9.8V3.2M14.8 9.8l1-5.6"/><path d="M9.4 14.6h5.2"/></svg></span><h4>时间起卦</h4><p>起心动念 乾坤定局</p></button>
+    <button type="button" class="mod" data-page="p-oracle"><span class="ar">›</span><span class="mi"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M6.2 9.8h11.6l-1.2 10a1.4 1.4 0 01-1.4 1.2H8.8a1.4 1.4 0 01-1.4-1.2z"/><path d="M5.6 9.8h12.8"/><path d="M9.2 9.8L8.2 4.2M12 9.8V3.2M14.8 9.8l1-5.6"/><path d="M9.4 14.6h5.2"/></svg></span><h4>起卦起局</h4><p>圆盘择法 · 起心动念</p></button>
     <button type="button" class="mod" data-page="p-yima"><span class="ar">›</span><span class="mi"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M6.2 20.4v-4.4c0-2 1.1-3.7 2.9-4.6l2.3-1.1-.9-3.9 3.2 1.7 1.2-2.1.6 3c1.4.7 2.3 1.9 2.5 3.5l.3 1.8-2.4.5-1.2-1.4-2.8 1.1.9 2.3-2 1-1.7-2.2-2 1.2v2.6" fill="currentColor" stroke="none"/><path d="M4 20.4h16"/></svg></span><h4>驿马出行</h4><p>出行方位 · 驿马择吉</p></button>
     <button type="button" class="mod" data-page="p-day"><span class="ar">›</span><span class="mi"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="16" rx="2.4"/><path d="M3.5 9.5h17M8 2.8v3.4M16 2.8v3.4"/><path d="M9.2 14.4l1.9 1.9 3.7-3.8"/></svg></span><h4>吉日速查</h4><p>嫁娶 · 出行 · 开市</p></button>
   </div>
@@ -974,6 +1101,10 @@ header.ny-on .orn .st{filter:drop-shadow(0 0 9px rgba(238,196,126,.65))}
   
 
   <div class="topdiv"><span class="td-ln"></span><span class="td-gem">✦</span><span class="td-ln r"></span></div>
+  <button type="button" class="hmini" data-page="p-xiangpu"><span class="mi"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3v11M9 14h6M10 14l-1 7h6l-1-7"/><path d="M12 3c2-2 4 0 2 2M12 3c-2-2-4 0-2 2"/></svg></span>
+    <span><b>观音香谱</b><small>三炷香 · 廿四香谱对照</small></span><span class="ar">›</span></button>
+
+  <div class="topdiv"><span class="td-ln"></span><span class="td-gem">✦</span><span class="td-ln r"></span></div>
   <button type="button" class="hmini" id="myEntryBtn"><span class="mi"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg></span>
     <span><b>我的 · 历史记录</b><small id="myEntrySub">手机号注册 · 留存自己的测算与报告</small></span><span class="ar">›</span></button>
 
@@ -988,13 +1119,13 @@ header.ny-on .orn .st{filter:drop-shadow(0 0 9px rgba(238,196,126,.65))}
   <div class="tarot-in">
     <div class="tarot-hd"><div class="th-decoration">✦ ✧ ✦</div><h2>星隅塔罗</h2><p>星光之下 · 静心问卜</p></div>
     <div class="tarot-bar">
-      <button type="button" class="tbtn" id="tarotMusicBtn">♪ 星空音乐：关</button>
+      <button type="button" class="tbtn" id="tarotMusicBtn">♪ 星空音乐：开</button>
       <button type="button" class="tbtn" id="tarotDrawBtn">静心洗牌 · 起阵</button>
     </div>
     <div class="tpos-lbl">过 去　·　现 在　·　未 来</div>
     <div class="tarot-deck" id="tarotDeck"></div>
     <div class="tarot-read" id="tarotRead"></div>
-    <div class="tarot-tip">大阿卡纳三牌阵 · 静心默念所问之事后起阵<br/>结果仅供参考，具体以人为研判为准</div>
+    <div class="tarot-tip">大阿卡纳 3–10 牌阵 · 静心默念所问之事后起阵<br/>结果仅供参考，具体以人为研判为准</div>
   </div>
 </section>
 
@@ -1090,6 +1221,139 @@ header.ny-on .orn .st{filter:drop-shadow(0 0 9px rgba(238,196,126,.65))}
     </div>
     <div class="foot">按设定规则自动排卦，结果仅供参考，具体以人工研判为准。</div>
   </section>
+
+  
+
+  
+
+  
+
+  <!--__ORACLE_HTML_START__-->
+<!-- 起卦起局 · 圆盘择法 -->
+<section class="page" id="p-oracle">
+  <div class="orc-hd"><h2>起卦起局</h2><p>圆盘择法 · 起心动念</p></div>
+  <div class="orc-bar">
+    <button type="button" id="orcMusicBtn">♪ 古琴雅乐：开</button>
+  </div>
+  <div class="orc-wheel">
+    <svg class="orc-ring" viewBox="0 0 304 304" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="152" cy="152" r="148" fill="none" stroke="rgba(226,186,118,.38)" stroke-width="1"/>
+      <circle cx="152" cy="152" r="138" fill="none" stroke="rgba(226,186,118,.2)" stroke-width=".8" stroke-dasharray="3 5"/>
+      <circle cx="152" cy="152" r="112" fill="none" stroke="rgba(226,186,118,.18)" stroke-width=".8"/>
+      <g id="orcTicks"></g>
+    </svg>
+    <div class="orc-core"><b>起卦起局</b><small>择法而问</small></div>
+    <button type="button" class="orc-node" style="--a:-90deg" data-page="p-time"><i>⏱</i><span>时间起卦</span></button>
+    <button type="button" class="orc-node" style="--a:-18deg" data-page="p-meihua"><i>☯</i><span>梅花易数</span></button>
+    <button type="button" class="orc-node" style="--a:54deg" data-page="p-jinkou"><i>✦</i><span>金口诀起课</span></button>
+    <button type="button" class="orc-node" style="--a:126deg" data-page="p-qimen"><i>◈</i><span>奇门起局</span></button>
+    <button type="button" class="orc-node" style="--a:198deg" data-page="p-ziwei"><i>✧</i><span>紫微排盘</span></button>
+  </div>
+  <div class="orc-list">
+    <button type="button" data-page="p-time"><em>⏱</em><span><b>时间起卦</b><small>一时辰一事 · 原口径不变</small></span></button>
+    <button type="button" data-page="p-meihua"><em>☯</em><span><b>梅花易数</b><small>只看卦象 · 随机 / 报数</small></span></button>
+    <button type="button" data-page="p-jinkou"><em>✦</em><span><b>金口诀起课</b><small>月将加时 · 四位生克</small></span></button>
+    <button type="button" data-page="p-qimen"><em>◈</em><span><b>奇门遁甲起局</b><small>拆补定元 · 九宫排盘</small></span></button>
+    <button type="button" data-page="p-ziwei"><em>✧</em><span><b>紫微斗数排盘</b><small>十四主星 · 辅煞四化</small></span></button>
+    <button type="button" data-page="p-xiangpu"><em>❀</em><span><b>观音香谱</b><small>三炷香 · 廿四香谱对照</small></span></button>
+  </div>
+  <div class="orc-foot">点击圆盘或下方条目进入对应起法 · 时间起卦保留原有问事须知与子时止占<br/>各术数仅作传统文化参考，具体以人工研判为准</div>
+</section>
+
+<!-- 梅花易数 · 只看卦象 -->
+<section class="page" id="p-meihua">
+  <div class="card">
+    <button type="button" class="back" data-page="p-oracle">‹ 返回圆盘</button>
+    <h2>梅花易数 · 只看卦象</h2>
+    <div class="artabs" id="mhMode">
+      <button type="button" class="on" data-mhm="rand">随机起卦</button>
+      <button type="button" data-mhm="num">报数起卦</button>
+    </div>
+    <div id="mhRand">
+      <div class="note">心念既定，点击即随机得上卦、下卦与动爻；只呈本卦、互卦、变卦之象，不作体用生克与吉凶断语。</div>
+      <div class="actions" style="margin-top:8px"><button type="button" class="btn" id="mhGoRand">随机起卦 · 观象</button></div>
+    </div>
+    <div id="mhNum" style="display:none">
+      <label>报数起卦（输入两组数，空格 / 逗号 / 换行分隔，或输入一串数字自动平分求和）</label>
+      <input id="mhNums" placeholder="例如 12 27 或 12345678" inputmode="numeric" />
+      <div class="note">上卦＝数一 ÷8 取余，下卦＝数二 ÷8 取余，动爻＝两数之和 ÷6 取余（余 0 取 8 / 6）。</div>
+      <div class="actions" style="margin-top:8px"><button type="button" class="btn" id="mhGoNum">以数起卦 · 观象</button></div>
+    </div>
+    <div class="arres" id="mhResult"></div>
+  </div>
+  <div class="foot">只列卦象与卦辞，不断吉凶 · 仅供参考</div>
+</section>
+
+<!-- 金口诀起课 -->
+<section class="page" id="p-jinkou">
+  <div class="card">
+    <button type="button" class="back" data-page="p-oracle">‹ 返回圆盘</button>
+    <h2>金口诀起课 · 四位</h2>
+    <label>起课时间</label>
+    <input type="datetime-local" id="jkInput" />
+    <label>地分（来人方位 / 所立方位，默认取占时地支）</label>
+    <div class="seg" id="jkDiFen"></div>
+    <div class="actions" style="margin-top:8px">
+      <button type="button" class="btn ghost sm" id="jkNow">取当前时间</button>
+      <button type="button" class="btn" id="jkGo">起课 · 排四位</button>
+    </div>
+    <div class="arres" id="jkResult"></div>
+  </div>
+  <div class="foot">月将按中气换将，月将加时顺数至地分得将神；贵神依日干昼夜起贵，人元以五子元遁到地分。仅作象义参考。</div>
+</section>
+
+<!-- 奇门遁甲起局 -->
+<section class="page" id="p-qimen">
+  <div class="card">
+    <button type="button" class="back" data-page="p-oracle">‹ 返回圆盘</button>
+    <h2>奇门遁甲 · 时家起局</h2>
+    <label>起局时间</label>
+    <input type="datetime-local" id="qmInput" />
+    <div class="actions" style="margin-top:8px">
+      <button type="button" class="btn ghost sm" id="qmNow">取当前时间</button>
+      <button type="button" class="btn" id="qmGo">按此刻起局</button>
+    </div>
+    <div class="arres" id="qmResult"></div>
+  </div>
+  <div class="foot">拆补法定三元，阳遁顺行、阴遁逆行，中五寄坤二。排盘仅作传统文化参考，不作定论。</div>
+</section>
+
+<!-- 紫微斗数排盘 -->
+<section class="page" id="p-ziwei">
+  <div class="card">
+    <button type="button" class="back" data-page="p-oracle">‹ 返回圆盘</button>
+    <h2>紫微斗数 · 十二宫排盘</h2>
+    <label>出生时间（公历）</label>
+    <input type="datetime-local" id="zwInput" />
+    <div class="actions" style="margin-top:8px">
+      <button type="button" class="btn ghost sm" id="zwNow">取当前时间</button>
+      <button type="button" class="btn" id="zwGo">排定十二宫</button>
+    </div>
+    <div class="arres" id="zwResult"></div>
+  </div>
+  <div class="foot">按农历生日与命宫纳音定五行局，安十四主星、辅煞与四化（南派口诀）。仅作传统文化参考。</div>
+</section>
+
+<!-- 观音香谱 -->
+<section class="page" id="p-xiangpu">
+  <div class="card">
+    <button type="button" class="back" data-page="p-oracle">‹ 返回圆盘</button>
+    <h2>观音香谱 · 廿四香对照</h2>
+    <div class="note">上香三炷，待燃至余小炷时观左、中、右香头高低；选择对应高低后对照香谱，也可直接点选下方廿四香名查看签语。</div>
+    <div class="xp-three" id="xpThree">
+      <div class="xp-stick"><span>左香</span><div class="xpbody" data-xpbody="0"><div class="xp-glow"></div></div><div class="seg" data-xp="0"><button data-v="2" class="on">高</button><button data-v="1">平</button><button data-v="0">低</button></div></div>
+      <div class="xp-stick"><span>中香</span><div class="xpbody" data-xpbody="1"><div class="xp-glow"></div></div><div class="seg" data-xp="1"><button data-v="2" class="on">高</button><button data-v="1">平</button><button data-v="0">低</button></div></div>
+      <div class="xp-stick"><span>右香</span><div class="xpbody" data-xpbody="2"><div class="xp-glow"></div></div><div class="seg" data-xp="2"><button data-v="2" class="on">高</button><button data-v="1">平</button><button data-v="0">低</button></div></div>
+    </div>
+    <div class="actions" style="margin-top:4px"><button type="button" class="btn" id="xpGo">对照香谱</button></div>
+    <div class="arres" id="xpResult"></div>
+    <div class="fsec-h" style="margin-top:14px">廿四香谱全文</div>
+    <div class="xplist" id="xpList"></div>
+  </div>
+  <div class="foot">香谱属民俗文化，香燃快慢受材质与风力影响；上香贵在诚心慈悲，仅供参考，不必执着吉凶。</div>
+</section>
+
+<!--__ORACLE_HTML_END__-->
 
   <!-- 时间起卦 -->
   <section class="page" id="p-time">
@@ -1408,7 +1672,7 @@ header.ny-on .orn .st{filter:drop-shadow(0 0 9px rgba(238,196,126,.65))}
 <nav>
   
   <button data-page="p-number"><span class="ic"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M7 10h4M7 14h8M15 10h2"/></svg></span>号码吉凶</button>
-  <button data-page="p-time"><span class="ic"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>时间起卦</button>
+  <button data-page="p-oracle"><span class="ic"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>起卦起局</button>
   <button data-page="p-yima"><span class="ic"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 17l3-8h12l3 8M3 17h18M6 17v2M18 17v2M9 9V6h6v3M12 6V3"/></svg></span>驿马出行</button>
   <button data-page="p-day"><span class="ic"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span>吉日速查</button>
   <button data-page="p-name"><span class="ic"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 4h14v16H5z"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span>姓名评分</button>
@@ -4773,6 +5037,18 @@ function switchPage(id){
   if(!booting && id !== prev){
     track("view", { page: id });
     if(id === "p-time") openTimeRuleNotice();
+    const ta = window.__tarotAudio;
+    if(id === "p-oracle"){
+      if(ta && ta.isOn()){ ta.stop(); ta.sync(); }
+      if(typeof playOracleChime === "function") playOracleChime();
+      if(typeof startOracleMusic === "function" && !orcBgmOn) startOracleMusic();
+    } else if(id === "p-tarot"){
+      if(typeof stopOracleMusic === "function" && orcBgmOn) stopOracleMusic();
+      if(ta && !ta.isOn()){ ta.start(); ta.sync(); }
+    } else {
+      if(typeof stopOracleMusic === "function" && orcBgmOn) stopOracleMusic();
+      if(ta && ta.isOn()){ ta.stop(); ta.sync(); }
+    }
   }
   if(id !== "p-home"){
     const fab0 = $id("limitedFab"), lp0 = $id("limitedPanel");
@@ -6202,6 +6478,205 @@ function initDreamMsg(){
     document.querySelectorAll("[data-master-only]").forEach(el => { el.style.display = CLIENT_VIEW ? "none" : ""; });
     initTarot(); initSpace(); initNewYear();
     window.__tarotMusicOn = () => musicOn;
+
+/*__ORACLE_TAROT_START__*/
+/* ================= 星隅塔罗：韦特牌面 / 3–10 牌阵 / 抽牌动作 / 星座提醒 ================= */
+const WAITE_ART = [
+  /* 0 愚者：悬崖 · 行囊 · 小白狗 · 旭日 */
+  '<circle cx="88" cy="34" r="13" fill="#f2c96b" stroke="#5c4128"/><path d="M0 156h44l16 10 12-6 48 6v24H0z" fill="#c9b17d" stroke="#5c4128"/><path d="M46 156l14 10 12-6" fill="none" stroke="#5c4128"/><path d="M62 62v48" stroke="#5c4128" stroke-width="2"/><circle cx="62" cy="84" r="7" fill="#e8c07a" stroke="#5c4128"/><path d="M62 92l-6 26m6-26l7 26M56 100l-12 12m18-12l14 10" stroke="#5c4128" stroke-width="2" fill="none"/><circle cx="62" cy="54" r="6" fill="#f5dfb8" stroke="#5c4128"/><ellipse cx="36" cy="137" rx="9" ry="5" fill="#faf3e2" stroke="#5c4128"/><path d="M28 136l-5-6m15-2l5-5" stroke="#5c4128"/>',
+  /* I 魔术师：无限符 · 四元素 · 指天指地 */
+  '<path d="M50 34c8-10 18 10 26 0" fill="none" stroke="#a33d2c" stroke-width="2.2"/><path d="M50 34c8 10 18-10 26 0" fill="none" stroke="#a33d2c" stroke-width="2.2"/><path d="M60 48v44m0-44l-16-16m16 16l16-16M60 92l-14 26m14-26l14 26" stroke="#5c4128" stroke-width="2"/><circle cx="60" cy="66" r="7" fill="#f5dfb8" stroke="#5c4128"/><path d="M24 138h72M30 138l4 12h16l4-12M76 138l4 12h12" fill="none" stroke="#5c4128"/><path d="M40 128h10v10H40z" fill="#d8b46a" stroke="#5c4128"/><path d="M76 124l10 10M86 124L76 134" stroke="#a33d2c" stroke-width="2"/><circle cx="62" cy="132" r="5" fill="#e8c07a" stroke="#5c4128"/><path d="M30 110c4-8 10-8 14 0" fill="none" stroke="#5c4128"/>',
+  /* II 女祭司：黑白双柱 · 帷幕 · 新月 */
+  '<rect x="18" y="34" width="16" height="112" fill="#efe6d0" stroke="#5c4128"/><rect x="86" y="34" width="16" height="112" fill="#3c352d" stroke="#5c4128"/><text x="21" y="80" font-size="12" fill="#5c4128">B</text><text x="90" y="80" font-size="12" fill="#f5dfb8">J</text><path d="M34 44h52v94H34z" fill="#5b6b7a" opacity=".35"/><path d="M48 44l12 12 12-12" fill="none" stroke="#a33d2c"/><path d="M66 32a12 12 0 106 20 10 10 0 11-14 12z" fill="#f2c96b" stroke="#5c4128"/><circle cx="60" cy="88" r="8" fill="#f5dfb8" stroke="#5c4128"/><path d="M60 96l-8 34h16z" fill="#f2ead6" stroke="#5c4128"/>',
+  /* III 皇后：十二星冠 · 麦穗 · 维纳斯符 */
+  '<path d="M38 44q22-18 44 0" fill="none" stroke="#a33d2c"/><circle cx="60" cy="34" r="4" fill="#f2c96b"/><circle cx="44" cy="38" r="2" fill="#a33d2c"/><circle cx="76" cy="38" r="2" fill="#a33d2c"/><path d="M60 48v38M52 60h16" stroke="#5c4128" stroke-width="2"/><circle cx="60" cy="88" r="8" fill="#f5dfb8" stroke="#5c4128"/><path d="M60 96l-12 40h24z" fill="#e8c07a" stroke="#5c4128"/><path d="M30 146q30-18 60 0" fill="#8f9a62" stroke="#5c4128"/><path d="M24 130q-6-18 4-30m-4 20l-8-4m10-8l8-4M96 130q6-18-4-30m4 20l8-4m-10-8l-8-4" fill="none" stroke="#6f7d4a" stroke-width="1.6"/>',
+  /* IV 皇帝：石座 · 羊头 · 权杖 */
+  '<path d="M28 40h64v16H28zM34 56v90M86 56v90M34 130h52" fill="#c9b79b" stroke="#5c4128"/><path d="M48 40c-6-10 4-14 12-10 8-4 18 0 12 10" fill="#efe3c6" stroke="#5c4128"/><circle cx="60" cy="76" r="8" fill="#f5dfb8" stroke="#5c4128"/><path d="M60 84l-12 34h24z" fill="#a33d2c" stroke="#5c4128"/><path d="M84 60v76" stroke="#5c4128" stroke-width="2.4"/><path d="M80 60h8l-2-10h-4z" fill="#f2c96b" stroke="#5c4128"/>',
+  /* V 教皇：三重冠 · 交叉双钥 */
+  '<path d="M48 46l12-20 12 20zM44 40h32M46 34h28" fill="#f2c96b" stroke="#5c4128"/><circle cx="60" cy="68" r="8" fill="#f5dfb8" stroke="#5c4128"/><path d="M60 76l-14 42h28z" fill="#a33d2c" stroke="#5c4128"/><path d="M40 132L80 152M80 132L40 152" stroke="#c8a24d" stroke-width="2.4"/><circle cx="36" cy="130" r="5" fill="none" stroke="#c8a24d" stroke-width="2"/><circle cx="84" cy="130" r="5" fill="none" stroke="#c8a24d" stroke-width="2"/>',
+  /* VI 恋人：天使 · 日月 · 两人 */
+  '<circle cx="88" cy="34" r="10" fill="#f2c96b" stroke="#5c4128"/><path d="M30 38a9 9 0 108 12 8 8 0 11-10 9z" fill="#e9e0c8" stroke="#5c4128"/><path d="M60 30l-16 16m16-16l16 16M44 46l16 12 16-12" fill="none" stroke="#a33d2c"/><circle cx="44" cy="104" r="7" fill="#f5dfb8" stroke="#5c4128"/><circle cx="76" cy="104" r="7" fill="#f5dfb8" stroke="#5c4128"/><path d="M44 111l-8 35h16zM76 111l-8 35h16z" fill="#d8b46a" stroke="#5c4128"/><circle cx="60" cy="136" r="9" fill="#8f9a62" stroke="#5c4128"/>',
+  /* VII 战车：星篷 · 战车 · 双 sphinx */
+  '<path d="M28 44h64l-8 16H36z" fill="#3c5a72" stroke="#5c4128"/><circle cx="44" cy="52" r="2" fill="#f2c96b"/><circle cx="60" cy="50" r="2" fill="#f2c96b"/><circle cx="76" cy="52" r="2" fill="#f2c96b"/><circle cx="60" cy="82" r="7" fill="#f5dfb8" stroke="#5c4128"/><path d="M53 89l-7 30h28l-7-30" fill="#a33d2c" stroke="#5c4128"/><rect x="34" y="118" width="52" height="28" fill="#c9b17d" stroke="#5c4128"/><circle cx="40" cy="150" r="9" fill="#efe6d0" stroke="#5c4128"/><circle cx="80" cy="150" r="9" fill="#3c352d" stroke="#5c4128"/>',
+  /* VIII 力量：狮子 · 无限符 */
+  '<path d="M46 34c7-9 16 9 23 0" fill="none" stroke="#a33d2c" stroke-width="2"/><path d="M46 34c7 9 16-9 23 0" fill="none" stroke="#a33d2c" stroke-width="2"/><circle cx="60" cy="76" r="7" fill="#f5dfb8" stroke="#5c4128"/><path d="M60 83l-10 34h20z" fill="#e8c07a" stroke="#5c4128"/><circle cx="76" cy="132" r="19" fill="#d8a24d" stroke="#5c4128"/><path d="M66 120l-4-8m20 0l-4 8M70 132h2m8 0h2" stroke="#5c4128"/><path d="M74 138q4 4 8 0" fill="none" stroke="#5c4128"/>',
+  /* IX 隐者：提灯 · 斗篷 · 雪峰 */
+  '<path d="M14 156l30-44 18 22 16-28 28 50z" fill="#d9d2c2" stroke="#5c4128"/><path d="M60 52l-16 18-4 56h40l-4-56z" fill="#5b6b7a" stroke="#5c4128"/><circle cx="60" cy="48" r="7" fill="#f5dfb8" stroke="#5c4128"/><path d="M40 86l-10 24" stroke="#5c4128" stroke-width="2"/><rect x="22" y="108" width="14" height="18" fill="#f2c96b" stroke="#5c4128"/><path d="M29 103v5M25 108h8" stroke="#a33d2c"/>',
+  /* X 命运之轮：轮盘 · 四角符号 */
+  '<circle cx="60" cy="96" r="38" fill="none" stroke="#5c4128" stroke-width="3"/><circle cx="60" cy="96" r="27" fill="none" stroke="#a33d2c" stroke-width="1.6"/><circle cx="60" cy="96" r="8" fill="#f2c96b" stroke="#5c4128"/><path d="M60 58v76M22 96h76M33 69l54 54M87 69L33 123" stroke="#5c4128" stroke-width="1"/><text x="18" y="38" font-size="12" fill="#5c4128">T</text><text x="94" y="38" font-size="12" fill="#5c4128">O</text><text x="18" y="168" font-size="12" fill="#5c4128">R</text><text x="94" y="168" font-size="12" fill="#5c4128">A</text>',
+  /* XI 正义：天平 · 剑 */
+  '<path d="M60 36v110M50 54h20" stroke="#5c4128" stroke-width="2.4"/><path d="M28 60h64M28 60l-6 22h12zM92 60l-6 22h12z" fill="none" stroke="#c8a24d" stroke-width="1.8"/><circle cx="60" cy="86" r="7" fill="#f5dfb8" stroke="#5c4128"/><path d="M60 93l-12 36h24z" fill="#a33d2c" stroke="#5c4128"/><path d="M84 74v58" stroke="#5c4128" stroke-width="2"/><path d="M80 74h8l-4-10z" fill="#d9d2c2" stroke="#5c4128"/>',
+  /* XII 倒吊人：倒挂 · 光环 · 树 */
+  '<path d="M20 38h80v10H20z" fill="#6f7d4a" stroke="#5c4128"/><path d="M60 48v54" stroke="#5c4128" stroke-width="2"/><circle cx="60" cy="120" r="8" fill="#f5dfb8" stroke="#5c4128"/><circle cx="60" cy="120" r="13" fill="none" stroke="#f2c96b" stroke-width="2"/><path d="M60 112l-16 26m16-26l16 26M60 128l-12 22m12-22l12 22" stroke="#5c4128" stroke-width="2"/>',
+  /* XIII 死神：白玫瑰旗 · 日落 */
+  '<circle cx="88" cy="152" r="20" fill="#e8b96a" stroke="#5c4128"/><path d="M24 34v118" stroke="#5c4128" stroke-width="2.4"/><path d="M24 38q28-8 50 4v28q-24-10-50-2z" fill="#faf3e2" stroke="#5c4128"/><circle cx="48" cy="54" r="7" fill="#a33d2c"/><path d="M48 47v14M41 54h14" stroke="#faf3e2"/><path d="M40 100l12 36M40 100l-10 32M40 112l26 12" stroke="#5c4128" stroke-width="2"/>',
+  /* XIV 节制：双杯倾水 */
+  '<path d="M60 40l-14 24m14-24l14 24" stroke="#a33d2c" stroke-width="2"/><circle cx="60" cy="74" r="7" fill="#f5dfb8" stroke="#5c4128"/><path d="M60 81l-10 38h20z" fill="#f2ead6" stroke="#5c4128"/><path d="M34 124h22l-4 12H38zM64 124h22l-4 12H68z" fill="#d8b46a" stroke="#5c4128"/><path d="M45 122q8 14 15 26" fill="none" stroke="#5b8ba6" stroke-width="3"/><path d="M75 122q-8 14-15 26" fill="none" stroke="#5b8ba6" stroke-width="3"/>',
+  /* XV 恶魔：羊角 · 锁链 */
+  '<path d="M40 44c-10-14 10-18 20-8 10-10 30-6 20 8" fill="none" stroke="#5c4128" stroke-width="2.4"/><circle cx="60" cy="66" r="12" fill="#3c352d" stroke="#5c4128"/><path d="M55 66h2m8 0h2M55 73q5 4 10 0" stroke="#f2c96b"/><path d="M60 78v40M40 92h40" stroke="#5c4128" stroke-width="2"/><circle cx="36" cy="134" r="6" fill="#f5dfb8" stroke="#5c4128"/><circle cx="84" cy="134" r="6" fill="#f5dfb8" stroke="#5c4128"/><path d="M42 140q18 12 36 0" fill="none" stroke="#5c4128" stroke-dasharray="3 2"/>',
+  /* XVI 高塔：闪电 · 塔 · 坠落 */
+  '<path d="M90 26L64 64h14l-18 30" fill="none" stroke="#a33d2c" stroke-width="3"/><path d="M40 64h40l-6 92H46z" fill="#c9b79b" stroke="#5c4128"/><path d="M36 64h48l-6-12H42zM52 88h16v18H52z" fill="#a33d2c" stroke="#5c4128"/><circle cx="28" cy="128" r="5" fill="#f5dfb8" stroke="#5c4128"/><path d="M28 133l-6 18m6-18l10 16" stroke="#5c4128"/>',
+  /* XVII 星星：大八芒星 · 七小星 · 双壶 */
+  '<path d="M60 26l6 20 20 6-20 6-6 20-6-20-20-6 20-6z" fill="#f2c96b" stroke="#a33d2c"/><circle cx="34" cy="44" r="2.5" fill="#f2c96b"/><circle cx="86" cy="44" r="2.5" fill="#f2c96b"/><circle cx="26" cy="68" r="2" fill="#f2c96b"/><circle cx="94" cy="68" r="2" fill="#f2c96b"/><circle cx="42" cy="76" r="2" fill="#f2c96b"/><circle cx="78" cy="76" r="2" fill="#f2c96b"/><circle cx="60" cy="92" r="2" fill="#f2c96b"/><path d="M40 118h16l-3 12H43zM64 118h16l-3 12H67z" fill="#d8b46a" stroke="#5c4128"/><path d="M48 130q12 18 24 0" fill="none" stroke="#5b8ba6" stroke-width="2.5"/><path d="M36 152q22-12 48 0" fill="none" stroke="#5c4128"/>',
+  /* XVIII 月亮：满月 · 双塔 · 狼犬 */
+  '<circle cx="60" cy="46" r="19" fill="#f2dca0" stroke="#5c4128"/><path d="M54 40q3 4 6 0m0 8q3 4 6 0" fill="none" stroke="#a33d2c"/><path d="M24 92V64h14v28M82 92V64h14v28" fill="#c9b79b" stroke="#5c4128"/><path d="M24 80h14M82 80h14" stroke="#5c4128"/><path d="M42 148q-8-16 2-24l6 4 6-4q10 8 2 24zM78 148q-8-16 2-24l6 4 6-4q10 8 2 24z" fill="#5c4128"/><path d="M60 152q0-18 0-24" stroke="#5b8ba6" stroke-width="2"/>',
+  /* XIX 太阳：烈日 · 向日葵 · 孩童 */
+  '<circle cx="60" cy="48" r="18" fill="#f2c96b" stroke="#a33d2c"/><path d="M60 22v-8M60 82v8M34 48h-8M86 48h8M42 30l-6-6M78 30l6-6M42 66l-6 6M78 66l6 6" stroke="#a33d2c" stroke-width="2"/><circle cx="60" cy="118" r="7" fill="#f5dfb8" stroke="#5c4128"/><path d="M60 125l-9 24h18z" fill="#a33d2c" stroke="#5c4128"/><circle cx="30" cy="130" r="7" fill="#f2c96b" stroke="#5c4128"/><circle cx="90" cy="130" r="7" fill="#f2c96b" stroke="#5c4128"/><path d="M30 137v19M90 137v19" stroke="#6f7d4a"/>',
+  /* XX 审判：天使号角 · 云 · 复活者 */
+  '<path d="M28 46q12-14 28-6 12-14 32 0 10 10-2 16H32q-12-4-4-10z" fill="#f2ead6" stroke="#5c4128"/><path d="M60 58l-18 22 18 10 18-10z" fill="#f2c96b" stroke="#5c4128"/><path d="M60 58l-8 26m8-26l8 26" stroke="#a33d2c"/><circle cx="40" cy="134" r="6" fill="#f5dfb8" stroke="#5c4128"/><circle cx="80" cy="134" r="6" fill="#f5dfb8" stroke="#5c4128"/><path d="M40 140l-6 18h12zM80 140l-6 18h12z" fill="#d8b46a" stroke="#5c4128"/>',
+  /* XXI 世界：月桂花环 · 舞者 · 四角 */
+  '<ellipse cx="60" cy="96" rx="34" ry="48" fill="none" stroke="#6f7d4a" stroke-width="6"/><ellipse cx="60" cy="96" rx="34" ry="48" fill="none" stroke="#a33d2c" stroke-width="1" stroke-dasharray="3 4"/><circle cx="60" cy="72" r="7" fill="#f5dfb8" stroke="#5c4128"/><path d="M60 79l-10 24 10 10 10-10-10-24M50 103l-14 12m24-12l14 12M52 90l-12-10m28 10l12-10" stroke="#5c4128" stroke-width="2"/><circle cx="18" cy="30" r="4" fill="#f2c96b"/><circle cx="102" cy="30" r="4" fill="#f2c96b"/><circle cx="18" cy="162" r="4" fill="#f2c96b"/><circle cx="102" cy="162" r="4" fill="#f2c96b"/>'
+];
+function waiteCardSvg(idx, rev){
+  const name = TAROT[idx][1], num = TAROT[idx][0];
+  return '<svg class="wsvg" viewBox="0 0 120 190" xmlns="http://www.w3.org/2000/svg">'
+    + '<rect width="120" height="190" fill="#efe4c8"/><rect x="5" y="5" width="110" height="180" fill="none" stroke="#8c6c42" stroke-width="1.2"/>'
+    + '<rect x="9" y="9" width="102" height="172" fill="none" stroke="#c8a24d" stroke-width=".6"/>'
+    + '<text x="60" y="22" text-anchor="middle" font-size="9" font-family="serif" fill="#5c4128">' + esc(num) + '</text>'
+    + '<g' + (rev ? ' transform="rotate(180 60 95)"' : '') + '>' + (WAITE_ART[idx] || '') + '</g>'
+    + '<text x="60" y="176" text-anchor="middle" font-size="9" font-family="serif" fill="#5c4128">' + esc(name) + '</text>'
+    + '</svg>';
+}
+const TAROT_SPREADS = {
+  3: ["过去","现在","未来"],
+  4: ["现况","阻碍","根源","走向"],
+  5: ["现况","阻碍","过去","未来","建议"],
+  6: ["过去","现在","未来","自身","环境","建议"],
+  7: ["过去","现在","未来","自身","环境","阻碍","结果"],
+  8: ["现况","阻碍","根基","过去","未来","自身","环境","结果"],
+  9: ["过去","现在","未来","自身","阻碍","环境","希望","恐惧","结果"],
+  10: ["现况","阻碍","潜意识","过去","未来","近期","自身","环境","希望与恐惧","结果"]
+};
+const ASTRO = [
+  { n:"白羊座", s:3, e:21, el:"火", tip:"行动力足，宜先定优先级再出手，避免一时冲劲用散。" },
+  { n:"金牛座", s:4, e:20, el:"土", tip:"稳中见利，适合处理财务与既有事务，别因固执错过转机。" },
+  { n:"双子座", s:5, e:21, el:"风", tip:"信息活跃，宜多听少断，把想法落成一条清晰清单。" },
+  { n:"巨蟹座", s:6, e:22, el:"水", tip:"念家情重，照顾情绪也别忘了给自己留白，沟通宜柔和。" },
+  { n:"狮子座", s:7, e:23, el:"火", tip:"气场明亮，适合表达与展示，留意别把主导权握得太紧。" },
+  { n:"处女座", s:8, e:23, el:"土", tip:"细节见真章，宜梳理待办与流程，适度放宽对他人的标准。" },
+  { n:"天秤座", s:9, e:23, el:"风", tip:"权衡有利，合作与协商顺手，遇到两难不妨请第三方参看。" },
+  { n:"天蝎座", s:10, e:24, el:"水", tip:"洞察敏锐，宜深挖关键问题，别让猜疑取代确认。" },
+  { n:"射手座", s:11, e:23, el:"火", tip:"心向远方，适合规划出行与学习，落地前先核清细节。" },
+  { n:"摩羯座", s:12, e:22, el:"土", tip:"耐力占优，宜推进长期事务，也记得给紧绷的节奏松一分。" },
+  { n:"水瓶座", s:1, e:20, el:"风", tip:"思路新颖，适合尝试新方法，沟通时把缘由说得更明白些。" },
+  { n:"双鱼座", s:2, e:19, el:"水", tip:"感受细腻，宜借艺术与静默充电，涉及承诺务必写清边界。" }
+];
+function astroOfDate(dt){
+  const m = dt.getMonth() + 1, d = dt.getDate();
+  for(const a of ASTRO) if((m === a.s && d >= a.e) || (m === a.s + 1 && d < 20)) return a;
+  return ASTRO[0];
+}
+function initTarotV2(){
+  const deck = document.getElementById("tarotDeck"), read = document.getElementById("tarotRead");
+  const drawBtn = document.getElementById("tarotDrawBtn"), musicBtn = document.getElementById("tarotMusicBtn");
+  if(!deck || !read) return;
+  /* 增加牌阵选择与星座提醒区 */
+  let setBar = document.getElementById("tarotSetBar");
+  if(!setBar){
+    setBar = document.createElement("div"); setBar.className = "tarot-set"; setBar.id = "tarotSetBar";
+    setBar.innerHTML = '<label>牌阵</label><select id="tarotSpread">'
+      + [3,4,5,6,7,8,9,10].map(n => '<option value="' + n + '">' + n + ' 张牌阵</option>').join("")
+      + '</select><label>星座提醒</label><select id="tarotAstro">'
+      + '<option value="">按当日太阳星座</option>'
+      + ASTRO.map(a => '<option value="' + a.n + '">' + a.n + '</option>').join("")
+      + '</select>';
+    document.querySelector(".tarot-bar").insertAdjacentElement("afterend", setBar);
+  }
+  let astroBox = document.getElementById("tarotAstroBox");
+  if(!astroBox){
+    astroBox = document.createElement("div"); astroBox.className = "astro-box"; astroBox.id = "tarotAstroBox";
+    read.parentNode.insertBefore(astroBox, read);
+  }
+  const spreadSel = document.getElementById("tarotSpread"), astroSel = document.getElementById("tarotAstro");
+  const syncAstro = () => {
+    const a = ASTRO.find(x => x.n === astroSel.value) || astroOfDate(new Date());
+    const now = new Date();
+    astroBox.innerHTML = '<h4>✦ 今日星座提醒 · ' + esc(a.n) + '（' + a.el + '象）</h4>'
+      + '<div class="arow"><b>' + esc(a.n) + '</b><span>' + esc(a.tip) + '</span></div>'
+      + '<div style="color:#b7a9cb;font-size:9.5px;margin-top:4px">' + (now.getMonth() + 1) + '月' + now.getDate() + '日 · 星象提醒只作心情参看，不作定论</div>';
+  };
+  astroSel.onchange = syncAstro;
+  syncAstro();
+  let count = +spreadSel.value || 3, drawn = null, shuffling = false;
+  const posLabel = id => (TAROT_SPREADS[count] || [])[id] || ("第 " + (id + 1) + " 位");
+  function blankCards(){
+    deck.className = "tarot-deck n" + count;
+    deck.innerHTML = "";
+    for(let i = 0; i < count; i++){
+      const d = document.createElement("div"); d.className = "tcard";
+      d.innerHTML = '<div class="tcard-in"><div class="tface tback"><div class="tstar">✦</div><small>星隅塔罗</small></div></div>';
+      deck.appendChild(d);
+    }
+    const lbl = (TAROT_SPREADS[count] || []).join("　·　");
+    const pl = document.querySelector(".tpos-lbl");
+    if(pl) pl.textContent = lbl;
+  }
+  blankCards();
+  read.innerHTML = '<h3>静心起阵</h3><div class="trow"><span>默念所问之事，选择 3–10 张牌阵，点「静心洗牌 · 起阵」抽牌；再点牌背逐一翻看。</span></div>';
+  musicBtn.onclick = () => { if(musicOn) stopMusic(); else startMusic(); syncMusicBtn(); };
+  spreadSel.onchange = () => {
+    count = +spreadSel.value || 3; drawn = null; blankCards();
+    drawBtn.textContent = "静心洗牌 · 起阵";
+    read.innerHTML = '<h3>已切换为 ' + count + ' 张牌阵</h3><div class="trow"><span>点「静心洗牌 · 起阵」开始抽牌。</span></div>';
+  };
+  function renderRead(){
+    if(!drawn) return;
+    let h = "<h3>牌阵浅读 · " + count + " 张</h3>";
+    drawn.forEach((x, i) => {
+      const t = TAROT[x.idx];
+      h += '<div class="trow"><b>' + esc(posLabel(i)) + "</b><span><strong>" + escHtml(t[1]) + " · " + (x.rev ? "逆位" : "正位") +
+        "</strong>（" + escHtml(x.rev ? t[4] : t[3]) + "）<br/><em>" + escHtml(t[5]) + "</em></span></div>";
+    });
+    const a = ASTRO.find(x => x.n === astroSel.value) || astroOfDate(new Date());
+    h += '<div class="trow"><b>星座</b><span>' + esc(a.n) + '：' + esc(a.tip) + '</span></div>';
+    read.innerHTML = h;
+  }
+  function flipCard(i){
+    const card = deck.children[i], x = drawn && drawn[i];
+    if(!card || !x || card.classList.contains("flipped")) return;
+    const t = TAROT[x.idx];
+    const front = document.createElement("div");
+    front.className = "tface tfront waite" + (x.rev ? " rev" : "");
+    front.innerHTML = waiteCardSvg(x.idx, x.rev)
+      + '<div class="wname">' + escHtml(t[1]) + '</div><div class="wrev">' + (x.rev ? "逆位 · " + escHtml(t[4]) : "正位 · " + escHtml(t[3])) + '</div>';
+    card.querySelector(".tcard-in").appendChild(front);
+    card.classList.add("flipped");
+    card.onclick = null;
+    if(deck.querySelectorAll(".tcard.flipped").length === count) renderRead();
+  }
+  drawBtn.onclick = () => {
+    if(shuffling) return;
+    shuffling = true; drawn = null; blankCards(); read.innerHTML = '<h3>洗牌中…</h3>';
+    const cards = deck.querySelectorAll(".tcard");
+    cards.forEach(c => c.classList.add("shuffle"));
+    setTimeout(() => {
+      cards.forEach(c => c.classList.remove("shuffle"));
+      const idxs = TAROT.map((_, i) => i);
+      for(let i = idxs.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [idxs[i], idxs[j]] = [idxs[j], idxs[i]]; }
+      drawn = idxs.slice(0, count).map(idx => ({ idx, rev: Math.random() < 0.35 }));
+      cards.forEach((c, i) => {
+        c.style.animationDelay = (i * 0.09) + "s";
+        const tag = document.createElement("div"); tag.className = "tpos-tag"; tag.textContent = posLabel(i);
+        c.appendChild(tag);
+        c.onclick = () => flipCard(i);
+      });
+      drawBtn.textContent = "重新洗牌 · 起阵";
+      shuffling = false;
+      read.innerHTML = '<h3>请依次翻开 ' + count + ' 张牌</h3><div class="trow"><span>点击上方牌背，按「' + (TAROT_SPREADS[count] || []).join(" → ") + '」依次揭晓。</span></div>';
+      if(musicOn) starChime();
+    }, 650);
+  };
+  window.__tarotDraw = () => drawBtn.click();
+  window.__tarotFlipAll = () => { for(let i = 0; i < count; i++) flipCard(i); };
+}
+
+window.__tarotAudio = { start:startMusic, stop:stopMusic, sync:syncMusicBtn, isOn:()=>musicOn, chime:starChime };
+initTarotV2();
+/*__ORACLE_TAROT_END__*/
+
+
+
+
     window.__starOn = () => starOn;
   }
 
@@ -6376,6 +6851,517 @@ try{
 }catch(e){}
 booting = false;
 track("view", { page: currentPage(), ref: document.referrer || "" });
+
+
+
+/*__ORACLE_JS_START__*/
+/* ================= 起卦起局 · 圆盘 / 音效 / 术数模块 ================= */
+let orcBgmAC = null, orcBgmGain = null, orcBgmTimer = null, orcBgmOn = false, orcStep = 0;
+const ORC_PENTA = [196.00, 220.00, 261.63, 293.66, 329.63, 392.00, 440.00, 523.25];
+function orcAudioCtx(){
+  const AC = window.AudioContext || window.webkitAudioContext;
+  if(!AC) return null;
+  if(!orcBgmAC){
+    orcBgmAC = new AC();
+    orcBgmGain = orcBgmAC.createGain(); orcBgmGain.gain.value = 0.0001;
+    const lp = orcBgmAC.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 1800;
+    orcBgmGain.connect(lp); lp.connect(orcBgmAC.destination);
+  }
+  orcBgmAC.resume();
+  return orcBgmAC;
+}
+/* 点击「起卦起局」时的特殊音效：编钟＋磬音泛音 */
+function playOracleChime(){
+  const AC = orcAudioCtx(); if(!AC) return;
+  const now = AC.currentTime;
+  [[392,0.09,2.4],[588,0.055,2.0],[784,0.035,1.6],[1176,0.018,1.1],[1568,0.01,0.8]].forEach(([f,v,d], i) => {
+    const o = AC.createOscillator(), g = AC.createGain();
+    o.type = i < 2 ? "sine" : "triangle"; o.frequency.value = f;
+    g.gain.setValueAtTime(0.0001, now + i * 0.012);
+    g.gain.linearRampToValueAtTime(v, now + i * 0.012 + 0.02);
+    g.gain.exponentialRampToValueAtTime(0.0001, now + d);
+    o.connect(g); g.connect(AC.destination);
+    o.start(now + i * 0.012); o.stop(now + d + 0.05);
+  });
+}
+function orcPluck(f, dur, vol){
+  if(!orcBgmAC || !orcBgmGain) return;
+  const now = orcBgmAC.currentTime;
+  const o = orcBgmAC.createOscillator(), o2 = orcBgmAC.createOscillator(), g = orcBgmAC.createGain();
+  o.type = "triangle"; o.frequency.value = f;
+  o2.type = "sine"; o2.frequency.value = f * 2.002;
+  g.gain.setValueAtTime(0.0001, now);
+  g.gain.linearRampToValueAtTime(vol, now + 0.015);
+  g.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+  o.connect(g); o2.connect(g); g.connect(orcBgmGain);
+  o.start(now); o2.start(now); o.stop(now + dur + 0.05); o2.stop(now + dur + 0.05);
+}
+function startOracleMusic(){
+  const AC = orcAudioCtx(); if(!AC) return false;
+  orcBgmOn = true;
+  orcBgmGain.gain.setTargetAtTime(0.85, AC.currentTime, 0.4);
+  const step = () => {
+    if(!orcBgmOn) return;
+    const idx = (orcStep * 3 + Math.floor(Math.random() * 3)) % ORC_PENTA.length;
+    orcPluck(ORC_PENTA[idx], 2.6 + Math.random(), 0.055);
+    if(orcStep % 3 === 0) orcPluck(ORC_PENTA[0] / 2, 4.2, 0.035);
+    orcStep++;
+  };
+  step();
+  clearInterval(orcBgmTimer);
+  orcBgmTimer = setInterval(step, 2100);
+  syncOrcMusicBtn();
+  return true;
+}
+function stopOracleMusic(){
+  orcBgmOn = false; clearInterval(orcBgmTimer); orcBgmTimer = null;
+  if(orcBgmAC && orcBgmGain) orcBgmGain.gain.setTargetAtTime(0.0001, orcBgmAC.currentTime, 0.25);
+  syncOrcMusicBtn();
+}
+function syncOrcMusicBtn(){
+  const b = $id("orcMusicBtn");
+  if(b){ b.textContent = orcBgmOn ? "♪ 古琴雅乐：开" : "♪ 古琴雅乐：关"; b.classList.toggle("on", orcBgmOn); }
+}
+function initOracleWheel(){
+  const g = $id("orcTicks");
+  if(g && !g.childNodes.length){
+    let s = "";
+    for(let i = 0; i < 48; i++){
+      const a = i * Math.PI / 24, r1 = i % 6 === 0 ? 128 : 133, r2 = 138;
+      s += '<line x1="' + (152 + Math.cos(a) * r1).toFixed(1) + '" y1="' + (152 + Math.sin(a) * r1).toFixed(1)
+        + '" x2="' + (152 + Math.cos(a) * r2).toFixed(1) + '" y2="' + (152 + Math.sin(a) * r2).toFixed(1)
+        + '" stroke="rgba(226,186,118,' + (i % 6 === 0 ? '.65' : '.25') + ')" stroke-width="' + (i % 6 === 0 ? '1.2' : '.7') + '"/>';
+    }
+    g.innerHTML = s;
+  }
+  const mb = $id("orcMusicBtn");
+  if(mb) mb.onclick = () => { if(orcBgmOn) stopOracleMusic(); else startOracleMusic(); };
+}
+function fmtLocalDt(d){
+  const p = n => String(n).padStart(2, "0");
+  return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate()) + "T" + p(d.getHours()) + ":" + p(d.getMinutes());
+}
+
+/* ---------- 梅花易数：只看卦象 ---------- */
+function guaLines(hex, moving){
+  return (hex.L || []).map((x, i) => (x[3] ? "▬▬▬▬▬" : "▬▬ ▬▬") + (moving === i + 1 ? "  ○" : "")).reverse().join("\n");
+}
+function triFromLines(arr){
+  return BITS2TRI[arr.slice().reverse().join("")];
+}
+function mhRender(up, low, mv, src){
+  const ben = HEXMAP[up + "|" + low];
+  if(!ben) return;
+  const L = ben.L.map(x => x[3] ? 1 : 0);
+  const huUp = triFromLines(L.slice(2, 5)), huLow = triFromLines(L.slice(1, 4));
+  const hu = HEXMAP[huUp + "|" + huLow];
+  const bL = L.slice(); bL[mv - 1] = 1 - bL[mv - 1];
+  const bUp = triFromLines(bL.slice(3, 6)), bLow = triFromLines(bL.slice(0, 3));
+  const bian = HEXMAP[bUp + "|" + bLow];
+  const card = (title, h, mark, sub) =>
+    '<div class="gc"><span>' + title + '</span><b>' + esc(h.n) + '</b>'
+    + '<div class="gua-draw">' + guaLines(h, mark) + '</div>'
+    + '<small>' + esc(h.u + "上" + h.l + "下 · " + sub) + '</small></div>';
+  $id("mhResult").innerHTML =
+    '<div class="arcell"><h3>卦象三变</h3><div class="note">' + esc(src) + ' · 动爻在 ' + POSFULL[mv - 1]
+    + '；只列本卦、互卦、变卦之象，不作体用生克与吉凶断语。</div>'
+    + '<div class="gua-three">'
+    + card("本卦", ben, mv, "上" + TRI_ELEMENT[ben.u] + "下" + TRI_ELEMENT[ben.l])
+    + card("互卦", hu, 0, "由二至五爻互成")
+    + card("变卦", bian, 0, mv === 0 ? "无动爻" : POSFULL[mv - 1] + "动而变")
+    + '</div></div>';
+}
+function initMeihua(){
+  const randBtn = $id("mhGoRand"), numBtn = $id("mhGoNum");
+  if(!randBtn) return;
+  document.querySelectorAll("#mhMode button").forEach(b => b.onclick = () => {
+    document.querySelectorAll("#mhMode button").forEach(x => x.classList.toggle("on", x === b));
+    $id("mhRand").style.display = b.dataset.mhm === "rand" ? "" : "none";
+    $id("mhNum").style.display = b.dataset.mhm === "num" ? "" : "none";
+  });
+  randBtn.onclick = () => {
+    const a = 1 + Math.floor(Math.random() * 8), b = 1 + Math.floor(Math.random() * 8), c = 1 + Math.floor(Math.random() * 6);
+    mhRender(NUM2TRI[a], NUM2TRI[b], c, "随机起卦：上 " + a + " · 下 " + b + " · 动 " + c);
+  };
+  numBtn.onclick = () => {
+    const raw = ($id("mhNums").value || "").trim();
+    const nums = (raw.match(/\d+/g) || []).map(Number);
+    if(!nums.length){ $id("mhResult").innerHTML = '<div class="note">请输入至少一组数字。</div>'; return; }
+    let a, b;
+    if(nums.length >= 2){ a = nums[0]; b = nums[1]; }
+    else {
+      const digits = String(nums[0]).split("").map(Number);
+      const half = Math.ceil(digits.length / 2);
+      a = digits.slice(0, half).reduce((x, y) => x + y, 0);
+      b = digits.slice(half).reduce((x, y) => x + y, 0) || a;
+    }
+    const up = a % 8 || 8, low = b % 8 || 8, mv = (a + b) % 6 || 6;
+    mhRender(NUM2TRI[up], NUM2TRI[low], mv, "报数起卦：" + a + " · " + b + " → 上" + up + " 下" + low + " 动" + mv);
+  };
+}
+
+/* ---------- 金口诀起课（通行四位） ---------- */
+const JK_GUI = ["贵","腾","朱","六","勾","青","空","白","常","玄","阴","后"];
+const JK_GUI_Z = { "贵":"丑","腾":"巳","朱":"午","六":"卯","勾":"辰","青":"寅","空":"戌","白":"申","常":"未","玄":"子","阴":"酉","后":"亥" };
+const JK_YIGUI = { "甲":["丑","未"],"戊":["丑","未"],"庚":["丑","未"],"乙":["子","申"],"己":["子","申"],
+  "丙":["亥","酉"],"丁":["亥","酉"],"壬":["巳","卯"],"癸":["巳","卯"],"辛":["午","寅"] };
+const JK_YUEJIANG = { "寅":"亥","卯":"戌","辰":"酉","巳":"申","午":"未","未":"午","申":"巳","酉":"辰","戌":"卯","亥":"寅","子":"丑","丑":"子" };
+const JK_ZHONGQI = { "雨水":"亥","春分":"戌","谷雨":"酉","小满":"申","夏至":"未","大暑":"午",
+  "处暑":"巳","秋分":"辰","霜降":"卯","小雪":"寅","冬至":"丑","大寒":"子" };
+function jkCalc(y, m, d, hh, mi, diFen){
+  const ts = Date.UTC(y, m - 1, d, hh, mi);
+  const jies = jqAround(y);
+  let pj = null, lc = jqAt(y, 2);
+  for(const j of jies) if(j.ts <= ts && (!pj || j.ts > pj.ts)) pj = j;
+  if(!pj) return { err: "节气数据缺失" };
+  const ygz = (lc && ts < lc.ts) ? gzOfYear(y - 1) : gzOfYear(y);
+  const mgz = (() => {
+    const bIdx = ((pj.idx / 2) + 1) % 12, mBranch = ZHI[bIdx];
+    return GAN[(GAN.indexOf(WUHUDUN[ygz[0]]) + ((bIdx - 2 + 12) % 12)) % 10] + mBranch;
+  })();
+  const dd = new Date(Date.UTC(y, m - 1, d) + (hh >= 23 ? 86400000 : 0));
+  const dg = dayGanzhiYmd(dd.getUTCFullYear(), dd.getUTCMonth() + 1, dd.getUTCDate());
+  const hb = hourBranch(hh);
+  const hg = GAN[(GAN.indexOf(WUSHUDUN[dg[0]]) + ZHI.indexOf(hb)) % 10] + hb;
+  const di = diFen || hb;
+  /* 月将按中气换：取当前所处中气之月将（月建六合，月建以节分，中气后换将） */
+  let jiang = "子";
+  for(const yy of [y - 1, y, y + 1]) for(let i = 1; i < 24; i += 2){
+    const j = jqAt(yy, i);
+    if(j && JK_ZHONGQI[j.name] && j.ts <= ts) jiang = JK_ZHONGQI[j.name];
+  }
+  /* 月将加时顺数至地分：将神 */
+  const jiangshen = ZHI[(ZHI.indexOf(jiang) + ZHI.indexOf(di) - ZHI.indexOf(hb) + 12) % 12];
+  /* 贵神：日干＋昼夜取贵人，临亥子丑寅卯辰顺布，临巳午未申酉戌逆布 */
+  const day = hh >= 6 && hh < 18;
+  const gi = day ? 0 : 1;
+  const guizhi = JK_YIGUI[dg[0]][gi];
+  const forward = ZHI.indexOf(guizhi) <= 4;
+  let gpos = ZHI.indexOf(di) - ZHI.indexOf(guizhi);
+  if(!forward) gpos = -gpos;
+  gpos = ((gpos % 12) + 12) % 12;
+  const guishen = JK_GUI[gpos], guishenZ = JK_GUI_Z[guishen];
+  /* 人元：五子元遁到地分 */
+  const renyuan = GAN[(GAN.indexOf(WUSHUDUN[dg[0]]) + ZHI.indexOf(di)) % 10];
+  const wx = z => BRANCH_ELEMENT[z] || "";
+  const gx = g => GAN_WX[g] || "";
+  const relTxt = (a, b) => a === b ? "同气" : (SHENG[a] === b ? a + "生" + b : SHENG[b] === a ? b + "生" + a
+    : KE[a] === b ? a + "克" + b : KE[b] === a ? b + "克" + a : "无直接生克");
+  return { ygz, mgz, dg, hg, jiang, jiangshen, guishen, guishenZ, renyuan, di, day,
+    rels: [relTxt(gx(renyuan), wx(guishenZ)), relTxt(wx(guishenZ), wx(jiangshen)), relTxt(wx(jiangshen), wx(di))] };
+}
+function initJinkou(){
+  const go = $id("jkGo"); if(!go) return;
+  const seg = $id("jkDiFen");
+  seg.innerHTML = '<button type="button" class="on" data-dz="">随时</button>' + ZHI.map(z => '<button type="button" data-dz="' + z + '">' + z + '</button>').join("");
+  let dz = "";
+  seg.querySelectorAll("button").forEach(b => b.onclick = () => {
+    dz = b.dataset.dz;
+    seg.querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b));
+  });
+  $id("jkNow").onclick = () => { $id("jkInput").value = fmtLocalDt(new Date()); };
+  $id("jkInput").value = fmtLocalDt(new Date());
+  go.onclick = () => {
+    const v = $id("jkInput").value || fmtLocalDt(new Date());
+    const m = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/.exec(v);
+    if(!m){ $id("jkResult").innerHTML = '<div class="note">请选择起课时间。</div>'; return; }
+    const r = jkCalc(+m[1], +m[2], +m[3], +m[4], +m[5], dz);
+    if(r.err){ $id("jkResult").innerHTML = '<div class="note">' + r.err + '</div>'; return; }
+    const row = (l, gz, extra) => '<div class="jkrow"><div class="jkl">' + l + '</div><div class="jkv"><b>'
+      + esc(gz) + '</b><small>' + esc(extra) + '</small></div></div>';
+    $id("jkResult").innerHTML = '<div class="arcell"><h3>四位课式</h3>'
+      + '<div class="note">' + r.ygz + '年 ' + r.mgz + '月 ' + r.dg + '日 ' + r.hg + '时 · '
+      + (r.day ? "昼占阳贵" : "夜占阴贵") + ' · 中气换将「' + r.jiang + '」· 月将加时'
+      + (dz ? '，地分取所报「' + dz + '」' : '，地分取占时「' + r.di + '」') + '</div>'
+      + '<div class="jkfour">'
+      + row("人元", r.renyuan, GAN_WX[r.renyuan] + " · 客 / 天气")
+      + row("贵神", r.guishen + "(" + r.guishenZ + ")", wxOfZ(r.guishenZ) + " · 主 / 官禄")
+      + row("月将", r.jiangshen, wxOfZ(r.jiangshen) + " · 将神 / 己身财")
+      + row("地分", r.di, wxOfZ(r.di) + " · 方 / 子孙田宅")
+      + '</div><div class="note" style="margin-top:8px">四位生克：人元—贵神 ' + r.rels[0]
+      + '；贵神—月将 ' + r.rels[1] + '；月将—地分 ' + r.rels[2]
+      + '。<br/>以四位五行生克与贵神所属作象义参看，不下吉凶死断。</div></div>';
+  };
+}
+function wxOfZ(z){ return BRANCH_ELEMENT[z] || "—"; }
+
+/* ---------- 奇门遁甲 · 时家拆补法 ---------- */
+const QM_YANG = { "冬至":[1,7,4],"小寒":[2,8,5],"大寒":[3,9,6],"立春":[8,5,2],"雨水":[9,6,3],"惊蛰":[1,7,4],
+  "春分":[3,9,6],"清明":[4,1,7],"谷雨":[5,2,8],"立夏":[4,1,7],"小满":[5,2,8],"芒种":[6,3,9] };
+const QM_YIN = { "夏至":[9,3,6],"小暑":[8,2,5],"大暑":[7,1,4],"立秋":[2,5,8],"处暑":[1,4,7],"白露":[9,3,6],
+  "秋分":[7,1,4],"寒露":[6,9,3],"霜降":[5,8,2],"立冬":[6,9,3],"小雪":[5,8,2],"大雪":[4,7,1] };
+const QM_ORDER = ["戊","己","庚","辛","壬","癸","丁","丙","乙"];
+const QM_G8 = [1,2,3,4,6,7,8,9];
+const QM_STARS = { 1:"天蓬",2:"天芮(寄天禽)",3:"天冲",4:"天辅",6:"天心",7:"天柱",8:"天任",9:"天英" };
+const QM_DOORS = { 1:"休",2:"死",3:"伤",4:"杜",6:"开",7:"惊",8:"生",9:"景" };
+const QM_GODS = ["值符","腾蛇","太阴","六合","白虎","玄武","九地","九天"];
+const QM_LAYOUT = [4,9,2,3,5,7,8,1,6];
+const QM_XUNKONG = { "甲子":"戌亥","甲戌":"申酉","甲申":"午未","甲午":"辰巳","甲辰":"寅卯","甲寅":"子丑" };
+const QM_MA = { "申":"寅","子":"寅","辰":"寅","寅":"申","午":"申","戌":"申","巳":"亥","酉":"亥","丑":"亥","亥":"巳","卯":"巳","未":"巳" };
+function qmCalc(y, m, d, hh, mi){
+  const ts = Date.UTC(y, m - 1, d, hh, mi);
+  const jies = jqAround(y), lc = jqAt(y, 2);
+  let pj = null, nextJ = null;
+  for(const j of jies){ if(j.ts <= ts && (!pj || j.ts > pj.ts)) pj = j; if(j.ts > ts && (!nextJ || j.ts < nextJ.ts)) nextJ = j; }
+  if(!pj || !nextJ) return { err: "节气数据缺失" };
+  const yang = pj.name === "冬至" || pj.name === "小寒" || pj.name === "大寒" || pj.name === "立春"
+    || pj.name === "雨水" || pj.name === "惊蛰" || pj.name === "春分" || pj.name === "清明"
+    || pj.name === "谷雨" || pj.name === "立夏" || pj.name === "小满" || pj.name === "芒种";
+  const ygz = (lc && ts < lc.ts) ? gzOfYear(y - 1) : gzOfYear(y);
+  const dd = new Date(Date.UTC(y, m - 1, d) + (hh >= 23 ? 86400000 : 0));
+  const dg = dayGanzhiYmd(dd.getUTCFullYear(), dd.getUTCMonth() + 1, dd.getUTCDate());
+  const hb = hourBranch(hh);
+  const hg = GAN[(GAN.indexOf(WUSHUDUN[dg[0]]) + ZHI.indexOf(hb)) % 10] + hb;
+  /* 拆补法三元：取当日符头（甲/己）地支定上中下元 */
+  const dayIdx = ganzhiIdx(dg);
+  const ft = ((dayIdx % 10) + 10) % 10;
+  const back = ft % 5; // 距最近甲/己符头天数（每五日一符头）
+  const headIdx = ((dayIdx - back) % 60 + 60) % 60;
+  const headZ = ZHI[headIdx % 12];
+  const yuanName = ["子","午","卯","酉"].includes(headZ) ? "上元" : ["寅","申","巳","亥"].includes(headZ) ? "中元" : "下元";
+  const yuanIdx = yuanName === "上元" ? 0 : yuanName === "中元" ? 1 : 2;
+  const ju = (yang ? QM_YANG[pj.name] : QM_YIN[pj.name])[yuanIdx];
+  const step = yang ? 1 : -1;
+  /* 地盘三奇六仪：从局数宫起戊，阳顺阴逆 */
+  const earth = {};
+  for(let i = 0; i < 9; i++){
+    const g = ((ju - 1 + i * step) % 9 + 9) % 9 + 1;
+    earth[g] = QM_ORDER[i];
+  }
+  /* 时辰旬首与值符值使（中五寄坤二，星门神只在有效八宫排布） */
+  const dir = yang ? 1 : -1;
+  const i8 = g => QM_G8.indexOf(g);
+  const at8 = i => QM_G8[((i % 8) + 8) % 8];
+  const hIdx = ganzhiIdx(hg), xunIdx = Math.floor(hIdx / 10) * 10;
+  const xun = GAN[xunIdx % 10] + ZHI[xunIdx % 12];
+  const xunYi = ["戊","己","庚","辛","壬","癸"][Math.floor(xunIdx / 10)];
+  let fz = 0;
+  for(let g = 1; g <= 9; g++) if(earth[g] === xunYi) fz = g;
+  if(!fz || fz === 5) fz = 2;
+  let sg = 1; for(let g = 1; g <= 9; g++) if(earth[g] === hg[0]) sg = g;
+  if(sg === 5) sg = 2;
+  const dStar = dir * (i8(sg) - i8(fz));
+  const star0 = QM_STARS[fz], door0 = QM_DOORS[fz];
+  const sky = {}, star = {}, god = {}, door = {};
+  QM_G8.forEach(g => {
+    const src = at8(i8(g) - dStar);
+    sky[g] = earth[src];
+    star[g] = QM_STARS[src];
+  });
+  /* 值使随时宫：从旬首支数到时支的步数 */
+  const stepDoor = ((ZHI.indexOf(hb) - ZHI.indexOf(xun[1])) % 12 + 12) % 12;
+  const dDoor = dir * stepDoor;
+  QM_G8.forEach(g => {
+    const src = at8(i8(g) - dDoor);
+    door[g] = QM_DOORS[src];
+  });
+  for(let i = 0; i < 8; i++) god[at8(i8(sg) + dir * i)] = QM_GODS[i];
+  return { yang, pj, nextJ, ygz, dg, hg, xun, xunkong: QM_XUNKONG[xun] || "—",
+    ma: QM_MA[dg[1]], yuanName, ju, fz, star0, door0, sky, earth, star, door, god };
+}
+function ganziIsJi(g){ return g === "己"; }
+function initQimen(){
+  const go = $id("qmGo"); if(!go) return;
+  $id("qmNow").onclick = () => { $id("qmInput").value = fmtLocalDt(new Date()); };
+  $id("qmInput").value = fmtLocalDt(new Date());
+  go.onclick = () => {
+    const v = $id("qmInput").value || fmtLocalDt(new Date());
+    const m = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/.exec(v);
+    if(!m){ $id("qmResult").innerHTML = '<div class="note">请选择起局时间。</div>'; return; }
+    const r = qmCalc(+m[1], +m[2], +m[3], +m[4], +m[5]);
+    if(r.err){ $id("qmResult").innerHTML = '<div class="note">' + r.err + '</div>'; return; }
+    const fg = (() => { for(let g = 1; g <= 9; g++) if(r.god[g] === "值符") return g; return 5; })();
+    const cells = QM_LAYOUT.map(g => {
+      if(g === 5) return '<div class="qmcell" style="opacity:.72"><span class="qmg">中五</span>'
+        + '<div class="qmline"><b>寄坤二宫</b></div>'
+        + '<div class="qmline">地盘 ' + esc(r.earth[5] || "—") + '</div></div>';
+      const earthExtra = g === 2 && r.earth[5] !== r.earth[2] ? ' · 寄' + r.earth[5] : '';
+      return '<div class="qmcell' + (g === fg ? ' hi' : '') + '"><span class="qmg">' + g + '宫</span>'
+        + '<div class="qmline"><b>' + esc(r.god[g] || "—") + '</b> · ' + esc(r.star[g] || "—") + '</div>'
+        + '<div class="qmline"><i>' + esc(r.door[g] || "—") + '门</i></div>'
+        + '<div class="qmline">天 ' + esc(r.sky[g] || "—") + ' / 地 ' + esc(r.earth[g] || "—") + '</div>'
+        + (earthExtra ? '<div class="qmline" style="color:var(--muted)">' + earthExtra + '</div>' : '')
+        + '</div>';
+    }).join("");
+    $id("qmResult").innerHTML = '<div class="arcell"><h3>' + (r.yang ? "阳遁" : "阴遁") + r.ju + '局 · 九宫盘</h3>'
+      + '<div class="note">' + r.ygz + '年 ' + r.dg + '日 ' + r.hg + '时 · ' + esc(r.pj.name) + '至'
+      + esc(r.nextJ.name) + ' · 符头' + esc(r.xun) + '（' + r.yuanName + '）'
+      + '<br/>值符：' + esc(r.star0) + '（原' + r.fz + '宫）· 值使：' + esc(r.door0) + '门 · 旬空：' + esc(r.xunkong) + ' · 马星：' + esc(r.ma)
+      + '<br/>上南下北、左东右西；中五宫寄坤二，高亮为值符落宫。</div>'
+      + '<div class="qmgrid">' + cells + '</div>'
+      + '<div class="note" style="margin-top:6px">拆补法以符头定三元、交节换局；仅列盘式，不作吉凶定论。</div></div>';
+  };
+}
+
+/* ---------- 紫微斗数排盘 ---------- */
+const ZW_NAYIN = ["海中金","炉中火","大林木","路旁土","剑锋金","山头火","涧下水","城头土","白蜡金","杨柳木",
+  "泉中水","屋上土","霹雳火","松柏木","长流水","沙中金","山下火","平地木","壁上土","金箔金","覆灯火","天河水","大驿土","钗钏金","桑柘木","大溪水","沙中土","天上火","石榴木","大海水"];
+const ZW_JU = { "水":2,"木":3,"金":4,"土":5,"火":6 };
+const ZW_LU = { "甲":"寅","乙":"卯","丙":"巳","丁":"午","戊":"巳","己":"午","庚":"申","辛":"酉","壬":"亥","癸":"子" };
+const ZW_GUI = { "甲":["丑","未"],"戊":["丑","未"],"庚":["丑","未"],"乙":["子","申"],"己":["子","申"],
+  "丙":["亥","酉"],"丁":["亥","酉"],"壬":["卯","巳"],"癸":["卯","巳"],"辛":["午","寅"] };
+const ZW_MA = { "寅":"申","午":"申","戌":"申","申":"寅","子":"寅","辰":"寅","巳":"亥","酉":"亥","丑":"亥","亥":"巳","卯":"巳","未":"巳" };
+const ZW_HUO = { "申":"寅","子":"寅","辰":"寅","寅":"丑","午":"丑","戌":"丑","巳":"卯","酉":"卯","丑":"卯","亥":"酉","卯":"酉","未":"酉" };
+const ZW_HUO2 = { "申":"戌","子":"戌","辰":"戌","寅":"卯","午":"卯","戌":"卯","巳":"戌","酉":"戌","丑":"戌","亥":"戌","卯":"戌","未":"戌" };
+const ZW_SIHUA = { "甲":["廉贞","破军","武曲","太阳"],"乙":["天机","天梁","紫微","太阴"],"丙":["天同","天机","文昌","廉贞"],
+  "丁":["太阴","天同","天机","巨门"],"戊":["贪狼","太阴","右弼","天机"],"己":["武曲","贪狼","天梁","文曲"],
+  "庚":["太阳","武曲","太阴","天同"],"辛":["巨门","太阳","文曲","文昌"],"壬":["天梁","紫微","左辅","武曲"],
+  "癸":["破军","巨门","太阴","贪狼"] };
+const ZW_GONGS = ["命宫","兄弟","夫妻","子女","财帛","疾厄","迁移","交友","官禄","田宅","福德","父母"];
+const ZW_GRID = [5,6,7,8,4,null,null,9,3,null,null,10,2,1,0,11];
+function zwCalc(y, m, d, hh, mi){
+  const bz = calcBazi(y, m, d, hh, mi, "male");
+  if(bz.err || !bz.lunar) return { err: bz.err || "农历换算失败" };
+  const lu = bz.lunar, yGan = bz.yg[0], yZhi = bz.yg[1];
+  if(hh >= 23) return { err: "晚子时（23:00–24:00）请按次日早子时另排，本工具仅取 00:00–22:59" };
+  const hZhi = hourBranch(hh), hIdx = ZHI.indexOf(hZhi);
+  const mIdx = (2 + lu.m - 1) % 12;
+  const ming = (mIdx - hIdx + 12) % 12;
+  const shen = (mIdx + hIdx) % 12;
+  const mingGan = GAN[(GAN.indexOf(WUHUDUN[yGan]) + ((ming - 2 + 12) % 12)) % 10];
+  const ny = ZW_NAYIN[ganzhiIdx(mingGan + ZHI[ming])];
+  const wux = (ny.match(/金|木|水|火|土/) || ["土"])[0];
+  const ju = ZW_JU[wux];
+  /* 安紫微：六五四三二 酉午亥辰丑 */
+  let k = 0; while((lu.d + k) % ju !== 0) k++;
+  const q = (lu.d + k) / ju;
+  let base = (2 + q - 1) % 12;
+  const ziwei = ((base + (k % 2 === 0 ? k : -k)) % 12 + 12) % 12;
+  /* 天府：以子=1起数，x<6 则 x+y=6，否则 x+y=18 */
+  const x = ZHI.indexOf(ziwei) + 1;
+  const tianfu = ZHI[(x < 6 ? 6 - x : 18 - x) - 1];
+  const stars = {};
+  const setStar = (z, name) => { if(!stars[z]) stars[z] = []; stars[z].push(name); };
+  const ziArr = [0,-1,-3,-4,-5,-8];
+  ["紫微","天机","太阳","武曲","天同","廉贞"].forEach((nm, i) => setStar(ZHI[((ziwei + ziArr[i]) % 12 + 12) % 12], nm));
+  const fuIdx = ZHI.indexOf(tianfu);
+  [0,1,2,3,4,5,6,10].forEach((off, i) => setStar(ZHI[(fuIdx + off) % 12], ["天府","太阴","贪狼","巨门","天相","天梁","七杀","破军"][i]));
+  const add = (z, nm) => { if(z !== undefined && z !== null) setStar(ZHI[((z % 12) + 12) % 12], nm); };
+  add(4 + lu.m - 1, "左辅");
+  add(10 - (lu.m - 1), "右弼");
+  add(4 + hIdx, "文曲");
+  add(10 - hIdx, "文昌");
+  add(10 - hIdx, "地空");
+  add(4 + hIdx, "地劫");
+  const luZ = ZW_LU[yGan], luI = ZHI.indexOf(luZ);
+  add(luI, "禄存"); add(luI + 1, "擎羊"); add(luI - 1, "陀罗");
+  add(ZHI.indexOf(ZW_GUI[yGan][0]), "天魁"); add(ZHI.indexOf(ZW_GUI[yGan][1]), "天钺");
+  add(ZHI.indexOf(ZW_MA[yZhi]), "天马");
+  add(ZHI.indexOf(ZW_HUO[yZhi]) + hIdx, "火星");
+  add(ZHI.indexOf(ZW_HUO2[yZhi]) + hIdx, "铃星");
+  const siArr = ZW_SIHUA[yGan] || [];
+  const siMark = {};
+  siArr.forEach((nm, i) => { siMark[nm] = ["禄","权","科","忌"][i]; });
+  const gongOf = {};
+  ZW_GONGS.forEach((nm, i) => { gongOf[ZHI[(ming - i + 12) % 12]] = nm; });
+  return { ygz: bz.yg, lu, ju, wux, ming, shen, mingGan, stars, siMark, gongOf };
+}
+function initZiwei(){
+  const go = $id("zwGo"); if(!go) return;
+  $id("zwNow").onclick = () => { $id("zwInput").value = fmtLocalDt(new Date()); };
+  $id("zwInput").value = "1990-08-15T10:30";
+  go.onclick = () => {
+    const v = $id("zwInput").value || fmtLocalDt(new Date());
+    const m = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/.exec(v);
+    if(!m){ $id("zwResult").innerHTML = '<div class="note">请选择出生时间。</div>'; return; }
+    const r = zwCalc(+m[1], +m[2], +m[3], +m[4], +m[5]);
+    if(r.err){ $id("zwResult").innerHTML = '<div class="note">' + r.err + '</div>'; return; }
+    const cells = ZW_GRID.map((z, idx) => {
+      if(z === null) return '<div class="zwcell" style="background:transparent;border:0"></div>';
+      const Z = ZHI[z], gz = GAN[(GAN.indexOf(WUHUDUN[r.ygz[0]]) + ((z - 2 + 12) % 12)) % 10] + Z;
+      const list = r.stars[Z] || [];
+      const main = list.filter(s => ["紫微","天机","太阳","武曲","天同","廉贞","天府","太阴","贪狼","巨门","天相","天梁","七杀","破军"].includes(s));
+      const sub = list.filter(s => !main.includes(s));
+      const fmt = arr => arr.map(s => (r.siMark[s] ? '<em class="zwsi">' + r.siMark[s] + '</em>' : '') + s).join(" ");
+      const isMing = z === r.ming, isShen = z === r.shen;
+      return '<div class="zwcell' + (isMing || isShen ? ' hi' : '') + '">'
+        + '<div class="zwtop">' + esc(gz) + ' · ' + esc(r.gongOf[Z] || "") + (isMing ? '·身' : '') + '</div>'
+        + '<div class="zwmain">' + (fmt(main) || '<span style="color:var(--muted)">空宫</span>') + '</div>'
+        + '<div class="zwsub">' + fmt(sub) + '</div></div>';
+    }).join("");
+    $id("zwResult").innerHTML = '<div class="arcell"><h3>' + r.wux + r.ju + '局 · 十二宫盘</h3>'
+      + '<div class="note">' + r.ygz + '年 · 农历' + r.lu.m + '月' + r.lu.d + '日 ' + hourNameOfZhi(hourBranch(+m[5])) + ' · '
+      + '命宫 ' + r.mingGan + ZHI[r.ming] + '（' + r.wux + '局） · 身宫 ' + ZHI[r.shen]
+      + '<br/>四化：' + ["禄","权","科","忌"].map((tag, i) => ZW_SIHUA[r.ygz[0]][i] + "化" + tag).join("、")
+      + '</div><div class="zwgrid">' + cells + '</div>'
+      + '<div class="note" style="margin-top:6px">按南派十四主星与辅煞四化口诀排定；空宫借对宫主星参看，仅列盘式，不作吉凶定论。</div></div>';
+  };
+}
+function hourNameOfZhi(z){
+  return ({"子":"子时","丑":"丑时","寅":"寅时","卯":"卯时","辰":"辰时","巳":"巳时","午":"午时","未":"未时","申":"申时","酉":"酉时","戌":"戌时","亥":"亥时"})[z] || z;
+}
+
+/* ---------- 观音香谱（廿四香） ---------- */
+const XIANGPU = [
+  { n:"平安香", p:[1,1,1], d:"三香平齐", t:"平安无事，家宅安稳。" },
+  { n:"禄香", p:[1,1,1], d:"左搭右减、右搭左减", t:"求禄位宜守本分，不可强求；香灰搭接为要。" },
+  { n:"小天真", p:[1,2,1], d:"中间高，两边略低", t:"佛祖临坛，急焚香火，诚心礼拜。" },
+  { n:"大天真", p:[0,2,0], d:"中间高耸，两香低三分", t:"佛祖临坛，急焚香火，虔诚祈愿。" },
+  { n:"小莲花", p:[2,0,2], d:"左右略高于中间", t:"三日之内必有人来，吉事相望。" },
+  { n:"大莲花", p:[2,1,2], d:"三香错落，香灰卷曲如莲", t:"七日之内来财喜。" },
+  { n:"献瑞香", p:[1,2,1], d:"中间高，两香持平略低", t:"三日之内有吉祥之兆。" },
+  { n:"口舌香", p:[2,1,1], d:"一香突出，两香平齐", t:"七日之内有凶人来争是非，谨言慎行。" },
+  { n:"寿香", p:[1,1,1], d:"香灰左搭右增、右搭左减", t:"左灰搭右增寿添福，右灰搭左宜行善消业。" },
+  { n:"长生香", p:[1,1,2], d:"右高，左中持平", t:"三日之内有人相邀请。" },
+  { n:"天地香", p:[1,1,2], d:"左中齐平，右香独高", t:"天地采香，诚心焚香答谢。" },
+  { n:"催供香", p:[0,1,1], d:"中右持平，左略低", t:"三日之内有祖师降临，急献供上香。" },
+  { n:"孝服香", p:[0,2,0], d:"两长一短，左右短中间长", t:"七日之内主家中穿孝服，宜多行善。" },
+  { n:"增福香", p:[1,1,0], d:"右香最低", t:"十日之内有吉祥如意。" },
+  { n:"催命香", p:[2,0,2], d:"两短一长（左右长、中短）", t:"月中有命终之人，或半年内伤小口；宜忏悔行善，不必惊慌。" },
+  { n:"催丹香", p:[1,2,0], d:"香灰卷曲、香势错落", t:"道家生丹身轻体壮，庶人长智、发福生财。" },
+  { n:"功德香", p:[1,1,1], d:"三香齐烧，燃速一致", t:"功行全备，神灵默佑。" },
+  { n:"极乐香", p:[1,2,0], d:"中间最高，左次之，右最低", t:"修仙自有金丹成，庶人终有喜庆成。" },
+  { n:"增财香", p:[0,2,1], d:"中间最高，右次之，左稍低", t:"十日之内有进财之兆。" },
+  { n:"贼盗香", p:[1,1,0], d:"右香独短", t:"早有土寇，晚有盗贼；谨慎门户财物。" },
+  { n:"疾病香", p:[1,0,1], d:"中香短", t:"七日之内有人患疾病，宜保重调养。" },
+  { n:"恶事香", p:[2,0,1], d:"中间很短、左香最长", t:"七日之内有人来撩事斗非，谨言慎行。" },
+  { n:"成林香", p:[2,1,1], d:"左香最高", t:"行功立德自有护法，创作喜事自有天相。" },
+  { n:"消灾香", p:[2,1,1], d:"左香最高，香势直上", t:"灾消难满，百福并生。" }
+];
+function initXiangpu(){
+  const go = $id("xpGo"), list = $id("xpList"); if(!go) return;
+  const val = [2,2,2];
+  const drawSticks = () => {
+    document.querySelectorAll("[data-xpbody]").forEach((el, i) => {
+      el.style.height = (44 + val[i] * 14) + "px";
+    });
+  };
+  drawSticks();
+  document.querySelectorAll("[data-xp]").forEach(seg => {
+    const i = +seg.dataset.xp;
+    seg.querySelectorAll("button").forEach(b => b.onclick = () => {
+      val[i] = +b.dataset.v;
+      seg.querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b));
+      drawSticks();
+    });
+  });
+  const renderOne = x => '<div class="arcell"><h3>' + esc(x.n) + '</h3>'
+    + '<div class="note">香相：' + esc(x.d) + '　·　所选：左' + ["低","平","高"][val[0]] + "／中" + ["低","平","高"][val[1]] + "／右" + ["低","平","高"][val[2]] + '</div>'
+    + '<div style="margin-top:6px;color:#f0d6a4;font-size:13px">' + esc(x.t) + '</div></div>';
+  list.innerHTML = XIANGPU.map((x, i) => '<button type="button" data-xi="' + i + '">' + esc(x.n) + '</button>').join("");
+  list.querySelectorAll("button").forEach(b => b.onclick = () => {
+    list.querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b));
+    $id("xpResult").innerHTML = renderOne(XIANGPU[+b.dataset.xi]);
+  });
+  go.onclick = () => {
+    const scored = XIANGPU.map(x => ({ x, s: Math.abs(x.p[0] - val[0]) + Math.abs(x.p[1] - val[1]) + Math.abs(x.p[2] - val[2]) }))
+      .sort((a, b) => a.s - b.s);
+    const best = scored.slice(0, 3);
+    let h = '<div class="arcell"><h3>香谱对照</h3>' + renderOne(best[0].x);
+    if(best.length > 1) h += '<div class="note" style="margin-top:8px">相近香相（香灰搭接、燃速与卷曲亦须并看）：'
+      + best.slice(1).map(o => '<b>' + esc(o.x.n) + '</b>（' + esc(o.x.d) + '：' + esc(o.x.t) + '）').join('<br/>')
+      + '</div>';
+    h += '</div>';
+    $id("xpResult").innerHTML = h;
+    list.querySelectorAll("button").forEach(x => x.classList.toggle("on", x.dataset.xi === String(XIANGPU.indexOf(best[0].x))));
+  };
+}
+function initOracleModules(){
+  initOracleWheel(); initMeihua(); initJinkou(); initQimen(); initZiwei(); initXiangpu();
+}
+
+initOracleModules();
+/*__ORACLE_JS_END__*/
 </script>
 </body>
 </html>
