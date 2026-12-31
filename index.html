@@ -1455,6 +1455,20 @@ header.ny-on .orn .st{filter:drop-shadow(0 0 9px rgba(238,196,126,.65))}
 #p-temple-hall.tm-yin .th-dm.dm-lv4{color:#e4d6ff;background:linear-gradient(90deg,rgba(76,54,126,.92),rgba(32,26,68,.92));border-color:rgba(200,172,255,.95);box-shadow:0 0 14px rgba(160,120,240,.4)}
 #p-temple-hall.tm-yin .th-dm.dm-lv5{color:#f3fbff;background:linear-gradient(90deg,rgba(62,134,152,.96),rgba(24,68,86,.94),rgba(58,126,144,.96));border-color:#d8f8ff;box-shadow:0 0 18px rgba(150,235,255,.55)}
 #p-temple-hall.tm-yin .tb-grow{color:#bfeaf5;border-color:rgba(138,204,218,.5);background:rgba(120,200,220,.1)}
+/* 祈福分享卡 */
+.th-share{display:block;width:100%;margin:9px 0 2px;padding:7px;border-radius:9px;cursor:pointer;font-family:inherit;
+  font-size:10.5px;letter-spacing:1.2px;color:#ffe6b8;border:1px dashed rgba(236,190,112,.55);
+  background:rgba(122,42,26,.28);transition:.2s}
+.th-share:active{background:rgba(150,60,32,.45)}
+#tmShareMask{display:none;position:fixed;inset:0;z-index:110;background:rgba(6,4,4,.86);backdrop-filter:blur(5px);
+  align-items:center;justify-content:center;padding:16px}
+#tmShareMask.on{display:flex}
+.tsm-box{width:min(340px,92vw);max-height:94vh;overflow:auto;text-align:center}
+.tsm-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;color:#f4d49b;font-size:12px;letter-spacing:1.4px}
+.tsm-h button{padding:3px 10px;border-radius:8px;cursor:pointer;font-family:inherit;font-size:10px;
+  color:#f4d49b;background:rgba(180,90,50,.22);border:1px solid rgba(236,190,112,.45)}
+#tmShareImg{display:block;width:100%;border-radius:12px;box-shadow:0 12px 36px rgba(0,0,0,.6)}
+.tsm-tip{font-size:10px;color:#cdb08a;margin-top:9px;letter-spacing:.5px}
 /*__TEMPLE_CSS_END__*/
 
 /*__ORACLE_CSS_END__*/
@@ -1996,6 +2010,7 @@ header.ny-on .orn .st{filter:drop-shadow(0 0 9px rgba(238,196,126,.65))}
         <div class="th-smoke"></div>
       </div>
       <div class="th-receipt" id="thReceipt"></div>
+      <button type="button" class="th-share" id="thShareBtn">✦ 生成祈福分享卡</button>
       <div class="th-pantheon" id="thPantheon"></div>
       <div class="th-taisui" id="thTaisui"></div>
       <div class="th-bar"><b>功 德 榜<span id="thBarName"></span></b>
@@ -2492,6 +2507,18 @@ function currentPage(){
   const p = document.querySelector(".page.on");
   return p ? p.id : "";
 }
+/* 渠道来源标记：来自 ?src= 参数，跨页会话保留，用于推广来源统计 */
+let PROMO_SRC = "";
+try{
+  const _s = new URLSearchParams(location.search).get("src") || "";
+  if(/^[a-zA-Z0-9_-]{1,24}$/.test(_s)){
+    PROMO_SRC = _s;
+    try{ sessionStorage.setItem("yc_promo_src", _s); }catch(e){}
+  } else {
+    PROMO_SRC = sessionStorage.getItem("yc_promo_src") || "";
+    if(!/^[a-zA-Z0-9_-]{1,24}$/.test(PROMO_SRC)) PROMO_SRC = "";
+  }
+}catch(e){}
 /* 客户浏览与查询上报：仅在线 http(s) 生效，失败静默，不影响正常使用 */
 function track(type, payload){
   try{
@@ -2500,7 +2527,7 @@ function track(type, payload){
     if(currentPage() === "p-rule" || currentPage() === "p-logs") return;
     if(!/^https?:$/.test(location.protocol)) return;
     if(/github\.io$/i.test(location.hostname)) return; /* 静态展示入口无后端，不做上报 */
-    const body = JSON.stringify(Object.assign({ type: type, page: currentPage() }, payload || {}));
+    const body = JSON.stringify(Object.assign({ type: type, page: currentPage(), src: PROMO_SRC }, payload || {}));
     fetch("/api/track", { method: "POST", headers: { "Content-Type": "application/json" }, body: body, keepalive: true }).catch(() => {});
   }catch(e){}
 }
@@ -6005,6 +6032,7 @@ function openAuthModal(mode, cb){
     apiPost("/api/auth/" + cur, body).then(({ data:r }) => {
       if(!r || !r.ok){ err.textContent = ({ registered:"该手机号已注册，请直接登录", invalid:"手机号或密码不正确", "short password":"密码至少 6 位", "invalid phone":"手机号格式不正确" })[r && r.error] || "操作失败，请稍后再试"; return; }
       AUTH.phone = r.phone; AUTH.name = r.name || ""; AUTH.birth = r.birth || "";
+      if(cur === "register") track("promo", { module: "register", detail: "注册成功" });
       close(); syncAuthUI();
       if(typeof refreshHomeDataBadge === "function") refreshHomeDataBadge();
       if(cb) cb();
@@ -8622,6 +8650,7 @@ const TM_SEED_BY_HALL = {
   ]
 };
 let TM_CUR = "caishen", TM_DM_ON = true, TM_DM_TIMER = null, TM_DM_TICK = 0, TM_REAL = [];
+let TM_LAST_WISH = "";
 let tmAudioOn = true, tmGain = null, tmTimer = null, tmStep = 0, TM_BONDS = {};
 const TM_BOND_LEVELS = [[0,"初结香缘"],[10,"诚心敬奉"],[30,"香火渐盛"],
                         [60,"神缘深厚"],[100,"夙缘深重"],[200,"心诚感应"]];
@@ -8629,7 +8658,10 @@ const TM_BOND_DAY_MAX = 20;
 
 function templeImgUrl(name){
   const v = "?v=20270101y";
-  return STATIC_HOST ? ("https://521268359-hue.github.io/yichen/img/" + name + ".webp" + v) : ("img/" + name + ".webp" + v);
+  if(STATIC_HOST) return "https://521268359-hue.github.io/yichen/img/" + name + ".webp" + v;
+  let sc = "";
+  try{ const q = new URLSearchParams(location.search).get("sharecode"); if(q) sc = "&sharecode=" + encodeURIComponent(q); }catch(e){}
+  return "/img/" + name + ".webp" + v + sc;
 }
 function templeHall(k){ return TEMPLE_HALLS.find(x => x.k === k) || TEMPLE_HALLS[3]; }
 function tmSeeds(k){ return TM_SEED_BY_HALL[k] || TM_SEED_BY_HALL.caishen; }
@@ -8653,6 +8685,7 @@ function tmSpeak(){
 function tmStopSpeak(){ try{ if("speechSynthesis" in window) window.speechSynthesis.cancel(); }catch(e){} }
 /* 每次进入都弹出入场弹窗（不记忆次数，仅记忆音效开关） */
 function tmWelcome(){
+  if(/^\/master(\/|$)/.test(location.pathname)) return; /* 师傅后台不弹迎宾窗 */
   try{ tmAudioOn = localStorage.getItem("yc_temple_voice") !== "0"; }catch(e){}
   const m = $id("templeWelcome");
   if(!m) return;
@@ -9101,12 +9134,74 @@ function tmLeaveSubmit(){
     tmLeaveClose();
     if($id("tlWish")) $id("tlWish").value = "";
     if(hall === TM_CUR) tmPushDanmu(data.item);
+    TM_LAST_WISH = wish;
+    if(typeof track === "function") track("promo", { module: "wish", detail: hall });
     tmReceipt("已留名「" + templeHall(hall).n + "」功德榜 · " + data.item.name + " · 今日还可留名 " + data.left + " 次");
     const left = $id("thLeft"); if(left) left.textContent = "今日还可留名 " + data.left + " 次";
     tmAddBond("wish");
   }).catch(() => { if(err) err.textContent = "网络稍缓，请稍后重试"; });
 }
 
+/* 生成殿内祈福分享卡（Canvas 本地绘制，长按保存转发） */
+function tmShareCard(){
+  const mask = $id("tmShareMask"), out = $id("tmShareImg");
+  if(!mask || !out) return;
+  const h = templeHall(TM_CUR), b = tmBondOf(TM_CUR);
+  const hallEl = $id("p-temple-hall");
+  const yin = hallEl && hallEl.classList && hallEl.classList.contains("tm-yin");
+  const W = 720, H = 1140, c = document.createElement("canvas");
+  c.width = W; c.height = H;
+  const g = c.getContext("2d");
+  const rr = (x,y,w,hh,r) => { g.beginPath(); g.moveTo(x+r,y); g.arcTo(x+w,y,x+w,y+hh,r);
+    g.arcTo(x+w,y+hh,x,y+hh,r); g.arcTo(x,y+hh,x,y,r); g.arcTo(x,y,x+w,y,r); g.closePath(); };
+  const grad = g.createLinearGradient(0,0,0,H);
+  grad.addColorStop(0, yin ? "#102934" : "#4a1714");
+  grad.addColorStop(1, yin ? "#051016" : "#1b0d0e");
+  g.fillStyle = grad; g.fillRect(0,0,W,H);
+  g.lineWidth = 2; g.strokeStyle = "rgba(226,188,124,.75)"; rr(24,24,W-48,H-48,16); g.stroke();
+  g.lineWidth = 1; g.strokeStyle = "rgba(226,188,124,.32)"; rr(34,34,W-68,H-68,12); g.stroke();
+  g.textAlign = "center"; g.textBaseline = "middle";
+  g.fillStyle = "#922a22"; rr(W/2-36,62,72,72,10); g.fill();
+  g.strokeStyle = "#ebc491"; g.lineWidth = 1; g.stroke();
+  g.fillStyle = "#ffeccc"; g.font = "bold 26px 'Noto Serif CJK SC',serif"; g.fillText("启明", W/2, 99);
+  g.fillStyle = "#f2d49b"; g.font = "bold 54px 'Noto Serif CJK SC',serif"; g.fillText("啟 明 宮", W/2, 196);
+  g.fillStyle = "#f5e3c4"; g.font = "bold 32px sans-serif"; g.fillText(h.n, W/2, 256);
+  g.fillStyle = "#d3b68c"; g.font = "20px sans-serif"; g.fillText(h.s, W/2, 298);
+  g.strokeStyle = "rgba(226,188,124,.45)";
+  g.beginPath(); g.moveTo(90,332); g.lineTo(W-90,332); g.stroke();
+  g.fillStyle = yin ? "rgba(18,48,58,.85)" : "rgba(96,32,24,.78)";
+  g.strokeStyle = "rgba(226,188,124,.4)"; rr(70,362,W-140,300,18); g.fill(); g.stroke();
+  const LVC = ["#e8dcc8","#f0c48a","#ffd66b","#ffb85c","#d6b4ff","#fff2c4"];
+  const lvi = Math.max(0, TM_BOND_LEVELS.findIndex(x => x[1] === b.level));
+  g.fillStyle = LVC[Math.min(5,lvi)]; g.font = "bold 22px sans-serif";
+  g.fillText("✦ " + b.level + (AUTH && AUTH.phone ? (" · " + b.score + " 分") : ""), W/2, 404);
+  const raw = (AUTH && AUTH.name) ? AUTH.name : "";
+  const nm = raw ? (raw.slice(0,1) + "*" + (raw.length > 2 ? raw.slice(-1) : "")) : "善信";
+  g.fillStyle = "#efe0c6"; g.font = "24px sans-serif";
+  g.fillText(nm + " 敬奉于「" + h.n + "」", W/2, 456);
+  g.fillStyle = "#ffd98c"; g.font = "bold 30px 'Noto Serif CJK SC',serif";
+  g.fillText(TM_LAST_WISH || "愿诸事顺遂 · 岁岁平安", W/2, 522, W-180);
+  g.fillStyle = "#cdb08a"; g.font = "19px sans-serif";
+  g.fillText("今日宜拜 · " + h.yi, W/2, 580, W-180);
+  if(h.k === "taisui" && tmTaisuiSelected){
+    const s = taiSuiOfYear(tmTaisuiSelected);
+    if(s){ g.fillStyle = "#e7c98f"; g.font = "18px sans-serif";
+      g.fillText(s.year + " " + s.gz + "太岁 " + s.name + "大将军 护岁", W/2, 622); }
+  }
+  g.fillStyle = "rgba(255,252,246,.98)"; rr(210,700,300,296,16); g.fill();
+  g.strokeStyle = "#c09a5e"; g.lineWidth = 2; g.stroke();
+  g.fillStyle = "#f4d49b"; g.font = "bold 22px sans-serif";
+  g.fillText("微信长按识别 · 入宫礼敬", W/2, 1030);
+  g.fillStyle = "#b99b74"; g.font = "17px sans-serif";
+  g.fillText("烨辰启明星系统 · 丁未年祈福", W/2, 1078);
+  const finish = () => { out.src = c.toDataURL("image/png"); mask.classList.add("on"); };
+  try{
+    const qi = new Image();
+    qi.onload = () => { g.drawImage(qi, 236, 726, 248, 248); finish(); };
+    qi.onerror = finish;
+    qi.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(QR_SVG);
+  }catch(e){ finish(); }
+}
 function tmInitEvents(){
   const fab = $id("templeFab");
   if(fab) fab.onclick = () => { tmWelcome(); if(currentPage() !== "p-temple-map") switchPage("p-temple-map"); };
@@ -9146,6 +9241,10 @@ function tmInitEvents(){
   if(pick) pick.querySelectorAll("button").forEach(b => b.onclick = () => {
     pick.querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b));
   });
+  const sb = $id("thShareBtn"); if(sb) sb.onclick = tmShareCard;
+  const sm = $id("tmShareMask"), sx = $id("tmShareClose");
+  if(sx && sm) sx.onclick = () => sm.classList.remove("on");
+  if(sm) sm.onclick = e => { if(e.target === sm) sm.classList.remove("on"); };
   tmInitWelcome(); tmInitMap(); tmInitTaisuiEvents(); tmSyncMusicBtn();
   const syncFab = () => {
     const f = $id("templeFab");
@@ -9161,6 +9260,9 @@ else tmInitEvents();
 /*__ORACLE_JS_END__*/
 </script>
 
+<!-- 入场弹窗 -->
+<!-- 入场弹窗 -->
+<!-- 入场弹窗 -->
 <!-- 入场弹窗 -->
 <!-- 入场弹窗 -->
 <!-- 入场弹窗 -->
@@ -9218,5 +9320,13 @@ else tmInitEvents();
   <span class="tm-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M3 16h18l-2 4H5l-2-4z" fill="#6e2c0c"/><path d="M7 16c0-3 2.2-5 5-5s5 2 5 5" fill="#b86b20" stroke="#6e2c0c" stroke-width="1"/><path d="M8.5 11c0-2 1.5-3.5 3.5-3.5s3.5 1.5 3.5 3.5" fill="#e8a63d" stroke="#8f4c12" stroke-width="1"/><circle cx="12" cy="6" r="1.4" fill="#fff0c2"/></svg></span>
   <span><b>拜财神 · 九殿祈福</b><small>啟明宮 · 上香祈愿</small></span>
 </button>
+<!-- 祈福分享卡 -->
+<div id="tmShareMask" role="dialog" aria-modal="true" aria-label="祈福分享卡">
+  <div class="tsm-box">
+    <div class="tsm-h"><b>祈 福 分 享 卡</b><button type="button" id="tmShareClose">关闭</button></div>
+    <img id="tmShareImg" alt="祈福分享卡">
+    <div class="tsm-tip">长按图片保存 · 转发亲友同来啟明宮礼敬</div>
+  </div>
+</div>
 </body>
 </html>
