@@ -8428,7 +8428,8 @@ const TM_BOND_LEVELS = [[0,"初结香缘"],[10,"诚心敬奉"],[30,"香火渐盛
 const TM_BOND_DAY_MAX = 20;
 
 function templeImgUrl(name){
-  return STATIC_HOST ? ("https://521268359-hue.github.io/yichen/img/" + name + ".webp") : ("img/" + name + ".webp");
+  const v = "?v=20270101u";
+  return STATIC_HOST ? ("https://521268359-hue.github.io/yichen/img/" + name + ".webp" + v) : ("img/" + name + ".webp" + v);
 }
 function templeHall(k){ return TEMPLE_HALLS.find(x => x.k === k) || TEMPLE_HALLS[3]; }
 function tmSeeds(k){ return TM_SEED_BY_HALL[k] || TM_SEED_BY_HALL.caishen; }
@@ -8942,6 +8943,7 @@ else tmInitEvents();
 /*__ORACLE_JS_END__*/
 </script>
 
+<!-- 入场弹窗 -->
 <!-- 入场弹窗 -->
 <!-- 入场弹窗 -->
 <!-- 入场弹窗 -->
