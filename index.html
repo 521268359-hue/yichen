@@ -411,6 +411,7 @@
   .ynmood.xi{color:#e6b36a;background:rgba(230,179,106,.14)}
   .ynmood.ji{color:#e07a68;background:rgba(224,122,104,.14)}
   .ynmood.zh{color:var(--muted);background:rgba(255,255,255,.06)}
+  .notibox .nmtxt{text-align:left;margin-top:14px;line-height:1.85;font-size:13px}
   /* 当前大运 · 前后一两年 */
   .bzln .lnlist{margin-top:8px;border-top:1px dashed rgba(201,161,90,.16)}
   .lnrow{display:flex;gap:10px;padding:8px 2px;border-bottom:1px dashed rgba(201,161,90,.14);font-size:12px;line-height:1.65}
@@ -3654,6 +3655,27 @@ function openCalmBeat(onGo){
 function syncSexBox(){
   $id("sexBox").style.display = tCategory === "感情婚恋" ? "" : "none";
 }
+/* 进入时间起卦 · 一时辰一事的提醒 */
+function openTimeRuleNotice(){
+  const old = $id("timeRuleMask"); if(old) old.remove();
+  const d = document.createElement("div");
+  d.className = "csmask"; d.id = "timeRuleMask";
+  d.innerHTML = '<div class="csbox notibox" role="dialog" aria-modal="true" aria-label="时间起卦须知">'
+    + '<button class="csx" id="timeRuleX" type="button" aria-label="关闭">×</button>'
+    + '<div class="csseal">启明</div>'
+    + '<div class="cst">时间起卦 · 问事须知</div>'
+    + '<div class="css">一时辰只问一件事</div>'
+    + '<div class="nmtxt">同一个时辰之内，只宜专注问一件事。心念既定而后起卦，事专则气聚，卦象方有准绳；若一时并问数事，念杂则卦乱，难辨主次。如需另问他事，请待下一个时辰再起一卦。</div>'
+    + '<div class="pwbtns" style="margin-top:16px"><button class="btn sm" id="timeRuleOk" type="button">知道了 · 开始起卦</button></div>'
+    + '</div>';
+  document.body.appendChild(d);
+  const onKey = e => { if(e.key === "Escape") close(); };
+  const close = () => { if(d.parentNode) d.parentNode.removeChild(d); document.removeEventListener("keydown", onKey); };
+  $id("timeRuleOk").onclick = close;
+  $id("timeRuleX").onclick = close;
+  d.addEventListener("click", e => { if(e.target === d) close(); });
+  document.addEventListener("keydown", onKey);
+}
 function syncBranchHighlight(br){
   yBranch = br;
   document.querySelectorAll("[data-branch]").forEach(x => x.classList.toggle("on", x.dataset.branch === br));
@@ -3714,7 +3736,10 @@ function switchPage(id){
   const prev = currentPage();
   document.querySelectorAll(".page").forEach(p => p.classList.toggle("on", p.id === id));
   document.querySelectorAll("nav button").forEach(b => b.classList.toggle("on", b.dataset.page === id));
-  if(!booting && id !== prev) track("view", { page: id });
+  if(!booting && id !== prev){
+    track("view", { page: id });
+    if(id === "p-time") openTimeRuleNotice();
+  }
 }
 
 document.querySelectorAll("nav button").forEach(b => b.onclick = () => switchPage(b.dataset.page));
