@@ -1913,6 +1913,7 @@ function track(type, payload){
     if(/^\/master(\/|$)/.test(location.pathname)) return; /* 线上师傅端自身操作不计入 */
     if(currentPage() === "p-rule" || currentPage() === "p-logs") return;
     if(!/^https?:$/.test(location.protocol)) return;
+    if(/github\.io$/i.test(location.hostname)) return; /* 静态展示入口无后端，不做上报 */
     const body = JSON.stringify(Object.assign({ type: type, page: currentPage() }, payload || {}));
     fetch("/api/track", { method: "POST", headers: { "Content-Type": "application/json" }, body: body, keepalive: true }).catch(() => {});
   }catch(e){}
