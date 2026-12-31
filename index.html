@@ -669,6 +669,16 @@ body.on-home .homebar{display:none}
 .htop .sf-badge2,.htop .sf-badge{right:10px}
 #p-home .foot{padding:6px 12px 2px}
 
+/* 空间布局取件码与报告查询 */
+.sp-lookup{border-color:rgba(232,200,138,.42)}
+.sp-lk-row{display:flex;gap:8px;align-items:center}
+.sp-lk-row input{flex:1;min-width:0;background:#171210;border:1px solid var(--line);border-radius:8px;
+  color:var(--ink);padding:9px 11px;font-size:12.5px;font-family:inherit;outline:none}
+.sp-lk-row input:focus{border-color:var(--red-soft)}
+.sp-lk-row .btn{flex:none;white-space:nowrap;margin:0}
+.sp-code-note{font-size:11px;color:var(--gold-soft);line-height:1.6;margin:8px 0 0}
+.sp-find-h{font-size:11px;color:var(--gold);margin-bottom:6px}
+
 /* 空间布局勘验报告 */
 .sp-rep{margin-top:12px;border:1px solid var(--line);border-radius:11px;overflow:hidden;background:rgba(24,19,17,.9)}
 .sp-rep-h{padding:9px 12px;font-family:"Songti SC","STSong",serif;font-size:13px;letter-spacing:2px;color:var(--gold-soft);
@@ -774,8 +784,22 @@ body.on-home .homebar{display:none}
 
 <!-- 空间布局 -->
 <section class="page" id="p-space">
+  <div class="card sp-lookup">
+    <h2>查看勘验报告</h2>
+    <label>输入提交时设定的取件码（姓名或串码）</label>
+    <div class="sp-lk-row">
+      <input type="text" id="spaceCodeFind" maxlength="24" placeholder="例如：王先生 / A7K29Q" autocomplete="off" />
+      <button type="button" class="btn sm" id="spaceFindBtn">查 询</button>
+    </div>
+    <div class="result" id="spaceFindResult"></div>
+  </div>
   <div class="card">
     <h2>空间布局勘验</h2>
+    <label>取件码（自设姓名或串码，凭此查询报告）</label>
+    <div class="sp-lk-row">
+      <input type="text" id="spaceCode" maxlength="24" placeholder="例如：王先生 / A7K29Q" autocomplete="off" />
+      <button type="button" class="btn ghost sm" id="spaceCodeGen">换一个</button>
+    </div>
     <label>上传空间照片（最多 2 张，自动压缩）</label>
     <input type="file" id="spaceFiles" accept="image/*" multiple />
     <div class="space-up" id="spaceThumbs"></div>
@@ -794,6 +818,7 @@ body.on-home .homebar{display:none}
   </div>
   <div class="foot">照片仅用于本次勘验；结果仅供参考，具体以实地勘验为准。</div>
 </section>
+<!--__HOME_MODULES_END__-->
 <!--__HOME_MODULES_END__-->
 <!--__HOME_MODULES_END__-->
 <!--__HOME_MODULES_END__-->
@@ -4651,6 +4676,9 @@ function initDreamMsg(){
     const hint = document.getElementById("spaceHint"), files = document.getElementById("spaceFiles");
     const thumbs = document.getElementById("spaceThumbs"), submit = document.getElementById("spaceSubmit");
     const result = document.getElementById("spaceResult"), seg = document.getElementById("spaceRefSeg");
+    const codeIn = document.getElementById("spaceCode"), codeGen = document.getElementById("spaceCodeGen");
+    const findIn = document.getElementById("spaceCodeFind"), findBtn = document.getElementById("spaceFindBtn");
+    const findRes = document.getElementById("spaceFindResult");
     if(!sel || !submit) return;
     H2N.forEach(s => { const o = document.createElement("option"); o.value = s; o.textContent = s + " · " + SHAN_INFO[s]; sel.appendChild(o); });
     let sref = "door", imgs = [];
@@ -4694,6 +4722,14 @@ function initDreamMsg(){
     const SPACE_SC = "4ABFZJZJOC";
     const spaceApi = () => (location.hostname.endsWith("github.io") || location.protocol === "file:")
       ? "https://a9bd64f8d3fb2761e.app.workbuddy.host" : location.origin;
+    function randCode(){
+      const cs = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+      let s = "";
+      for(let i = 0; i < 6; i++) s += cs[Math.floor(Math.random() * cs.length)];
+      return s;
+    }
+    if(codeIn) codeIn.value = randCode();
+    if(codeGen && codeIn) codeGen.onclick = () => { codeIn.value = randCode(); };
     function contactBtn(){
       return '<button type="button" class="btn ghost" id="spaceContact">联系师傅</button>';
     }
@@ -4720,58 +4756,100 @@ function initDreamMsg(){
       });
       return h + '</div>';
     }
-    function renderReceived(refLabel, s, n){
-      return '<div class="note">已收件：' + escHtml(refLabel) + ' · ' + escHtml(s) +
+    function renderReceived(refLabel, s, n, code){
+      return '<div class="sp-code-note">取件码：<b>' + escHtml(code) + '</b> · 请保存，日后凭此码查询报告</div>'
+        + '<div class="note">已收件：' + escHtml(refLabel) + ' · ' + escHtml(s) +
         '（' + n + ' 张照片），正在研判，请稍候…</div>';
     }
-    function waitReport(id, refLabel, s, n, silent){
+    function fetchReport(qs){
+      return fetch(spaceApi() + "/api/space/report?" + qs + "&sharecode=" + SPACE_SC, {cache:"no-store"})
+        .then(r => r.json());
+    }
+    function showReport(d, code, box){
+      const head = '<div class="sp-find-h">取件码：' + escHtml(code || d.code || "")
+        + (d.shan ? ' · ' + escHtml(d.shan) + ' · ' + (d.sref === "room" ? "房间坐向" : "大门朝向") : '')
+        + '</div>';
+      box.innerHTML = head + renderSpaceReport(d.report);
+    }
+    function pollUntilDone(qs, code, box, silent, maxTries, waitFirst){
       let tries = 0;
       const tick = () => {
-        fetch(spaceApi() + "/api/space/report?id=" + encodeURIComponent(id) + "&sharecode=" + SPACE_SC, {cache:"no-store"})
-          .then(r => r.json()).then(d => {
-            if(d && d.ok && d.status === "done" && d.report){
-              result.innerHTML = renderSpaceReport(d.report);
-              return;
-            }
-            if(++tries >= 12){
-              if(!silent) result.innerHTML = renderReceived(refLabel, s, n) +
-                '<div class="note">师傅正在研判，稍后重新打开本页即可查看勘验报告。</div>' + contactBtn();
-              bindContact();
-              return;
-            }
-            setTimeout(tick, 2500);
-          }).catch(() => {
-            if(!silent){ result.innerHTML = '<div class="note">网络不稳，稍后重新打开本页可查看研判结果。</div>' + contactBtn(); bindContact(); }
-          });
+        fetchReport(qs).then(d => {
+          if(!d || d.ok === false){ if(!silent) box.innerHTML = '<div class="note">查询失败，请稍后重试。</div>'; return; }
+          if(d.status === "done" && d.report){ showReport(d, code, box); return; }
+          if(d.status === "not_found"){
+            if(!silent) box.innerHTML = '<div class="note">未找到取件码「' + escHtml(code) + '」对应的勘验记录，请核对后重试。</div>';
+            return;
+          }
+          if(++tries >= (maxTries || 12)){
+            if(!silent) box.innerHTML = '<div class="note">师傅正在研判。请保存取件码「' + escHtml(code) +
+              '」，稍后在本页上方「查看勘验报告」输入该取件码即可取回结果。</div>' + contactBtn();
+            if(!silent) bindContact();
+            return;
+          }
+          setTimeout(tick, 2500);
+        }).catch(() => {
+          if(!silent) box.innerHTML = '<div class="note">网络不稳，请凭取件码「' + escHtml(code) + '」稍后再查。</div>' + contactBtn();
+          if(!silent) bindContact();
+        });
       };
-      setTimeout(tick, 1800);
+      if(waitFirst) setTimeout(tick, 1800); else tick();
     }
-    /* 刷新页面后自动取回最近一次勘验报告 */
+    /* 查看报告入口 */
+    function doFind(){
+      const code = (findIn && findIn.value || "").trim();
+      if(code.length < 2){ findRes.innerHTML = '<div class="note">请输入提交时设定的取件码。</div>'; return; }
+      findRes.innerHTML = '<div class="note">查询中…</div>';
+      try { localStorage.setItem("yc_space_last_code", code); } catch(e){}
+      pollUntilDone("code=" + encodeURIComponent(code), code, findRes, false, 8, false);
+    }
+    if(findBtn) findBtn.onclick = doFind;
+    if(findIn) findIn.onkeydown = e => { if(e.key === "Enter") doFind(); };
+    /* 刷新页面后自动带出并静默取回最近一次报告 */
     try {
-      const last = localStorage.getItem("yc_space_last");
-      if(last && !result.innerHTML.trim()) waitReport(last, "", "", 0, true);
+      const lastCode = localStorage.getItem("yc_space_last_code") || localStorage.getItem("yc_space_last");
+      if(lastCode && findIn && !findIn.value.trim()){
+        if(localStorage.getItem("yc_space_last_code")){
+          findIn.value = lastCode;
+          pollUntilDone("code=" + encodeURIComponent(lastCode), lastCode, findRes, true, 1, false);
+        }
+      }
     } catch(e){}
 
     submit.onclick = () => {
       const s = sel.value || (deg.value !== "" ? degToShan(deg.value) : "");
+      const code = (codeIn && codeIn.value || "").trim();
+      if(code.length < 2){ result.innerHTML = '<div class="note">请先填写取件码（姓名或串码，至少 2 个字），用于日后查询报告。</div>'; return; }
       if(!imgs.length){ result.innerHTML = '<div class="note">请先上传 1～2 张空间照片。</div>'; return; }
       if(!s){ result.innerHTML = '<div class="note">请先选择二十四山，或输入罗盘度数。</div>'; return; }
       const refLabel = sref === "door" ? "大门朝向" : "房间坐向";
-      result.innerHTML = renderReceived(refLabel, s, imgs.length);
+      result.innerHTML = renderReceived(refLabel, s, imgs.length, code);
       submit.disabled = true; submit.textContent = "研判中…";
       fetch(spaceApi() + "/api/space/submit?sharecode=" + SPACE_SC, {
         method: "POST", headers: {"Content-Type": "application/json"},
-        body: JSON.stringify({ shan: s, sref: sref, imgs: imgs })
-      }).then(r => r.json()).then(d => {
+        body: JSON.stringify({ code: code, shan: s, sref: sref, imgs: imgs })
+      }).then(r => r.json().then(d => ({ status: r.status, d: d })).catch(() => ({ status: 0, d: null }))).then(o => {
+        const d = o.d;
+        if(o.status === 409 || (d && d.error === "code_exists")) throw new Error("code_exists");
         if(!d || !d.ok) throw new Error((d && d.error) || "提交失败");
-        try { localStorage.setItem("yc_space_last", d.id); } catch(e){}
+        try {
+          localStorage.setItem("yc_space_last_code", code);
+          localStorage.removeItem("yc_space_last");
+        } catch(e){}
+        if(findIn) findIn.value = code;
+        if(codeIn && codeIn.value.trim() === code) codeIn.value = randCode();
         if(d.report){
-          result.innerHTML = renderSpaceReport(d.report);
+          result.innerHTML = '<div class="sp-code-note">取件码：<b>' + escHtml(code) + '</b> · 请保存，日后凭此码查询本报告</div>'
+            + renderSpaceReport(d.report);
         } else {
-          waitReport(d.id, refLabel, s, imgs.length, false);
+          result.innerHTML = renderReceived(refLabel, s, imgs.length, code);
+          pollUntilDone("id=" + encodeURIComponent(d.id), code, result, false, 12, true);
         }
-      }).catch(() => {
-        result.innerHTML = '<div class="note">网络不稳，提交未完成，请重试或联系师傅。</div>' + contactBtn();
+      }).catch(err => {
+        const msg = err && err.message === "code_exists"
+          ? '取件码「' + escHtml(code) + '」已被使用，请点「换一个」或修改后重试。'
+          : '网络不稳，提交未完成，请重试或联系师傅。';
+        result.innerHTML = '<div class="note">' + msg + '</div>' + contactBtn();
         bindContact();
       }).finally(() => { submit.disabled = false; submit.textContent = "生成二十四山勘验"; });
     };
