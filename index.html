@@ -470,6 +470,19 @@
   .stysec{background:#191312;border:1px solid var(--line);border-radius:9px;padding:9px 11px;margin-bottom:8px;
     font-size:12px;color:#d8d0bf;line-height:1.65}
   .stysec h4{margin:0 0 4px;font-size:12px;color:var(--gold-soft)}
+  .stydays{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:10px 0}
+  .stydays button{border:1px solid var(--line);background:var(--card2);color:var(--muted);border-radius:8px;padding:8px 4px;
+    font-size:12px;cursor:pointer;font-family:inherit}
+  .stydays button.on{border-color:var(--red-soft);background:rgba(185,68,56,.2);color:var(--gold-soft);font-weight:600}
+  .styday{border:1px solid var(--line);border-radius:10px;padding:10px 11px;margin-bottom:10px;background:#191312}
+  .styday .sdh{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-bottom:4px}
+  .styday .sdh b{font-size:13px;color:var(--gold-soft)}
+  .styday .sdh .gz{font-size:12px;color:var(--red-soft);font-weight:600}
+  .styday .sdh small{font-size:10px;color:var(--muted)}
+  .styday .swrow{margin:8px 0}
+  .styday .swatch{height:60px}
+  .styday .sdtxt{font-size:11.5px;color:#d8d0bf;line-height:1.65}
+  .styday .sdtxt em{font-style:normal;color:var(--muted)}
   .myitem{background:#191312;border:1px solid var(--line);border-radius:9px;padding:9px 11px;margin-bottom:7px;font-size:12px;color:#d8d0bf}
   .myitem .mh{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:11px;color:var(--muted)}
   .myitem .mh b{color:var(--gold-soft);font-size:12.5px}
@@ -1189,18 +1202,21 @@ header.ny-on .orn .st{filter:drop-shadow(0 0 9px rgba(238,196,126,.65))}
     <button type="button" class="back" data-back>‹ 返回</button>
     <div class="card">
       <h2>限时体验 · 穿搭配色</h2>
-      <div class="note">依据生辰五行喜用给出主色、辅助色与点缀色建议，供日常参考；结果自动存入「我的 · 历史记录」。</div>
+      <div class="note">依每日干支（日干为主、日支为辅）给出未来 1–3 天的配色与穿搭／美甲建议，供日常参考；结果自动存入「我的 · 历史记录」。</div>
       <div class="autabs" id="styTabs">
         <button type="button" class="on" data-kind="服装穿搭">服装穿搭</button>
         <button type="button" data-kind="美甲配色">美甲配色</button>
       </div>
-      <div class="aufield"><label>出生日期（公历）</label><input type="date" id="styDate" /></div>
-      <div class="aufield"><label>出生时辰（不确定可选「午时 12:00」）</label>
-        <select id="styHour"><option value="12">午时 11:00–13:00</option><option value="2">丑时 01:00–03:00</option><option value="4">寅时 03:00–05:00</option><option value="6">卯时 05:00–07:00</option><option value="8">辰时 07:00–09:00</option><option value="10">巳时 09:00–11:00</option><option value="14">未时 13:00–15:00</option><option value="16">申时 15:00–17:00</option><option value="18">酉时 17:00–19:00</option><option value="20">戌时 19:00–21:00</option><option value="22">亥时 21:00–23:00</option><option value="0">子时 23:00–01:00</option></select>
+      <div class="aufield"><label>起始日期（默认今天）</label><input type="date" id="styDate" /></div>
+      <div class="aufield"><label>查看天数</label>
+        <div class="stydays" id="styDays">
+          <button type="button" data-days="1">1 天 · 今日</button>
+          <button type="button" data-days="2">2 天 · 含今日</button>
+          <button type="button" class="on" data-days="3">3 天 · 含今日</button>
+        </div>
       </div>
-      <div class="aufield"><label>性别（用于排盘）</label><select id="stySex"><option value="male">男</option><option value="female">女</option></select></div>
       <div class="auerr" id="styErr"></div>
-      <button type="button" class="btn" id="styGen">生成配色方案</button>
+      <button type="button" class="btn" id="styGen">生成 3 天配色方案</button>
       <div id="styResult" style="margin-top:12px"></div>
     </div>
     <div class="foot">以上为传统五行色彩文化视角的搭配参考 · 具体以个人喜好与实际场合为准</div>
@@ -1232,7 +1248,7 @@ header.ny-on .orn .st{filter:drop-shadow(0 0 9px rgba(238,196,126,.65))}
 <button type="button" id="limitedFab" style="display:none"><span class="lfd">限时</span><b>✦ 穿搭配色</b><small>注册即解锁</small></button>
 <div id="limitedPanel" style="display:none">
   <h4>限时体验 · 穿搭配色</h4>
-  <p>按生辰五行喜用生成，注册后永久留存记录</p>
+  <p>按未来 1–3 天日干支逐日生成，注册后永久留存记录</p>
   <button type="button" class="limopt" data-lim="服装穿搭"><span class="li">衣</span><span><b>服装穿搭</b><small>主色 · 辅助 · 点缀 · 场合建议</small></span><span class="lk" id="limLock1">需注册</span></button>
   <button type="button" class="limopt" data-lim="美甲配色"><span class="li">甲</span><span><b>美甲配色</b><small>底色 · 跳色 · 饰面搭配</small></span><span class="lk" id="limLock2">需注册</span></button>
   <div class="limfoot">手机号免费注册 · 测算自动留存<br/><button type="button" id="limMy">查看我的历史记录</button>　<button type="button" id="limClose">收起</button></div>
@@ -4219,6 +4235,11 @@ function switchPage(id){
     track("view", { page: id });
     if(id === "p-time") openTimeRuleNotice();
   }
+  if(id !== "p-home"){
+    const fab0 = $id("limitedFab"), lp0 = $id("limitedPanel");
+    if(fab0) fab0.style.display = "none";
+    if(lp0) lp0.style.display = "none";
+  } else if(typeof syncAuthUI === "function") syncAuthUI();
   if(id === "p-my") loadMyRecords();
 }
 
@@ -4273,7 +4294,7 @@ $id("ylDay").onchange = renderYima;
 /* ===== 会员注册 · 我的记录 · 浮动限时体验 ===== */
 const STATIC_HOST = location.protocol === "file:" || /github\.io$/i.test(location.hostname);
 const AUTH = { phone:"", name:"", birth:"", limited:false };
-let MY_DATA = [], MY_FILTER = "", STY_KIND = "服装穿搭", STY_LAST = null;
+let MY_DATA = [], MY_FILTER = "", STY_KIND = "服装穿搭", STY_DAYS = 3, STY_LAST = null;
 const WX_COLOR = {
   木: { main:"#2f6b4f", mainN:"墨青绿", sub:"#9bbc8a", subN:"浅豆绿", acc:"#d9b86a", accN:"暖金" },
   火: { main:"#a32c20", mainN:"朱砂红", sub:"#e0a07a", subN:"杏橘色", acc:"#f0d08a", accN:"浅金" },
@@ -4299,6 +4320,7 @@ function syncAuthUI(){
   if(l2) l2.textContent = lk;
   const fab = $id("limitedFab");
   if(fab) fab.style.display = (AUTH.limited && !STATIC_HOST) ? "" : "none";
+  if(fab && fab.querySelector("small")) fab.querySelector("small").textContent = on ? "已解锁" : "注册即解锁";
   if(!AUTH.limited || STATIC_HOST){ const p = $id("limitedPanel"); if(p) p.style.display = "none"; }
 }
 function initAuth(){
@@ -4327,7 +4349,7 @@ function openAuthModal(mode, cb){
     + '<div class="aufield"><label>手机号</label><input id="auPhone" type="tel" inputmode="numeric" maxlength="11" placeholder="请输入 11 位手机号" /></div>'
     + '<div id="auExtra">'
     + '<div class="aufield"><label>姓名（选填，用于匹配已有报告）</label><input id="auName" maxlength="24" placeholder="姓名" /></div>'
-    + '<div class="aufield"><label>出生日期（选填，配色可自动带入）</label><input id="auBirth" type="date" /></div>'
+    + '<div class="aufield"><label>出生日期（选填，便于师傅排盘匹配）</label><input id="auBirth" type="date" /></div>'
     + '</div>'
     + '<div class="aufield"><label>密码（至少 6 位）</label><input id="auPwd" type="password" placeholder="请设置登录密码" /></div>'
     + '<div class="auerr" id="auErr"></div>'
@@ -4367,11 +4389,43 @@ function openAuthModal(mode, cb){
     });
   };
 }
+function todayYmd(){
+  const d = new Date();
+  return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+}
+function shiftYmd(ymd, n){
+  const p = ymd.split("-").map(Number);
+  const d = new Date(p[0], p[1] - 1, p[2]);
+  d.setDate(d.getDate() + n);
+  return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+}
+function dateCn(ymd){
+  const p = ymd.split("-").map(Number), d = new Date(p[0], p[1] - 1, p[2]);
+  return p[1] + "月" + p[2] + "日 · 周" + "日一二三四五六"[d.getDay()];
+}
+function dayStyleOf(ymd, kind){
+  const p = ymd.split("-").map(Number);
+  const gz = dayGanzhi(new Date(p[0], p[1] - 1, p[2]));
+  const gw = GAN_WX[gz[0]] || "木", bw = BRANCH_ELEMENT[gz[1]] || "土";
+  const b2 = (bw === gw) ? (SHENG[bw] || "火") : bw;
+  const sw = SHENG[gw] || "火";
+  const c1 = WX_COLOR[gw] || WX_COLOR.木, c2 = WX_COLOR[b2] || WX_COLOR.土;
+  const swc = WX_COLOR[sw] || WX_COLOR.金;
+  const c3 = Object.assign({}, swc, { acc: swc.main, accN: swc.mainN });
+  const avoid = Array.from(new Set([KE[gw], KE[bw]].filter(Boolean))).slice(0, 2)
+    .map(w => w + "（" + ((WX_COLOR[w] || {}).mainN || "—") + "）").join("、") || "无明显慎用色";
+  const detail = kind === "美甲配色"
+    ? "底色取" + c2.subN + "（" + b2 + "），无名指或中指以" + c1.mainN + "（" + gw + "）跳色，"
+      + c3.accN + "细线或贴片点缀；通勤宜低饱和，重要场合可加" + c1.mainN + "法式边。慎用色：" + avoid + "。"
+    : "主色取" + c1.mainN + "（" + gw + "），辅助色" + c2.subN + "（" + b2 + "），点缀色" + c3.accN + "（" + sw + "）。"
+      + "通勤：主色外套或下装＋辅助色内搭，点缀色用于围巾、包袋；重要场合：主色成套更稳重，辅助色提亮。慎用色：" + avoid + "。";
+  return { ymd, gz, gw, bw, b2, sw, c1, c2, c3, avoid, detail };
+}
 function enterStyle(kind){
   STY_KIND = kind;
   document.querySelectorAll("#styTabs button").forEach(b => b.classList.toggle("on", b.dataset.kind === kind));
   const panel = $id("limitedPanel"); if(panel) panel.style.display = "none";
-  if(AUTH.birth && !$id("styDate").value) $id("styDate").value = AUTH.birth;
+  if(!$id("styDate").value) $id("styDate").value = todayYmd();
   $id("styErr").textContent = "";
   switchPage("p-style");
 }
@@ -4382,36 +4436,27 @@ function openLimitedPanel(){
 function genStyle(){
   const err = $id("styErr"); err.textContent = "";
   if(!AUTH.phone){ openAuthModal("register", () => genStyle()); return; }
-  const dv = $id("styDate").value;
-  if(!dv){ err.textContent = "请选择出生日期"; return; }
-  const p = dv.split("-").map(Number);
-  const bz = calcBazi(p[0], p[1], p[2], Number($id("styHour").value), 0, $id("stySex").value);
-  if(!bz || !bz.ok){ err.textContent = (bz && bz.err) || "排盘失败"; return; }
-  const favor = (bz.shao && bz.shao.favor && bz.shao.favor.length) ? bz.shao.favor : bz.favor;
-  const w1 = favor[0] || bz.dayWx || "木";
-  const w2 = favor[1] || (SHENG[w1] || bz.dayWx || w1);
-  const w3 = SHENG[w2] || "金";
-  const c1 = WX_COLOR[w1] || WX_COLOR.木, c2 = WX_COLOR[w2] || WX_COLOR.土, c3 = WX_COLOR[w3] || WX_COLOR.金;
-  const avoid = (bz.avoid || []).slice(0, 2).map(w => w + "（" + ((WX_COLOR[w] || {}).mainN || "—") + "）").join("、") || "无明显忌色";
-  const isNail = STY_KIND === "美甲配色";
-  const detail = isNail
-    ? "底色取" + c2.subN + "（" + w2 + "），无名指或中指以" + c1.mainN + "（" + w1 + "）跳色，"
-      + c3.accN + "细线或贴片点缀；日常通勤宜低饱和，重要场合可加" + c1.mainN + "法式边。"
-      + "忌色参考：" + avoid + "。依据日主" + bz.dayWx + "、喜用" + favor.join("、") + "，五行色彩文化参考。"
-    : "主色取" + c1.mainN + "（" + w1 + "），辅助色" + c2.subN + "（" + w2 + "），点缀色" + c3.accN + "（" + w3 + "）。"
-      + "通勤：主色外套或下装＋辅助色内搭，点缀色用于围巾、包袋；重要场合：主色成套更稳重，辅助色提亮。"
-      + "忌色参考：" + avoid + "。依据日主" + bz.dayWx + "、喜用" + favor.join("、") + "，五行色彩文化参考。";
-  const colors = "主色 " + c1.mainN + " / 辅助 " + c2.subN + " / 点缀 " + c3.accN;
-  const html = '<div class="stysec"><h4>喜用五行 · ' + esc(bz.dayWx) + '日主 · ' + esc(bz.strength || "") + '</h4>'
-    + '喜用：' + esc(favor.join("、") || "—") + '　忌色参考：' + esc(avoid) + '</div>'
+  const start = $id("styDate").value || todayYmd();
+  $id("styDate").value = start;
+  const days = Math.max(1, Math.min(3, STY_DAYS));
+  const rows = [];
+  for(let i = 0; i < days; i++) rows.push(dayStyleOf(shiftYmd(start, i), STY_KIND));
+  const cards = rows.map(d =>
+    '<div class="styday"><div class="sdh"><b>' + esc(dateCn(d.ymd)) + '</b>'
+    + '<span class="gz">' + esc(d.gz) + '日</span><small>日干' + esc(d.gw) + ' · 日支' + esc(d.bw) + '</small></div>'
     + '<div class="swrow">'
-    + '<div class="swatch" style="background:' + c1.main + '"><b>主色</b><small>' + esc(c1.mainN) + '</small></div>'
-    + '<div class="swatch" style="background:' + c2.sub + '"><b>辅助</b><small style="color:#2a211a;text-shadow:none">' + esc(c2.subN) + '</small></div>'
-    + '<div class="swatch" style="background:' + c3.acc + '"><b>点缀</b><small style="color:#2a211a;text-shadow:none">' + esc(c3.accN) + '</small></div>'
+    + '<div class="swatch" style="background:' + d.c1.main + '"><b>主色</b><small>' + esc(d.c1.mainN) + '</small></div>'
+    + '<div class="swatch" style="background:' + d.c2.sub + '"><b>辅助</b><small style="color:#2a211a;text-shadow:none">' + esc(d.c2.subN) + '</small></div>'
+    + '<div class="swatch" style="background:' + d.c3.acc + '"><b>点缀</b><small style="color:#2a211a;text-shadow:none">' + esc(d.c3.accN) + '</small></div>'
     + '</div>'
-    + '<div class="stysec"><h4>' + esc(STY_KIND) + '建议</h4>' + esc(detail) + '</div>'
-    + '<div class="note" id="stySaved">正在存入我的历史记录…</div>';
+    + '<div class="sdtxt">' + esc(d.detail) + '</div></div>'
+  ).join("");
+  const html = '<div class="stysec"><h4>' + esc(STY_KIND) + ' · ' + days + ' 天日干支配色</h4>'
+    + esc(start) + ' 起 · 日干定主色、日支承辅助、所生色作点缀，逐日更新。以上为传统五行色彩文化视角的搭配参考，具体以个人喜好与场合为准。</div>'
+    + cards + '<div class="note" id="stySaved">正在存入我的历史记录…</div>';
   $id("styResult").innerHTML = html;
+  const colors = rows.map(d => d.gz + " " + d.c1.mainN + "·" + d.c2.subN + "·" + d.c3.accN).join(" | ");
+  const detail = rows.map(d => dateCn(d.ymd) + " " + d.gz + "日：" + d.c1.mainN + "/" + d.c2.subN + "/" + d.c3.accN + "；" + d.detail).join("\n");
   STY_LAST = { module:STY_KIND, colors, detail };
   apiPost("/api/style/save", STY_LAST).then(({ data:r }) => {
     const s = $id("stySaved");
@@ -4478,6 +4523,12 @@ document.querySelectorAll("#styTabs button").forEach(b => b.onclick = () => {
   STY_KIND = b.dataset.kind;
   document.querySelectorAll("#styTabs button").forEach(x => x.classList.toggle("on", x === b));
   $id("styResult").innerHTML = ""; $id("styErr").textContent = "";
+});
+document.querySelectorAll("#styDays button").forEach(b => b.onclick = () => {
+  STY_DAYS = Number(b.dataset.days) || 3;
+  document.querySelectorAll("#styDays button").forEach(x => x.classList.toggle("on", x === b));
+  $id("styGen").textContent = "生成 " + STY_DAYS + " 天配色方案";
+  $id("styResult").innerHTML = "";
 });
 $id("styGen").onclick = genStyle;
 document.querySelectorAll("#myChips button").forEach(b => b.onclick = () => { MY_FILTER = b.dataset.mt; renderMyRecords(); });
