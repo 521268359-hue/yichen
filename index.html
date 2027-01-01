@@ -2318,6 +2318,11 @@ header.ny-on .orn .st{filter:drop-shadow(0 0 9px rgba(238,196,126,.65))}
       <div id="mcColorRes" class="mc-res"></div>
     </div>
     <div class="card">
+      <h2>师傅回复</h2>
+      <div class="note" style="margin:8px 0">师傅给本账号的回复会显示在这里，请留意查看。</div>
+      <div id="myReplies"></div>
+    </div>
+    <div class="card">
       <h2>我的 · 历史记录</h2>
       <div class="admchips" id="myChips" style="display:none">
         <button type="button" class="on" data-mt="">全部</button>
@@ -6140,6 +6145,7 @@ function loadMyRecords(){
     MY_DATA = d.items || [];
     renderMyRecords();
   });
+  loadMyReplies();
   $id("myRefresh").onclick = loadMyRecords;
   $id("myLogout").onclick = () => {
     apiPost("/api/auth/logout").then(() => {
@@ -6147,6 +6153,18 @@ function loadMyRecords(){
       syncAuthUI(); loadMyRecords();
     });
   };
+}
+function loadMyReplies(){
+  const box = $id("myReplies");
+  if(!box) return;
+  if(STATIC_HOST || !AUTH.phone){ box.innerHTML = ""; return; }
+  apiJson("/api/my/replies").then(({ data:d }) => {
+    const items = (d && d.ok && d.items) || [];
+    box.innerHTML = items.length
+      ? items.slice().reverse().map(it => '<div class="admrow" style="margin:6px 0"><div class="rh"><b>师傅回复</b><span>' + esc(it.ts || "") + '</span></div>'
+          + '<div class="rl" style="white-space:pre-wrap;line-height:1.7">' + esc(it.text || "") + '</div></div>').join("")
+      : '<div class="note" style="margin:6px 0">暂无师傅回复</div>';
+  });
 }
 function renderMyRecords(){
   const items = MY_DATA.filter(it => {
