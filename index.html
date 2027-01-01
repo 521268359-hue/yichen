@@ -7224,7 +7224,7 @@ function initDreamMsg(){
         body: JSON.stringify({ name: id.name, phone: id.phone, shan: s, sref: sref, imgs: imgs })
       }).then(r => r.json().then(d => ({ status: r.status, d: d })).catch(() => ({ status: 0, d: null }))).then(o => {
         const d = o.d;
-        if(!d || !d.ok) throw new Error((d && d.error) || "提交失败");
+        if(!d || !d.ok){ const _e = new Error((d && d.error) || "提交失败"); _e.msg = d && d.msg; throw _e; }
         try {
           localStorage.setItem("yc_space_name", id.name);
           localStorage.setItem("yc_space_phone", id.phone);
@@ -7243,7 +7243,7 @@ function initDreamMsg(){
       }).catch(err => {
         const e = err && err.message;
         const msg = e === "daily_limit"
-          ? '本终端今日勘验次数已用完（每个终端每日限 1 次），请明天再试；急需勘验可联系师傅。'
+          ? ((err && err.msg) || '本终端今日勘验次数已用完，请明天再试；急需勘验可联系师傅。')
           : '网络不稳，提交未完成，请重试或联系师傅。';
         result.innerHTML = '<div class="note">' + msg + '</div>' + contactBtn();
         bindContact();
